@@ -1,0 +1,51 @@
+﻿using System.Threading.Tasks;
+using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Siemens.S7_Plc;
+using S7.Net;
+using CpuType = MgSoftDev.IndustrialController.Siemens.S7_Plc.CpuType;
+
+namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
+
+public class S7Controller : Controller
+{
+    public S7Controller(CpuType cpu, string ip, short rack, short slot, int port = 102):this(new S7ControllerConnection(cpu, ip, rack, slot, port))
+    {
+    }
+    public S7Controller(S7ControllerConnection s7ControllerConnection): base(s7ControllerConnection)
+    {
+        _ControllerNative = new Plc(( S7.Net.CpuType ) S7ControllerConnection.Cpu, S7ControllerConnection.IpAddress,S7ControllerConnection.Port , S7ControllerConnection.Rack, S7ControllerConnection.Slot);
+    }
+
+    #region Fields
+
+    private readonly Plc _ControllerNative;
+    #endregion
+
+    #region Properties
+
+    public S7ControllerConnection S7ControllerConnection => (S7ControllerConnection) base.ControllerConnection;
+    
+    
+
+    #endregion
+
+
+    #region Overrides of Controller
+
+    protected override void InternalConnect()
+    {
+        _ControllerNative.Open();
+    }
+
+    protected override void InternalDisconnect()
+    {
+        _ControllerNative.Close();
+    }
+
+    protected override bool InternalIsConnected()
+    {
+        return _ControllerNative.IsConnected;
+    }
+
+    #endregion
+}

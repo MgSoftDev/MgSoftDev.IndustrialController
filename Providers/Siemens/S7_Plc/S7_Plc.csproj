@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
+        <LangVersion>11</LangVersion>
+        <AssemblyName>MgSoftDev.IndustrialController.Siemens.S7_Plc</AssemblyName>
+        <RootNamespace>MgSoftDev.IndustrialController.Siemens.S7_Plc</RootNamespace>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <PackageId>MgSoftDev.IndustrialController.Siemens.S7_Plc</PackageId>
+        <Title>MgSoftDev.IndustrialController.Siemens.S7_Plc</Title>
+        <Authors>MgSoftDev</Authors>
+        <Company>MgSoftDev</Company>
+        <Product>MgSoftDev.IndustrialController.Siemens.S7_Plc</Product>
+        <AssemblyVersion>1.0.0</AssemblyVersion>
+        <FileVersion>1.0.0</FileVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="S7netplus" Version="0.16.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Core\Core.csproj" />
+    </ItemGroup>
+
+</Project>
