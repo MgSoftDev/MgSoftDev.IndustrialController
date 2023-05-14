@@ -3,16 +3,16 @@ using System.Linq;
 
 namespace MgSoftDev.IndustrialController.Core;
 
-public abstract class ControllerConnection
+public  class ControllerConnection
 {
-    protected ControllerConnection(string ipAddress, int port, Dictionary<string, object> parameters = null)
+    public ControllerConnection(string ipAddress, int port, Dictionary<string, object> parameters = null)
     {
         IpAddress  = ipAddress;
         Port       = port;
         Parameters = parameters ?? new Dictionary<string, object>();
     }
-    public string IpAddress { get; private set; }
-    public int    Port      { get; private set; }
+    public string IpAddress { get; protected set; }
+    public int    Port      { get; protected set; }
 
     public Dictionary<string, object> Parameters { get; protected set; }
 

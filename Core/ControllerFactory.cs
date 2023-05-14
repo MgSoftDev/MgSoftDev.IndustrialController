@@ -1,6 +1,6 @@
 ﻿namespace MgSoftDev.IndustrialController.Core;
 
-public abstract class ControllerFactory<T> where T : ControllerConnection
+public abstract class ControllerFactory 
 {
-    public abstract Controller New(T connectionParameters);
+    public abstract Controller New(ControllerConnection connectionParameters);
 }

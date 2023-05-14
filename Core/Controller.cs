@@ -49,6 +49,8 @@ public abstract class Controller : BindableBase
 
     #region Methods
 
+    public abstract Tag<T> CreateTag< T >(TagParameters parameters = null) where T : IEquatable<T>;
+
     public virtual Task ConnectAsync(bool persist = true)
     {
         return Task.Run(()=>

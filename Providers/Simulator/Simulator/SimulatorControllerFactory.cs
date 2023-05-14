@@ -1,15 +1,17 @@
-﻿using MgSoftDev.IndustrialController.Core;
+﻿using System;
+using MgSoftDev.IndustrialController.Core;
 
 namespace MgSoftDev.IndustrialController.Simulator;
 
-public class SimulatorControllerFactory<T> : ControllerFactory<T> where T : ControllerConnection
+public class SimulatorControllerFactory<T> : ControllerFactory
 {
-   
-    #region Overrides of ControllerFactoryBase<ConnectionParameters>
+    #region Overrides of ControllerFactory
 
-    public override Controller New(T s7PlcConnection)
+    public override Controller New(ControllerConnection connectionParameters)
     {
-        return new SimulatorController("127.0.0.0",0);
+        if(connectionParameters == null) throw new ArgumentNullException(nameof(connectionParameters));
+
+        return new SimulatorController(connectionParameters);
     }
 
     #endregion

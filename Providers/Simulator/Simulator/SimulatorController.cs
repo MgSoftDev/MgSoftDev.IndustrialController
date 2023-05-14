@@ -1,23 +1,21 @@
-﻿using MgSoftDev.IndustrialController.Core;
+﻿using System.Collections.Generic;
+using MgSoftDev.IndustrialController.Core;
 
 namespace MgSoftDev.IndustrialController.Simulator;
 
 public class SimulatorController : Controller
 {
-    public SimulatorController(string iPAddress, int port):base(new SimulatorControllerConnection(iPAddress,port))
+    public SimulatorController(string iPAddress, int port, Dictionary<string, object> parameters = null):base(new ControllerConnection(iPAddress,port,parameters))
     {
-        _SimulatorControllerConnection = new SimulatorControllerConnection( iPAddress,port);
-       
+      
     }
-    public SimulatorController(SimulatorControllerConnection simulatorControllerConnection):base(simulatorControllerConnection)
+    public SimulatorController(ControllerConnection controllerConnection):base(controllerConnection)
     {
-        _SimulatorControllerConnection = simulatorControllerConnection;
-        
+     
     }
 
     #region Properties
 
-    public  SimulatorControllerConnection _SimulatorControllerConnection ;
     
     
 
@@ -25,6 +23,11 @@ public class SimulatorController : Controller
 
 
     #region Overrides of Controller
+
+    public override Tag<T> CreateTag< T >(TagParameters parameters = null)
+    {
+        return null;
+    }
 
     protected override void InternalConnect()
     {

@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
 using MgSoftDev.IndustrialController.Core;
 using MgSoftDev.IndustrialController.Siemens.S7_Plc;
 using S7.Net;
@@ -18,7 +19,7 @@ public class S7Controller : Controller
 
     #region Fields
 
-    private readonly Plc _ControllerNative;
+    internal readonly Plc _ControllerNative;
     #endregion
 
     #region Properties
@@ -31,6 +32,13 @@ public class S7Controller : Controller
 
 
     #region Overrides of Controller
+
+    public override Tag<T> CreateTag< T >(TagParameters parameters = null)
+    {
+        if(parameters == null || !(parameters   is S7TagParameters)) throw new Exception("TagParameters must be of type S7TagParameters");
+        return new S7Tag<T>(this,  (S7TagParameters)parameters);
+        
+    }
 
     protected override void InternalConnect()
     {
