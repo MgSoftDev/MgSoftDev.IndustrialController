@@ -1,0 +1,48 @@
+﻿<Application x:Class="SimulatorServerApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:SimulatorServerApp"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+   <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:CustomColorTheme BaseTheme="Light" PrimaryColor="Teal" SecondaryColor="Orange" />
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Defaults.xaml" />
+
+
+                <ResourceDictionary
+                    Source="pack://application:,,,/MgSoftDev.Controls.WPF;component/Themes/Default.xaml" />
+
+                <ResourceDictionary
+                    Source="pack://application:,,,/MgSoftDev.Controls.WPF.MaterialTheme;component/MaterialDesignTheme.xaml" />
+
+
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ToggleButton.xaml" />
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.PopupBox.xaml" />
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/materialdesigntheme.treeview.xaml" />
+                <ResourceDictionary
+                    Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/materialdesigntheme.flipper.xaml" />
+
+
+            </ResourceDictionary.MergedDictionaries>
+            <ItemsPanelTemplate x:Key="ItemsControlPanelStackHorizontal">
+                <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+            <ItemsPanelTemplate x:Key="ItemsControlPanelStackVertical">
+                <StackPanel Orientation="Vertical" />
+            </ItemsPanelTemplate>
+            <ItemsPanelTemplate x:Key="ItemsControlPanelWrapPanelHorizontal">
+                <WrapPanel Orientation="Horizontal" IsItemsHost="True" />
+            </ItemsPanelTemplate>
+
+            <ItemsPanelTemplate x:Key="ItemsControlPanelWrapPanelVertical">
+                <WrapPanel Orientation="Vertical" IsItemsHost="True" />
+            </ItemsPanelTemplate>
+            
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

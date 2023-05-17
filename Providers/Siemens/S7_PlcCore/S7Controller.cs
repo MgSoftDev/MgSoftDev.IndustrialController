@@ -33,10 +33,14 @@ public class S7Controller : Controller
 
     #region Overrides of Controller
 
-    public override Tag<T> CreateTag< T >(TagParameters parameters = null)
+    public override Returning.Returning<Tag<T>> CreateTag< T >(TagParameters parameters = null)
     {
-        if(parameters == null || !(parameters   is S7TagParameters)) throw new Exception("TagParameters must be of type S7TagParameters");
-        return new S7Tag<T>(this,  (S7TagParameters)parameters);
+        return Returning.Returning<Tag<T>>.Try(()=>
+        {
+            if (parameters == null || !( parameters is S7TagParameters )) return Returning.Returning.Error("TagParameters must be of type S7TagParameters");
+
+            return new S7Tag<T>(this, ( S7TagParameters ) parameters);
+        });
         
     }
 

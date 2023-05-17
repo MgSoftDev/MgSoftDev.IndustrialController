@@ -32,12 +32,12 @@ public S7TagParameters Parameters { get; protected set; }
 
 #region Overrides of Tag<T>
 
-public override T InternalRead()
+protected override T InternalRead()
 {
   return  ( T ) _Controller._ControllerNative.Read(Parameters.DataType, Parameters.Db, Parameters.StartByteAdr, Parameters.VarType, Parameters.VarCount,Parameters.BitAdr );
 }
 
-public override void InternalWrite(T value)
+protected override void InternalWrite(T value)
 {
     _Controller._ControllerNative.Write(Parameters.DataType, Parameters.Db, Parameters.StartByteAdr, value);
 }

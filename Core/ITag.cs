@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
+using MgSoftDev.Returning;
 using MgSoftDev.IndustrialController.Core.Helpers;
 
 namespace MgSoftDev.IndustrialController.Core;
@@ -9,7 +10,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 {
     #region Fields
 
-    object _Lock=1;
+    object _Lock = 1;
 
     #endregion
 
@@ -17,6 +18,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     public  Controller Controller { get; protected set; }
     private T          _Value;
+
     public T Value
     {
         get=>_Value;
@@ -43,33 +45,29 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     #region Virtual Methods
 
-    public virtual void Read()
+    public virtual Returning.Returning Read()
     {
         lock ( _Lock )
         {
-            try
+           return Returning.Returning.Try(()=>
             {
                 var oldValue = Value;
-                Value = InternalRead();
+                Value       = InternalRead();
+                ValueObject = Value;
 
                 if (!oldValue.Equals(Value))
                 {
-                    ValueObject = Value;
                     OnValueChangeEvent(ITag.ValueChangeType.Read);
                 }
-            }
-            catch ( Exception )
-            {
-                // ignored
-            }
+            });
         }
     }
 
-    public virtual Task ReadAsync(CancellationToken token = default( CancellationToken )) { return Task.Run(Read, token); }
+    public virtual ReturningAsync ReadAsync(CancellationToken token = default( CancellationToken )) { return Returning.Returning.TryTask(Read); }
 
-    public virtual bool ReadTo(Func<T, bool> expectedCondition, TimeSpan timeout)
+    public virtual Returning<bool> ReadTo(Func<T, bool> expectedCondition, TimeSpan timeout)
     {
-        try
+        return Returning<bool>.Try(()=>
         {
             var startDate = DateTime.Now;
 
@@ -84,25 +82,21 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                     return true;
                 }
             }
-        }
-        catch ( Exception e )
-        {
-            // ignored
-        }
 
-        return false;
+            return false;
+        });
     }
 
-    public virtual Task<bool> ReadToAsync(Func<T, bool> expectedCondition, TimeSpan timeout, CancellationToken token = default( CancellationToken ))
+    public virtual ReturningAsync<bool> ReadToAsync(Func<T, bool> expectedCondition, TimeSpan timeout, CancellationToken token = default( CancellationToken ))
     {
-        return Task.Run(()=>ReadTo(expectedCondition, timeout), token);
+        return Returning.Returning<bool>.TryTask(()=>ReadTo(expectedCondition, timeout));
     }
 
-    public virtual void Write(T value)
+    public virtual Returning.Returning Write(T value)
     {
         lock ( _Lock )
         {
-            try
+            return Returning.Returning.Try(()=>
             {
                 InternalWrite(value);
 
@@ -111,29 +105,16 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                 Value       = value;
                 ValueObject = Value;
                 OnValueChangeEvent(ITag.ValueChangeType.Write);
-            }
-            catch ( Exception e )
-            {
-                // ignored
-            }
+            });
         }
     }
 
-    public virtual Task WriteAsync(T value, CancellationToken token = default( CancellationToken )) { return Task.Run(()=>Write(value), token); }
+    public virtual ReturningAsync WriteAsync(T value, CancellationToken token = default( CancellationToken )) { return Returning.Returning.TryTask(()=>Write(value)); }
 
 
-    public virtual void Write(object value)
-    {
-        try
-        {
-            Write(( T ) value);
-        }
-        catch ( Exception e )
-        {
-        }
-    }
+    public virtual Returning.Returning Write(object value) { return Returning.Returning.Try(()=>Write(( T ) value)); }
 
-    public virtual Task WriteAsync(object value, CancellationToken token = default( CancellationToken )) { return Task.Run(()=>Write(value), token); }
+    public virtual ReturningAsync WriteAsync(object value, CancellationToken token = default( CancellationToken )) { return Returning.Returning.TryTask(()=>Write(value)); }
 
     #endregion
 
@@ -142,8 +123,8 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     #region Abstract Methods
 
-    public abstract T    InternalRead();
-    public abstract void InternalWrite(T value);
+    protected abstract T    InternalRead();
+    protected abstract void InternalWrite(T value);
 
     #endregion
 
@@ -165,10 +146,10 @@ public interface ITag
 
     #endregion
 
-    void Read();
-    Task ReadAsync(CancellationToken token = default( CancellationToken ));
-    void Write(object                value);
-    Task WriteAsync(object           value, CancellationToken token = default( CancellationToken ));
+    Returning.Returning Read();
+    ReturningAsync      ReadAsync(CancellationToken token = default( CancellationToken ));
+    Returning.Returning Write(object                value);
+    ReturningAsync      WriteAsync(object           value, CancellationToken token = default( CancellationToken ));
 
     enum ValueChangeType
     {

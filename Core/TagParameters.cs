@@ -10,15 +10,7 @@ public  class  TagParameters
         Parameters = parameters ?? new Dictionary<string, object>();
     }
     public Dictionary<string, object> Parameters { get; protected set; }
-    
-    
-    #region Overrides of Object
 
-    public override string ToString()
-    {
-        return $"{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value))}";
-        
-    }
+    public string ParameterString=>$"{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value))}";
 
-    #endregion
 }

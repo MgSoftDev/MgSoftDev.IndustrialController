@@ -15,4 +15,8 @@
         <FileVersion>1.0.0</FileVersion>
     </PropertyGroup>
 
+    <ItemGroup>
+      <PackageReference Include="MgSoftDev.Returning" Version="1.0.0" />
+    </ItemGroup>
+
 </Project>

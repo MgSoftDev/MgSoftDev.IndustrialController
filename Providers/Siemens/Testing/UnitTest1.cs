@@ -65,6 +65,6 @@ public class MyFactory : IMyFactoryBase
     {
         
        // return new Controller(cpu, ip, rack, slot, port);
-       return new MgSoftDev.IndustrialController.Simulator.SimulatorController( ip,port);
+       return new SimulatorController( ip,port);
     }
 }

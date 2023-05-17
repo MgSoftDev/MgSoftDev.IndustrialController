@@ -16,13 +16,8 @@ public  class ControllerConnection
 
     public Dictionary<string, object> Parameters { get; protected set; }
 
-    #region Overrides of Object
-
-    public override string ToString()
-    {
-        return $"IpAddress:{IpAddress}|Port:{Port}|{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value))}";
-        
-    }
-
-    #endregion
+    public string ConnectionString=>$"IpAddress:{IpAddress}|Port:{Port}|{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value))}";
+    
+    
+  
 }

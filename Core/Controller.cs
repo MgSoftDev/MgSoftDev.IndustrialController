@@ -2,6 +2,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 using MgSoftDev.IndustrialController.Core.Helpers;
+using MgSoftDev.Returning;
 
 namespace MgSoftDev.IndustrialController.Core;
 
@@ -12,13 +13,14 @@ public abstract class Controller : BindableBase
     #region Fields
 
     protected CancellationTokenSource _PersistConnectCancellationTokenSource;
+    private   object                  _ConnectLock = 1;
 
     #endregion
 
 
     #region Properties
 
-    public virtual string Id=>ControllerConnection?.ToString();
+    public virtual string Id=>ControllerConnection?.ConnectionString;
     private        bool   _IsConnectionPersisted;
 
     public bool IsConnectionPersisted
@@ -49,44 +51,50 @@ public abstract class Controller : BindableBase
 
     #region Methods
 
-    public abstract Tag<T> CreateTag< T >(TagParameters parameters = null) where T : IEquatable<T>;
+    public abstract Returning.Returning<Tag<T>> CreateTag< T >(TagParameters parameters = null) where T : IEquatable<T>;
 
-    public virtual Task ConnectAsync(bool persist = true)
+    public virtual ReturningAsync ConnectAsync(bool persist = true)
     {
-        return Task.Run(()=>
-        {
-            Connect(persist);
-        });
+        return Returning.Returning.TryTask(()=> Connect(persist));
     }
 
-    public virtual void Connect(bool persist = true)
+    public virtual Returning.Returning Connect(bool persist = true)
     {
-        _PersistConnectCancellationTokenSource?.Cancel();
-        IsConnectionPersisted = persist;
-        InternalConnect();
-        IsConnected = InternalIsConnected();
-
-        if (IsConnected)
+        lock ( _ConnectLock )
         {
-            if (persist)
+            return Returning.Returning.Try(()=>
             {
-                _PersistConnectCancellationTokenSource = new CancellationTokenSource();
-                PersistConnectAsync(_PersistConnectCancellationTokenSource.Token);
-            }
+                _PersistConnectCancellationTokenSource?.Cancel();
+                IsConnectionPersisted = persist;
+                InternalConnect();
+                IsConnected = InternalIsConnected();
 
-            OnConnectEvent(this);
+                if (IsConnected)
+                {
+                    if (persist)
+                    {
+                        _PersistConnectCancellationTokenSource = new CancellationTokenSource();
+                        PersistConnectAsync(_PersistConnectCancellationTokenSource.Token);
+                    }
+
+                    OnConnectEvent(this);
+                }
+            });
         }
     }
 
-    public virtual Task DisconnectAsync() { return Task.Run(Disconnect); }
+    public virtual ReturningAsync DisconnectAsync() { return Returning.Returning.TryTask(Disconnect); }
 
-    public virtual void Disconnect()
+    public virtual Returning.Returning Disconnect()
     {
-        _PersistConnectCancellationTokenSource?.Cancel();
-        IsConnectionPersisted = false;
-        IsConnected           = false;
-        InternalDisconnect();
-        OnDisconnectEvent(this);
+        return Returning.Returning.Try(()=>
+        {
+            _PersistConnectCancellationTokenSource?.Cancel();
+            IsConnectionPersisted = false;
+            IsConnected           = false;
+            InternalDisconnect();
+            OnDisconnectEvent(this);
+        });
     }
 
     protected virtual Task PersistConnectAsync(CancellationToken token)

@@ -1,0 +1,57 @@
+﻿<Window x:Class="MgSoftDev.IndustrialController.SimulatorServerApp.Views.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SimulatorServerApp"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:Syncfusion="http://schemas.syncfusion.com/wpf"
+        xmlns:viewModels="clr-namespace:SimulatorServerApp.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=viewModels:MainViewModel, IsDesignTimeCreatable=True}"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <materialDesign:ColorZone
+            Mode="PrimaryDark"
+            Padding="16"
+            CornerRadius="0,0,10,10"
+            materialDesign:ShadowAssist.ShadowDepth="Depth3"
+            ClipToBounds="False">
+            <StackPanel
+                Orientation="Horizontal">
+                <ToggleButton
+                    Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+                <TextBlock
+                    VerticalAlignment="Center" FontSize="20"
+                    Margin="16 0 0 0"
+                    Text="Simulator" />
+            </StackPanel>
+        </materialDesign:ColorZone>
+        <Grid Grid.Row="1" Margin="10">
+            <Syncfusion:SfDataGrid ColumnSizer="Star" AllowSorting="True" ShowGroupDropArea="True"
+                                   AllowFiltering="True" ItemsSource="{Binding PlcService.PlcServer.TagsList}"
+                                   AutoGenerateColumns="False">
+                <Syncfusion:SfDataGrid.Columns>
+                    <Syncfusion:GridTextColumn HeaderText="Ip Address" MappingName="ControllerConnection.IpAddress" />
+                    <Syncfusion:GridTextColumn HeaderText="Tag" MappingName="TagParameters.ParameterString" />
+                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="Value" MappingName="Value" >
+                        <!-- <Syncfusion:GridTextColumn.CellStyle> -->
+                        <!--     <Style TargetType="Syncfusion:GridCell"> -->
+                        <!--         <Setter Property="Background" Value="LightBlue" /> -->
+                        <!--     </Style> -->
+                        <!-- </Syncfusion:GridTextColumn.CellStyle> -->
+                    </Syncfusion:GridTextColumn>
+                    <Syncfusion:GridTextColumn  HeaderText="Type" MappingName="ValueType" />
+                    <Syncfusion:GridCheckBoxColumn AllowEditing="True" HeaderText="Exist" MappingName="Exist" />
+                    <Syncfusion:GridNumericColumn ParsingMode="Int" NumberDecimalDigits="0" AllowEditing="True" HeaderText="ErrorCode" MappingName="ErrorCode" />
+                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="ErrorCodeText"
+                                               MappingName="ErrorCodeText" />
+                </Syncfusion:SfDataGrid.Columns>
+            </Syncfusion:SfDataGrid>
+        </Grid>
+    </Grid>
+</Window>

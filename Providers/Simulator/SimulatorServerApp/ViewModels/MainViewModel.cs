@@ -1,0 +1,54 @@
+﻿using System.ComponentModel;
+using System.Windows;
+using MgSoftDev.Returning;
+using Prism.Mvvm;
+using SimulatorServerApp.Services;
+
+namespace SimulatorServerApp.ViewModels;
+
+public class MainViewModel : BindableBase
+{
+    public MainViewModel()
+    {
+        if (DesignerProperties.GetIsInDesignMode(new DependencyObject())) return;
+
+        Ini();
+    }
+    #region Field
+
+    #endregion
+
+    #region Inject
+
+    #endregion
+
+    #region Observable Property
+
+    #endregion
+
+    #region Property
+
+    public PlcService PlcService { get; set; }
+    
+
+    #endregion
+
+    #region Commands
+
+    #endregion
+
+    #region Method
+
+    void Ini()
+    {
+        Returning.Try(()=>
+        {
+            PlcService = new PlcService();
+            PlcService.Connect();
+        });
+        
+    }
+
+    #endregion
+
+}

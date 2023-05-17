@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net7.0-windows</TargetFramework>
+        <Nullable>disable</Nullable>
+        <UseWPF>true</UseWPF>
+        <AssemblyName>MgSoftDev.IndustrialController.SimulatorServerApp</AssemblyName>
+        <RootNamespace>MgSoftDev.IndustrialController.SimulatorServerApp</RootNamespace>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <PackageReference Include="JKang.IpcServiceFramework.Hosting" Version="3.1.0" />
+        <PackageReference Include="JKang.IpcServiceFramework.Hosting.Tcp" Version="3.1.0" />
+        <PackageReference Include="MaterialDesignColors" Version="2.1.2" />
+        <PackageReference Include="MaterialDesignThemes" Version="4.8.0" />
+        <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.4.0" />
+        <PackageReference Include="MgSoftDev.Controls.WPF.MaterialTheme" Version="1.4.0" />
+        <PackageReference Include="MgSoftDev.PrismPlus" Version="1.0.0" />
+        <PackageReference Include="MgSoftDev.Returning" Version="1.0.0" />
+        <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="7.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="7.0.0" />
+        <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+        <PackageReference Include="Syncfusion.Edit.WPF" Version="21.2.5" />
+    <PackageReference Include="Syncfusion.SfGrid.WPF" Version="21.2.5" />
+    <PackageReference Include="Syncfusion.Themes.MaterialLight.Wpf" Version="21.2.5" />
+    <PackageReference Include="Syncfusion.SfSkinManager.Wpf" Version="21.2.5" />
+    <PackageReference Include="Syncfusion.Themes.MaterialDark.Wpf" Version="21.2.5" />
+    <PackageReference Include="Syncfusion.Themes.MaterialLightBlue.Wpf" Version="21.2.5" />
+    <PackageReference Include="Syncfusion.Themes.MaterialDarkBlue.Wpf" Version="21.2.5" />
+    <PackageReference Include="syncfusion.ui.wpf.net" Version="21.1.35" />
+</ItemGroup>
+    
+    <ItemGroup>
+      <Page Update="Views\MainView.xaml">
+        <Generator>MSBuild:Compile</Generator>
+        <XamlRuntime>Wpf</XamlRuntime>
+        <SubType>Designer</SubType>
+      </Page>
+    </ItemGroup>
+    
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Core\Core.csproj" />
+      <ProjectReference Include="..\Simulator\Simulator.csproj" />
+    </ItemGroup>
+
+</Project>
