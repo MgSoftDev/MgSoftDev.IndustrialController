@@ -19,6 +19,11 @@ public class ControllerConfig
 
     #region Controller Methods
 
+    /// <summary>
+    /// Use this method to enable/disable cache for Controller
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
     public ControllerConfig SetCacheEnable(bool value = true)
     {
         CacheEnable = value;
@@ -26,6 +31,11 @@ public class ControllerConfig
         return this;
     }
 
+    /// <summary>
+    /// Use this method to set max event log queue for Controller
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
     public ControllerConfig SetControllerMaxEventLogQueue(int value)
     {
         ControllerMaxEventLogQueue = value;
@@ -37,6 +47,11 @@ public class ControllerConfig
 
     #region Tags Methods
 
+    /// <summary>
+    /// Use this method to enable/disable tag cache
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
     public ControllerConfig SetTagCacheEnable(bool value = true)
     {
         TagCacheEnable = value;
@@ -44,6 +59,11 @@ public class ControllerConfig
         return this;
     }
 
+    /// <summary>
+    /// Use this method to set max history changes queue for tag
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
     public ControllerConfig SetTagMaxHistoryChangesQueue(int value)
     {
         TagMaxHistoryChangesQueue = value;
@@ -51,6 +71,11 @@ public class ControllerConfig
         return this;
     }
 
+    /// <summary>
+    /// Use this method to set max event log queue for tag
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
     public ControllerConfig SetTagMaxEventLogQueue(int value)
     {
         TagMaxEventLogQueue = value;

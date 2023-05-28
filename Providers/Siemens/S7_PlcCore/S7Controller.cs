@@ -41,11 +41,22 @@ public class S7Controller : Controller
         return new S7Tag<T>(this, tagParameters);
     }
 
+    
+
     protected override void InternalConnect() { _ControllerNative.Open(); }
 
     protected override void InternalDisconnect() { _ControllerNative.Close(); }
 
-    protected override bool InternalIsConnected() { return _ControllerNative.IsConnected; }
+    protected override bool InternalIsConnected()                                    { return _ControllerNative.IsConnected; }
 
+    protected override bool InternalIsTagExist< T >(TagParameters parameters = null)
+    {
+        if (parameters == null) throw new NullReferenceException();
+        
+        if (parameters is not S7TagParameters tagParameters) throw new Exception("TagParameters must be of type S7TagParameters");
+        
+        var tag =new S7Tag<T>(this, tagParameters);
+        return tag.Read().Ok;
+    }
     #endregion
 }

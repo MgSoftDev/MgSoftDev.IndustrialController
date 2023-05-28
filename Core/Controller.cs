@@ -293,6 +293,29 @@ public abstract class Controller : BindableBase
         }
     }
 
+    public virtual Returning.Returning<bool> IsTagExist< T >(TagParameters parameters = null) where T : IEquatable<T>
+    {
+        lock ( _CreateTagLock )
+        {
+            var res = Returning<bool>.Try(()=>
+            {
+                if (parameters == null) return Returning.Returning.Error("TagParameters must be of type TagParameters");
+                
+                if(!IsConnected) return Returning.Returning.Error("Controller not connected");
+                
+                 return InternalIsTagExist<T>(parameters);
+            });
+
+            if(res.Ok)
+                AddEventLog("IsTagExist", false, "IsTagExist success ");
+            else
+                AddEventLog("IsTagExist", true, "IsTagExist error " );
+            
+            return res;
+        }
+    }
+    
+    
     public virtual IReadOnlyList<ITag> GetTags()
     {
         lock ( _CreateTagLock )
@@ -351,7 +374,16 @@ public abstract class Controller : BindableBase
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
     protected abstract Tag<T> InternalCreateTag< T >(TagParameters parameters = null) where T : IEquatable<T>;
-
+    /// <summary>
+    /// Check if tag exist in PLC <br/>
+    /// Note: This method is called from a lock, so it is thread safe. <br/>
+    /// Note: Not use try/catch, it will be handled by the caller. <br/>
+    /// </summary>
+    /// <param name="parameters"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    protected abstract bool InternalIsTagExist<T>(TagParameters parameters = null) where T : IEquatable<T>;
+    
     #endregion
 
     protected void OnConnectEvent(Controller    e) { ConnectEvent?.Invoke(this, e); }

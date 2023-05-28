@@ -41,6 +41,8 @@ public class SimulatorController : Controller
         return new SimulatorTag<T>(this, parameters);
     }
 
+    
+
     protected override void InternalConnect() { InternalIsConnected(); }
 
     protected override void InternalDisconnect() { }
@@ -52,6 +54,14 @@ public class SimulatorController : Controller
                false;
     }
 
+    protected override bool InternalIsTagExist< T >(TagParameters parameters = null)
+    {
+        if (parameters == null) throw new NullReferenceException();
+        
+        var tag =new SimulatorTag<T>(this, parameters);
+        
+        return tag.Read().Ok;
+    }
     #endregion
 
     void Ini()
