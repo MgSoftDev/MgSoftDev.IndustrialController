@@ -34,12 +34,20 @@ readonly S7TagParameters _Parameters;
 
 protected override T InternalRead()
 {
-  return  ( T ) _Controller._ControllerNative.Read(_Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, _Parameters.VarType, _Parameters.VarCount,_Parameters.BitAdr );
+  var res =  ( T ) Convert.ChangeType( _Controller._ControllerNative.Read(_Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, _Parameters.VarType, _Parameters.VarCount,_Parameters.BitAdr ),typeof(T));
+  ErrorCode        = "";
+  ErrorDescription = "";
+  Exists           = true;
+  return res;
 }
 
 protected override void InternalWrite(T value)
 {
     _Controller._ControllerNative.Write(_Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, value);
+    ErrorCode        = "";
+    ErrorDescription = "";
+    Exists           = true;
+    
 }
 
 protected override (string ErrorCode, string ErrorDescription, bool Exist) InternalUpdateStatus()

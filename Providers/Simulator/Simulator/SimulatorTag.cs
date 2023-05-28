@@ -28,7 +28,7 @@ public class SimulatorTag< T > : Tag<T> where T : IEquatable<T>
 
     protected override T InternalRead()
     {
-        var res=(T)Convert.ChangeType(_Controller._Controller.InvokeAsync(_ => _.ReadTag(_Tag)).Result, typeof(T));
+        var res=(T)Convert.ChangeType(_Controller._ControllerNative.InvokeAsync(_ => _.ReadTag(_Tag)).Result, typeof(T));
         ErrorCode = _Tag.ErrorCode.ToString();
         ErrorDescription = _Tag.ErrorCodeText;
         Exists = _Tag.Exist;
@@ -38,7 +38,7 @@ public class SimulatorTag< T > : Tag<T> where T : IEquatable<T>
     protected override void InternalWrite(T value)
     {
         _Tag.Value       = value;
-        _Controller._Controller.InvokeAsync(_ => _.WriteTag(_Tag)).Wait();
+        _Controller._ControllerNative.InvokeAsync(_ => _.WriteTag(_Tag)).Wait();
         ErrorCode        = _Tag.ErrorCode;
         ErrorDescription = _Tag.ErrorCodeText;
         Exists           = _Tag.Exist;

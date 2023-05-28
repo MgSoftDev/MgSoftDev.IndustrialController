@@ -20,7 +20,7 @@ public class SimulatorController : Controller
 
     #region Fields
 
-    internal IIpcClient<IPlc> _Controller;
+    internal IIpcClient<IPlc> _ControllerNative;
 
     #endregion
 
@@ -47,7 +47,7 @@ public class SimulatorController : Controller
 
     protected override bool InternalIsConnected()
     {
-        return _Controller?.InvokeAsync(_=>_.Alive())
+        return _ControllerNative?.InvokeAsync(_=>_.Alive())
                           .Result ??
                false;
     }
@@ -63,7 +63,7 @@ public class SimulatorController : Controller
         var clientFactory = serviceProvider.GetRequiredService<IIpcClientFactory<IPlc>>();
 
         // create client
-        _Controller = clientFactory.CreateClient($"{ServerIpAddress}:{ServerPort}");
+        _ControllerNative = clientFactory.CreateClient($"{ServerIpAddress}:{ServerPort}");
         serviceProvider.Dispose();
     }
 }

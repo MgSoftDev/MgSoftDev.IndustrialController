@@ -16,7 +16,10 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         Controller  = controller;
         Parameters  = parameters;
         ValueObject = Value;
+        Controller.ConnectEvent+= ControllerOnConnectEvent;
     }
+
+    
 
     #region Fields
 
@@ -115,6 +118,10 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     #region Methods
 
+    void ControllerOnConnectEvent(object sender, Controller e)
+    {
+       UpdateStatus();
+    }
 
     #region Virtual Methods
 

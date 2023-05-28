@@ -34,6 +34,8 @@ public class S7Controller : Controller
 
     protected override Tag<T> InternalCreateTag< T >(TagParameters parameters = null)
     {
+        if (parameters == null) throw new NullReferenceException();
+        
         if (parameters is not S7TagParameters tagParameters) throw new Exception("TagParameters must be of type S7TagParameters");
 
         return new S7Tag<T>(this, tagParameters);
