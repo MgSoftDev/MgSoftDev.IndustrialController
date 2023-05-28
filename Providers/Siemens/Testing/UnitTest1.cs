@@ -20,7 +20,7 @@ public class Tests
         
         
         // DI
-        ControllerFactory factory = new SimulatorControllerFactory(false,false);
+        ControllerFactory factory = new SimulatorControllerFactory();
         
         // consumir DI
         Controller plc3 = factory.New(new S7ControllerConnection(CpuType.S71500, "127.0.0.1",0,1));

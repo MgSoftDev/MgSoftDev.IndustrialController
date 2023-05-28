@@ -10,13 +10,13 @@ namespace MgSoftDev.IndustrialController.Simulator;
 
 public class SimulatorController : Controller
 {
-    public SimulatorController(string iPAddress, int port, Dictionary<string, object> parameters = null, bool tagCacheEnable = false) : base(
-        new ControllerConnection(iPAddress, port, parameters), tagCacheEnable)
+    public SimulatorController(string iPAddress, int port, Dictionary<string, object> parameters = null, ControllerConfig config =null) : base(
+        new ControllerConnection(iPAddress, port, parameters), config)
     {
         Ini();
     }
 
-    public SimulatorController(ControllerConnection controllerConnection, bool tagCacheEnable = false) : base(controllerConnection, tagCacheEnable) { Ini(); }
+    public SimulatorController(ControllerConnection controllerConnection, ControllerConfig config =null) : base(controllerConnection, config) { Ini(); }
 
     #region Fields
 

@@ -6,7 +6,7 @@ namespace MgSoftDev.IndustrialController.Simulator;
 public class SimulatorControllerFactory : ControllerFactory
 {
     
-    public SimulatorControllerFactory(bool cacheEnable, bool tagCacheEnable) : base(cacheEnable,tagCacheEnable)
+    public SimulatorControllerFactory(ControllerConfig config =null) : base(config)
     {
     }
     #region Overrides of ControllerFactory
@@ -15,7 +15,7 @@ public class SimulatorControllerFactory : ControllerFactory
     {
         if(connectionParameters == null) throw new ArgumentNullException(nameof(connectionParameters));
 
-        return new SimulatorController(connectionParameters,TagCacheEnable);
+        return new SimulatorController(connectionParameters,ControllerConfig);
     }
 
     #endregion

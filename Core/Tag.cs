@@ -105,7 +105,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
     public ConcurrentQueue<EventLogDto> EventLogs
     {
         get=>_EventLogs;
-        set=>SetProperty(ref _EventLogs, value);
+     protected   set=>SetProperty(ref _EventLogs, value);
     }
 
     #endregion

@@ -12,19 +12,22 @@ namespace MgSoftDev.IndustrialController.Core;
 
 public abstract class Controller : BindableBase
 {
-    protected Controller(ControllerConnection controllerConnection, bool tagCacheEnable)
+    protected Controller(ControllerConnection controllerConnection, ControllerConfig config =null)
     {
         ControllerConnection = controllerConnection;
-        TagCacheEnable  = tagCacheEnable;
+        
+        _ControllerConfig = config ?? new ControllerConfig();
+        TagCacheEnable    = _ControllerConfig.TagCacheEnable;
+        MaxEventLogQueue=_ControllerConfig.ControllerMaxEventLogQueue;
     }
 
     #region Fields
 
-    protected          CancellationTokenSource                  _PersistConnectCancellationTokenSource;
-    private            object                                   _ConnectLock      = 1;
-    private            object                                   _CreateTagLock    = 1;
-    protected readonly ConcurrentDictionary<string, ITag> _TagsCache = new();
-
+    protected          CancellationTokenSource            _PersistConnectCancellationTokenSource;
+    private            object                             _ConnectLock   = 1;
+    private            object                             _CreateTagLock = 1;
+    protected readonly ConcurrentDictionary<string, ITag> _TagsCache     = new();
+    ControllerConfig                                      _ControllerConfig;
     #endregion
 
 
@@ -34,7 +37,7 @@ public abstract class Controller : BindableBase
 
 
     public ControllerConnection ControllerConnection { get; private set; }
-    public bool                 TagCacheEnable       { get; }
+    public bool     TagCacheEnable       { get; }
 
     #endregion
 
@@ -97,7 +100,7 @@ public abstract class Controller : BindableBase
     public ConcurrentQueue<EventLogDto> EventLogs
     {
         get=>_EventLogs;
-        set=>SetProperty(ref _EventLogs, value);
+      protected  set=>SetProperty(ref _EventLogs, value);
     }
     #endregion
 
@@ -256,7 +259,10 @@ public abstract class Controller : BindableBase
                 if (parameters == null) return Returning.Returning.Error("TagParameters must be of type TagParameters");
                 if (!TagCacheEnable)
                 {
-                    return InternalCreateTag<T>(parameters);
+                    var tagNew= InternalCreateTag<T>(parameters);
+                    tagNew.MaxEventLogQueue       = _ControllerConfig.TagMaxEventLogQueue;
+                    tagNew.MaxHistoryChangesQueue = _ControllerConfig.TagMaxHistoryChangesQueue;
+                    return tagNew;
                 }
                 else
                 {
@@ -270,7 +276,8 @@ public abstract class Controller : BindableBase
                     {
                         var tagNew = InternalCreateTag<T>(parameters);
                         _TagsCache.TryAdd(id, tagNew);
-
+                        tagNew.MaxEventLogQueue       = _ControllerConfig.TagMaxEventLogQueue;
+                        tagNew.MaxHistoryChangesQueue = _ControllerConfig.TagMaxHistoryChangesQueue;
                         return tagNew;
                     }
                 }

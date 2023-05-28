@@ -9,9 +9,9 @@ namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 public class S7Controller : Controller
 {
-    public S7Controller(CpuType cpu, string ip, short rack, short slot, int port = 102, bool tagCacheEnable = false) : this(new S7ControllerConnection(cpu, ip, rack, slot, port), tagCacheEnable) { }
+    public S7Controller(CpuType cpu, string ip, short rack, short slot, int port = 102, ControllerConfig config =null) : this(new S7ControllerConnection(cpu, ip, rack, slot, port), config) { }
 
-    public S7Controller(S7ControllerConnection s7ControllerConnection, bool tagCacheEnable = false) : base(s7ControllerConnection, tagCacheEnable)
+    public S7Controller(S7ControllerConnection s7ControllerConnection, ControllerConfig config =null) : base(s7ControllerConnection, config)
     {
         _ControllerNative = new Plc(( S7.Net.CpuType ) S7ControllerConnection.Cpu, S7ControllerConnection.IpAddress, S7ControllerConnection.Port, S7ControllerConnection.Rack,
                                     S7ControllerConnection.Slot);

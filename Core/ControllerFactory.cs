@@ -1,4 +1,5 @@
-﻿using System.Collections.Concurrent;
+﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using MgSoftDev.Returning;
@@ -13,10 +14,11 @@ public abstract class ControllerFactory
     /// </summary>
     /// <param name="cacheEnable"></param>
     /// <param name="tagCacheEnable"></param>
-    public ControllerFactory(bool cacheEnable, bool tagCacheEnable)
+    public ControllerFactory(ControllerConfig config =null)
     {
-        CacheEnable    = cacheEnable;
-        TagCacheEnable = tagCacheEnable;
+        ControllerConfig = config?? new ControllerConfig();
+        
+        
     }
 
     #region Fields
@@ -26,8 +28,7 @@ public abstract class ControllerFactory
 
     #endregion
 
-    public bool CacheEnable    { get; }
-    public bool TagCacheEnable { get; }
+    public ControllerConfig ControllerConfig { get; }
 
 
     #region Methods
@@ -50,7 +51,7 @@ public abstract class ControllerFactory
             {
                 if (connectionParameters == null) return Returning.Returning.Error("connectionParameters is null");
 
-                if (!CacheEnable)
+                if (!ControllerConfig.CacheEnable)
                 {
                     return NewInternal(connectionParameters);
                 }
