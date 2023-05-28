@@ -72,9 +72,9 @@ public class PlcTagDto : BindableBase
         set=>SetProperty(ref _Exist, value);
     }
 
-    private int _ErrorCode;
+    private string _ErrorCode= string.Empty;
 
-    public int ErrorCode
+    public string ErrorCode
     {
         get=>_ErrorCode;
         set=>SetProperty(ref _ErrorCode, value);

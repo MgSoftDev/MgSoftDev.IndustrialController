@@ -3,14 +3,20 @@ using System.Linq;
 
 namespace MgSoftDev.IndustrialController.Core;
 
-public  class  TagParameters
+public class TagParameters
 {
-    public TagParameters(Dictionary<string, object> parameters )
+    public TagParameters(string displayTagName, string displayTagType, Dictionary<string, object> parameters)
     {
-        Parameters = parameters ?? new Dictionary<string, object>();
+        DisplayTagName = displayTagName;
+        DisplayTagType = displayTagType;
+        Parameters     = parameters ?? new Dictionary<string, object>();
     }
+
+    public string DisplayTagName { get; set; }
+    public string DisplayTagType { get; set; }
+
+
     public Dictionary<string, object> Parameters { get; protected set; }
 
     public string ParameterString=>$"{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value))}";
-
 }

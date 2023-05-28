@@ -9,55 +9,41 @@ namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 public class S7Controller : Controller
 {
-    public S7Controller(CpuType cpu, string ip, short rack, short slot, int port = 102):this(new S7ControllerConnection(cpu, ip, rack, slot, port))
+    public S7Controller(CpuType cpu, string ip, short rack, short slot, int port = 102, bool tagCacheEnable = false) : this(new S7ControllerConnection(cpu, ip, rack, slot, port), tagCacheEnable) { }
+
+    public S7Controller(S7ControllerConnection s7ControllerConnection, bool tagCacheEnable = false) : base(s7ControllerConnection, tagCacheEnable)
     {
-    }
-    public S7Controller(S7ControllerConnection s7ControllerConnection): base(s7ControllerConnection)
-    {
-        _ControllerNative = new Plc(( S7.Net.CpuType ) S7ControllerConnection.Cpu, S7ControllerConnection.IpAddress,S7ControllerConnection.Port , S7ControllerConnection.Rack, S7ControllerConnection.Slot);
+        _ControllerNative = new Plc(( S7.Net.CpuType ) S7ControllerConnection.Cpu, S7ControllerConnection.IpAddress, S7ControllerConnection.Port, S7ControllerConnection.Rack,
+                                    S7ControllerConnection.Slot);
     }
 
     #region Fields
 
     internal readonly Plc _ControllerNative;
+
     #endregion
 
     #region Properties
 
-    public S7ControllerConnection S7ControllerConnection => (S7ControllerConnection) base.ControllerConnection;
-    
-    
+    public S7ControllerConnection S7ControllerConnection=>( S7ControllerConnection ) base.ControllerConnection;
 
     #endregion
 
 
     #region Overrides of Controller
 
-    public override Returning.Returning<Tag<T>> CreateTag< T >(TagParameters parameters = null)
+    protected override Tag<T> InternalCreateTag< T >(TagParameters parameters = null)
     {
-        return Returning.Returning<Tag<T>>.Try(()=>
-        {
-            if (parameters == null || !( parameters is S7TagParameters )) return Returning.Returning.Error("TagParameters must be of type S7TagParameters");
+        if (parameters is not S7TagParameters tagParameters) throw new Exception("TagParameters must be of type S7TagParameters");
 
-            return new S7Tag<T>(this, ( S7TagParameters ) parameters);
-        });
-        
+        return new S7Tag<T>(this, tagParameters);
     }
 
-    protected override void InternalConnect()
-    {
-        _ControllerNative.Open();
-    }
+    protected override void InternalConnect() { _ControllerNative.Open(); }
 
-    protected override void InternalDisconnect()
-    {
-        _ControllerNative.Close();
-    }
+    protected override void InternalDisconnect() { _ControllerNative.Close(); }
 
-    protected override bool InternalIsConnected()
-    {
-        return _ControllerNative.IsConnected;
-    }
+    protected override bool InternalIsConnected() { return _ControllerNative.IsConnected; }
 
     #endregion
 }

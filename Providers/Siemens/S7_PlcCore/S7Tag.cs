@@ -6,7 +6,7 @@ namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 public class S7Tag< T > : Tag<T> where T : IEquatable<T>
 {
-public S7Tag(S7Controller controller, S7TagParameters parameters)  {
+public S7Tag(S7Controller controller, S7TagParameters parameters) : base(controller,parameters) {
     _Controller = controller;
     Parameters  = parameters;
 }
@@ -15,7 +15,8 @@ public S7Tag(S7Controller controller, S7TagParameters parameters)  {
 
 #region Field{
 
-readonly S7Controller _Controller; 
+readonly S7Controller    _Controller; 
+readonly S7TagParameters _Parameters;
 
 #endregion     
 
@@ -24,7 +25,6 @@ readonly S7Controller _Controller;
 
 
 #region Property
-public S7TagParameters Parameters { get; protected set; }
 
 #endregion
 
@@ -34,12 +34,18 @@ public S7TagParameters Parameters { get; protected set; }
 
 protected override T InternalRead()
 {
-  return  ( T ) _Controller._ControllerNative.Read(Parameters.DataType, Parameters.Db, Parameters.StartByteAdr, Parameters.VarType, Parameters.VarCount,Parameters.BitAdr );
+  return  ( T ) _Controller._ControllerNative.Read(_Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, _Parameters.VarType, _Parameters.VarCount,_Parameters.BitAdr );
 }
 
 protected override void InternalWrite(T value)
 {
-    _Controller._ControllerNative.Write(Parameters.DataType, Parameters.Db, Parameters.StartByteAdr, value);
+    _Controller._ControllerNative.Write(_Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, value);
+}
+
+protected override (string ErrorCode, string ErrorDescription, bool Exist) InternalUpdateStatus()
+{
+    InternalRead();
+    return (string.Empty, string.Empty, true);
 }
 
 #endregion

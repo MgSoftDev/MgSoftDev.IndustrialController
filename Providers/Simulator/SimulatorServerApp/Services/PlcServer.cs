@@ -27,13 +27,35 @@ public class PlcServer :BindableBase, IPlc
     {
         var t = GetTag(tag);
 
-        return t == null ? tag.Value : t.Value;
+        if (t == null) return tag.Value;
+        
+        if (t.ValueType != tag.ValueType)
+        {
+            t.ErrorCode     = "SimulatorServer_WrongType";
+            t.ErrorCodeText = "Wrong type";
+
+            throw new Exception("Wrong type the expected type is " + t.ValueType + " but the given type is " + tag.ValueType + " for tag " + tag.TagParameters.ParameterString);
+        }
+        else
+            return t.Value ;
+        
     }
 
     public void WriteTag(PlcTagDto tag)
     {
         var t = GetTag(tag);
-        if (t != null) t.Value = tag.Value;
+        if (t == null) return;
+
+        if (t.ValueType != tag.ValueType)
+        {
+            t.ErrorCode     = "SimulatorServer_WrongType";
+            t.ErrorCodeText = "Wrong type";
+
+            throw new Exception("Wrong type the expected type is " + t.ValueType + " but the given type is " + tag.ValueType + " for tag " + tag.TagParameters.ParameterString);
+        }
+        else
+            t.Value = tag.Value;
+        
         
     }
 

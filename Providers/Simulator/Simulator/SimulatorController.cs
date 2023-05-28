@@ -10,15 +10,13 @@ namespace MgSoftDev.IndustrialController.Simulator;
 
 public class SimulatorController : Controller
 {
-    public SimulatorController(string iPAddress, int port, Dictionary<string, object> parameters = null) :base (new ControllerConnection(iPAddress, port, parameters))
+    public SimulatorController(string iPAddress, int port, Dictionary<string, object> parameters = null, bool tagCacheEnable = false) : base(
+        new ControllerConnection(iPAddress, port, parameters), tagCacheEnable)
     {
         Ini();
     }
 
-    public SimulatorController(ControllerConnection controllerConnection) : base(controllerConnection)
-    {
-        Ini();
-    }
+    public SimulatorController(ControllerConnection controllerConnection, bool tagCacheEnable = false) : base(controllerConnection, tagCacheEnable) { Ini(); }
 
     #region Fields
 
@@ -36,35 +34,22 @@ public class SimulatorController : Controller
 
     #region Overrides of Controller
 
-    public override Returning.Returning<Tag<T>> CreateTag< T >(TagParameters parameters = null)
+    protected override Tag<T> InternalCreateTag< T >(TagParameters parameters = null)
     {
-        return Returning.Returning<Tag<T>>.Try(()=>
-        {
-            if (parameters == null) return Returning.Returning.Error("TagParameters must be of type TagParameters");
+        if (parameters == null) throw new NullReferenceException();
 
-            return  new SimulatorTag<T>(this, parameters);
-        });
+        return new SimulatorTag<T>(this, parameters);
     }
 
-    protected override void InternalConnect()
-    {
-       
-    }
+    protected override void InternalConnect() { InternalIsConnected(); }
 
     protected override void InternalDisconnect() { }
 
     protected override bool InternalIsConnected()
     {
-        try
-        {
-           return _Controller?.InvokeAsync(_=>_.Alive())
-                       .Result ??
-                false;
-        }
-        catch ( Exception e )
-        {
-            return false;
-        }
+        return _Controller?.InvokeAsync(_=>_.Alive())
+                          .Result ??
+               false;
     }
 
     #endregion

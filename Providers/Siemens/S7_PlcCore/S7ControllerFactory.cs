@@ -6,9 +6,13 @@ namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 public class S7ControllerFactory : ControllerFactory
 {
+    
+    public S7ControllerFactory(bool cacheEnable, bool tagCacheEnable) : base(cacheEnable,tagCacheEnable)
+    {
+    }
     #region Overrides of ControllerFactoryBase<ConnectionParameters>
 
-    public override Controller New(ControllerConnection controllerConnection)
+    protected override Controller NewInternal(ControllerConnection controllerConnection)
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
@@ -23,8 +27,9 @@ public class S7ControllerFactory : ControllerFactory
         var slot    = ( short ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Slot) ];
         var port    = ( int ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Port) ];
 
-        return new S7Controller(new S7ControllerConnection(cpuType, ip, rack, slot, port));
+        return new S7Controller(new S7ControllerConnection(cpuType, ip, rack, slot, port), TagCacheEnable);
     }
 
     #endregion
+
 }

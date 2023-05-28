@@ -37,7 +37,8 @@
                                    AutoGenerateColumns="False">
                 <Syncfusion:SfDataGrid.Columns>
                     <Syncfusion:GridTextColumn HeaderText="Ip Address" MappingName="ControllerConnection.IpAddress" />
-                    <Syncfusion:GridTextColumn HeaderText="Tag" MappingName="TagParameters.ParameterString" />
+                    <Syncfusion:GridTextColumn HeaderText="Tag Name" MappingName="TagParameters.DisplayTagName" />
+                    <Syncfusion:GridTextColumn HeaderText="Tag Type" MappingName="TagParameters.DisplayTagType" />
                     <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="Value" MappingName="Value" >
                         <!-- <Syncfusion:GridTextColumn.CellStyle> -->
                         <!--     <Style TargetType="Syncfusion:GridCell"> -->
@@ -45,11 +46,13 @@
                         <!--     </Style> -->
                         <!-- </Syncfusion:GridTextColumn.CellStyle> -->
                     </Syncfusion:GridTextColumn>
-                    <Syncfusion:GridTextColumn  HeaderText="Type" MappingName="ValueType" />
+                    <Syncfusion:GridTextColumn  HeaderText="Value Type" MappingName="ValueType" />
                     <Syncfusion:GridCheckBoxColumn AllowEditing="True" HeaderText="Exist" MappingName="Exist" />
-                    <Syncfusion:GridNumericColumn ParsingMode="Int" NumberDecimalDigits="0" AllowEditing="True" HeaderText="ErrorCode" MappingName="ErrorCode" />
+                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="ErrorCode" MappingName="ErrorCode" />
                     <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="ErrorCodeText"
                                                MappingName="ErrorCodeText" />
+                    
+                    <Syncfusion:GridTextColumn HeaderText="ParameterString" MappingName="TagParameters.ParameterString" />
                 </Syncfusion:SfDataGrid.Columns>
             </Syncfusion:SfDataGrid>
         </Grid>

@@ -6,19 +6,20 @@ namespace MgSoftDev.IndustrialController.Simulator;
 
 public class SimulatorTag< T > : Tag<T> where T : IEquatable<T>
 {
-    public SimulatorTag(SimulatorController controller, TagParameters parameters)  {
+    public SimulatorTag(SimulatorController controller, TagParameters parameters) : base(controller,parameters) {
         _Controller = controller;
-        Parameters  = parameters;
+        _Parameters  = parameters;
         _Tag        = new PlcTagDto(_Controller.ControllerConnection, parameters, typeof( T ), default( T ));
-        ValueObject = Value;
+       
     }
     #region Field
     readonly SimulatorController _Controller;
+    readonly TagParameters       _Parameters;
     readonly PlcTagDto           _Tag;
     #endregion
     
     #region Property
-    public TagParameters Parameters { get; protected set; }
+    
     #endregion
 
 
@@ -27,14 +28,26 @@ public class SimulatorTag< T > : Tag<T> where T : IEquatable<T>
 
     protected override T InternalRead()
     {
-        return (T)Convert.ChangeType(_Controller._Controller.InvokeAsync(_ => _.ReadTag(_Tag)).Result, typeof(T));
+        var res=(T)Convert.ChangeType(_Controller._Controller.InvokeAsync(_ => _.ReadTag(_Tag)).Result, typeof(T));
+        ErrorCode = _Tag.ErrorCode.ToString();
+        ErrorDescription = _Tag.ErrorCodeText;
+        Exists = _Tag.Exist;
+        return res;
     }
 
     protected override void InternalWrite(T value)
     {
-        _Tag.Value = value;
+        _Tag.Value       = value;
         _Controller._Controller.InvokeAsync(_ => _.WriteTag(_Tag)).Wait();
-        
+        ErrorCode        = _Tag.ErrorCode;
+        ErrorDescription = _Tag.ErrorCodeText;
+        Exists           = _Tag.Exist;
+    }
+
+    protected override (string ErrorCode, string ErrorDescription, bool Exist) InternalUpdateStatus()
+    {
+        InternalRead();
+        return ( _Tag.ErrorCode.ToString(), _Tag.ErrorCodeText, _Tag.Exist );
     }
 
     #endregion
