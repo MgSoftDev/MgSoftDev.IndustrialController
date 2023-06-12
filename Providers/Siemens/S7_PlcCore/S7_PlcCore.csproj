@@ -5,6 +5,7 @@
         <LangVersion>11</LangVersion>
         <AssemblyName>MgSoftDev.IndustrialController.Siemens.S7_PlcCore</AssemblyName>
         <RootNamespace>MgSoftDev.IndustrialController.Siemens.S7_PlcCore</RootNamespace>
+        
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>MgSoftDev.IndustrialController.Siemens.S7_PlcCore</PackageId>
         <Title>MgSoftDev.IndustrialController.Siemens.S7_PlcCore</Title>

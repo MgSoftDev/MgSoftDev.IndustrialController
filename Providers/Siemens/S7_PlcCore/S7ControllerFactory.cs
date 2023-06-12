@@ -16,9 +16,9 @@ public class S7ControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
-        if(controllerConnection.Parameters.ContainsKey("nameof(S7ControllerConnection.Cpu)")) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Cpu)}");
-        if(controllerConnection.Parameters.ContainsKey("nameof(S7ControllerConnection.Rack)")) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Rack)}");
-        if(controllerConnection.Parameters.ContainsKey("nameof(S7ControllerConnection.Slot)")) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Slot)}");
+        if(controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Cpu))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Cpu)}");
+        if(controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Rack))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Rack)}");
+        if(controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Slot))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Slot)}");
         
         
         var cpuType = ( CpuType ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Cpu) ];
