@@ -6,6 +6,7 @@ namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix;
 
 public class LogixTagParameters: TagParameters
 {
+    
     public LogixTagParameters(string tagName, TagType tagType):base(tagName,tagType.ToString(),new Dictionary<string, object>(){{nameof(Length),1},{nameof(AlignArray),false}} )
     {
         TagName = tagName;

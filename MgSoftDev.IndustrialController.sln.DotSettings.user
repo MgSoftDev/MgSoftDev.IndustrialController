@@ -3,4 +3,7 @@
 	<s:String x:Key="/Default/Environment/AssemblyExplorer/XmlDocument/@EntryValue">&lt;AssemblyExplorer&gt;&#xD;
   &lt;Assembly Path="C:\Users\miger\.nuget\packages\mgsoftdev.returning\1.0.0\lib\net7.0\MgSoftDev.Returning.dll" /&gt;&#xD;
   &lt;Assembly Path="C:\Users\miger\.nuget\packages\mgsoftdev.returning\1.0.0\lib\netstandard2.0\MgSoftDev.Returning.dll" /&gt;&#xD;
-&lt;/AssemblyExplorer&gt;</s:String></wpf:ResourceDictionary>
+  &lt;Assembly Path="C:\Users\miger\.nuget\packages\mgsoftlogixv7\7.0.0\lib\net48\INGEAR.NET.Logix.dll" /&gt;&#xD;
+&lt;/AssemblyExplorer&gt;</s:String>
+	<s:Boolean x:Key="/Default/UserDictionary/Words/=Ingear/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UserDictionary/Words/=Logix/@EntryIndexedValue">True</s:Boolean></wpf:ResourceDictionary>

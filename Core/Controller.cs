@@ -285,7 +285,7 @@ public abstract class Controller : BindableBase
             });
 
             if(res.Ok)
-                AddEventLog("CreateTag", false, "CreateTag success "+ res.Value.Parameters.ParameterString);
+                AddEventLog("CreateTag", false, "CreateTag success " + res.Value.Parameters.ParameterString + " Is Cache" + TagCacheEnable);
             else
                 AddEventLog("CreateTag", true, "CreateTag error " + res.Value.Parameters.ParameterString);
             

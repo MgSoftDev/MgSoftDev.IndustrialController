@@ -31,6 +31,7 @@ public class LogixTag< T > : Tag<T> where T : IEquatable<T>
         ErrorDescription = _TagNative.ErrorString;
         Exists           = _TagNative.QualityCode == InGear.ResultCode.QUAL_GOOD;
 
+        if (_TagNative.Value == null) throw new Exception("Tag value is null");
         return ( T ) Convert.ChangeType(_TagNative.Value, typeof( T ));
     }
 

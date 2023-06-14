@@ -158,6 +158,9 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         {
         }
     }
+
+    #region Read
+
     public virtual Returning.Returning Read()
     {
         lock ( _Lock )
@@ -230,8 +233,13 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     public virtual ReturningAsync<bool> ReadToAsync(Func<T, bool> expectedCondition, TimeSpan timeout, CancellationToken token = default( CancellationToken ))
     {
-        return Returning.Returning<bool>.TryTask(()=>ReadTo(expectedCondition, timeout));
+        return Returning<bool>.TryTask(()=>ReadTo(expectedCondition, timeout));
     }
+    
+
+    #endregion
+    
+    #region Write
 
     public virtual Returning.Returning Write(T value)
     {
@@ -258,7 +266,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
             if (!res.Ok)
             {
-                AddEventLog("Write", true, "Error occured to try read tag value");
+                AddEventLog("Write", true, "Error occured to try write tag value");
                 ErrorCode        = "API_Write";
                 ErrorDescription = "Error occured to try write tag value";
             }
@@ -277,6 +285,8 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
     public virtual Returning.Returning Write(object value) { return Returning.Returning.Try(()=>Write(( T ) Convert.ChangeType(value, typeof( T )))); }
 
     public virtual ReturningAsync WriteAsync(object value, CancellationToken token = default( CancellationToken )) { return Returning.Returning.TryTask(()=>Write(value)); }
+
+    #endregion
 
     public virtual Returning.Returning UpdateStatus()
     {
