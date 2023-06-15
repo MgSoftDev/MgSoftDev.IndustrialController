@@ -16,16 +16,16 @@ public class S7ControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
-        if(controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Cpu))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Cpu)}");
-        if(controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Rack))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Rack)}");
-        if(controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Slot))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Slot)}");
+        if(!controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Cpu))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Cpu)}");
+        if(!controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Rack))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Rack)}");
+        if(!controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Slot))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Slot)}");
         
         
         var cpuType = ( CpuType ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Cpu) ];
-        var ip      = ( string ) controllerConnection.Parameters[ nameof(S7ControllerConnection.IpAddress) ];
+        var ip      = controllerConnection.IpAddress;
         var rack    = ( short ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Rack) ];
         var slot    = ( short ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Slot) ];
-        var port    = ( int ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Port) ];
+        var port    = controllerConnection.Port;
 
         return new S7Controller(new S7ControllerConnection(cpuType, ip, rack, slot, port), ControllerConfig);
     }

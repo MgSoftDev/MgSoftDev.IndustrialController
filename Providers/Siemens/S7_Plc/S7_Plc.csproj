@@ -16,10 +16,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="S7netplus" Version="0.16.0" />
-    </ItemGroup>
-
-    <ItemGroup>
       <ProjectReference Include="..\..\..\Core\Core.csproj" />
     </ItemGroup>
 

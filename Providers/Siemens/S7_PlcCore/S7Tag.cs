@@ -1,63 +1,102 @@
 ﻿using System;
+using System.Linq;
 using MgSoftDev.IndustrialController.Core;
 using MgSoftDev.IndustrialController.Siemens.S7_Plc;
+using S7.Net;
+using DataType = S7.Net.DataType;
+using VarType = S7.Net.VarType;
 
 namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 public class S7Tag< T > : Tag<T> where T : IEquatable<T>
 {
-public S7Tag(S7Controller controller, S7TagParameters parameters) : base(controller,parameters) {
-    _Controller = controller;
-    Parameters  = parameters;
-}
+    public S7Tag(S7Controller controller, S7TagParameters parameters) : base(controller, parameters)
+    {
+        _Controller  = controller;
+        _Parameters  = parameters;
+         _EmptyString = Enumerable.Range(0, _Parameters.VarCount <3?1:_Parameters.VarCount -2).Select(e => ((char)0).ToString()).Aggregate((x, y) => x + y) ;
+    }
 
 
+    #region Field{
 
-#region Field{
+    readonly string _EmptyString;
+    readonly S7Controller    _Controller;
+    readonly S7TagParameters _Parameters;
 
-readonly S7Controller    _Controller; 
-readonly S7TagParameters _Parameters;
-
-#endregion     
-
-
+    #endregion
 
 
+    #region Property
 
-#region Property
+    #endregion
 
-#endregion
+    #region Method
 
-#region Method
+    #region Overrides of Tag<T>
 
-#region Overrides of Tag<T>
+    protected override T InternalRead()
+    {
+        var res = ( T ) Convert.ChangeType(
+            _Controller._ControllerNative.Read(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, ( VarType ) _Parameters.VarType, _Parameters.VarCount, _Parameters.BitAdr),
+            typeof( T ));
+        
+        if(res!= null &&( _Parameters.VarType == S7_Plc.VarType.String || _Parameters.VarType == S7_Plc.VarType.S7String || _Parameters.VarType == S7_Plc.VarType.S7WString ))
+        {
+            var str = res.ToString();
+            
+            if (str.StartsWith("?") && str.Length>1)
+            {
+                var length = ( byte ) str[ 1 ];
+                str = str.Substring(2, length<=(_Parameters.VarCount-2)?length:(_Parameters.VarCount-2));
+            }
+            
+            str =str.Replace(Convert.ToChar(0)
+                                        .ToString(), "");
 
-protected override T InternalRead()
-{
-  var res =  ( T ) Convert.ChangeType( _Controller._ControllerNative.Read(_Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, _Parameters.VarType, _Parameters.VarCount,_Parameters.BitAdr ),typeof(T));
-  ErrorCode        = "";
-  ErrorDescription = "";
-  Exists           = true;
-  return res;
-}
+            res = ( T ) (object)str;
+        }
+        ErrorCode        = "";
+        ErrorDescription = "";
+        Exists           = true;
 
-protected override void InternalWrite(T value)
-{
-    _Controller._ControllerNative.Write(_Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, value);
-    ErrorCode        = "";
-    ErrorDescription = "";
-    Exists           = true;
-    
-}
+        return res;
+    }
 
-protected override (string ErrorCode, string ErrorDescription, bool Exist) InternalUpdateStatus()
-{
-    InternalRead();
-    return (string.Empty, string.Empty, true);
-}
+    protected override void InternalWrite(T value)
+    {
+        if( _Parameters.VarType == S7_Plc.VarType.String || _Parameters.VarType == S7_Plc.VarType.S7String || _Parameters.VarType == S7_Plc.VarType.S7WString )
+        {
+            var str = value?.ToString() ??"";
+            var len = str.Length >_Parameters.VarCount - 2?_Parameters.VarCount - 2:str.Length;
+            // Take maximum _Parameters.VarCount-2 characters
+            str = str + _EmptyString;
+            str = len > _Parameters.VarCount - 2 ? str.Substring(0, _Parameters.VarCount - 2) : str;
+            str = $"?{( char ) (len)}{str}";
+            
+            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, str,-1);
+        }
+        else if (_Parameters.VarType == S7_Plc.VarType.Bit)
+        {
+            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, value,_Parameters.BitAdr);
+        }
+        else
+        {
+            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, value,-1);
+        }
+        ErrorCode        = "";
+        ErrorDescription = "";
+        Exists           = true;
+    }
 
-#endregion
+    protected override (string ErrorCode, string ErrorDescription, bool Exist) InternalUpdateStatus()
+    {
+        InternalRead();
 
-#endregion
+        return ( string.Empty, string.Empty, true );
+    }
 
+    #endregion
+
+    #endregion
 }

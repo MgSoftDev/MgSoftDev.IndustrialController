@@ -13,13 +13,14 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 {
     public Tag(Controller controller, TagParameters parameters)
     {
-        Controller  = controller;
-        Parameters  = parameters;
-        ValueObject = Value;
-        Controller.ConnectEvent+= ControllerOnConnectEvent;
+        Controller                 =  controller;
+        Parameters                 =  parameters;
+        ValueObject                =  Value;
+        Controller.ConnectEvent    += ControllerOnConnectEvent;
+        controller.DisconnectEvent += ControllerOnDisconnectEvent;
     }
 
-    
+
 
     #region Fields
 
@@ -120,9 +121,13 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     void ControllerOnConnectEvent(object sender, Controller e)
     {
-       UpdateStatus();
+        UpdateStatus();
     }
 
+    void ControllerOnDisconnectEvent(object sender, Controller e)
+    {
+        Exists = false;
+    }
     #region Virtual Methods
 
     protected virtual void AddTagHistoryChange(object value, ITag.ValueChangeType valueChangeType)
@@ -294,9 +299,6 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         {
             var res = Returning.Returning.Try(()=>
             {
-                ErrorCode        = string.Empty;
-                ErrorDescription = string.Empty;
-
                 if (!Controller.IsConnected) return Returning.Returning.Error("Controller is not connected");
 
                 var (errorCode, errorDescription, exist) = InternalUpdateStatus();
@@ -313,6 +315,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                 AddEventLog("UpdateStatus", true, "Error occured to try update tag status");
                 ErrorCode        = "API_UpdateStatus";
                 ErrorDescription = "Error occured to try update tag status";
+                Exists           = false;
             }
             else
                 AddEventLog("UpdateStatus", false, "Tag status updated");

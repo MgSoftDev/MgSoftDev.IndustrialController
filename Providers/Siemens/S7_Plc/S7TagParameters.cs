@@ -6,7 +6,7 @@ namespace MgSoftDev.IndustrialController.Siemens.S7_Plc;
 
 public class S7TagParameters : TagParameters
 {
-    public S7TagParameters(S7.Net.DataType dataType, int db, int startByteAdr, S7.Net.VarType varType, int varCount, byte bitAdr = 0):base(null,null,null)
+    public S7TagParameters(DataType dataType, int db, VarType varType, int startByteAdr, byte bitAdr = 0, int varCount =1):base(null,null,null)
     {
         DataType     = dataType;
         Db           = db;
@@ -20,10 +20,10 @@ public class S7TagParameters : TagParameters
     public S7TagParameters(string address) : base(null,null,null)
     {
         Parse(address,  out var dataType, out var dbNumber, out var  varType, out var startByte, out var bitNumber);
-        DataType     = ( S7.Net.DataType ) dataType;
+        DataType     = dataType;
         Db           = dbNumber;
         StartByteAdr = startByte;
-        VarType      = ( S7.Net.VarType ) varType;
+        VarType      = varType;
         BitAdr       = ( byte ) bitNumber;
         Ini();
     }
@@ -32,10 +32,10 @@ public class S7TagParameters : TagParameters
     #region Properties
 
 
-    public S7.Net.DataType DataType     { get; }
+    public DataType DataType     { get; }
     public int             Db           { get; }
     public int             StartByteAdr { get; }
-    public S7.Net.VarType  VarType      { get; }
+    public VarType  VarType      { get; }
     public int             VarCount     { get; }
     public byte            BitAdr       { get; }
     
