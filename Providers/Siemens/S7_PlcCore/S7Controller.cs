@@ -4,6 +4,8 @@ using MgSoftDev.IndustrialController.Core;
 using MgSoftDev.IndustrialController.Siemens.S7_Plc;
 using S7.Net;
 using CpuType = MgSoftDev.IndustrialController.Siemens.S7_Plc.CpuType;
+using DataType = MgSoftDev.IndustrialController.Siemens.S7_Plc.DataType;
+using VarType = MgSoftDev.IndustrialController.Siemens.S7_Plc.VarType;
 
 namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
@@ -36,9 +38,25 @@ public class S7Controller : Controller
     {
         if (parameters == null) throw new NullReferenceException();
 
-        if (parameters is not S7TagParameters tagParameters) throw new Exception("TagParameters must be of type S7TagParameters");
+        if (parameters is S7TagParameters tagParameters) return new S7Tag<T>(this, tagParameters);
 
-        return new S7Tag<T>(this, tagParameters);
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.DataType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.DataType)}");
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.Db))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.Db)}");
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.VarType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.VarType)}");
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.StartByteAdr))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.StartByteAdr)}");
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.BitAdr))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.BitAdr)}");
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.VarCount))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.VarCount)}");
+
+
+        var dataType     = (DataType)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.DataType) ],typeof(DataType));
+        var db           = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.Db) ],typeof(int));
+        var varType      = (VarType)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.VarType) ],typeof(VarType));
+        var startByteAdr = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.StartByteAdr) ],typeof(int));
+        var bitAdr       = (byte)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.BitAdr) ], typeof(byte));
+        var varCount     = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.VarCount) ],typeof(int));
+
+        
+        return new S7Tag<T>(this, new S7TagParameters(dataType, db, varType, startByteAdr, bitAdr, varCount));
     }
 
 
@@ -46,17 +64,25 @@ public class S7Controller : Controller
 
     protected override void InternalDisconnect() { _ControllerNative.Close(); }
 
-    protected override bool InternalIsConnected() { return _ControllerNative.IsConnected; }
+    protected override bool InternalIsConnected()
+    {
+        try
+        {
+            // do implement this because the library does not provide a way to check if the controller is connected
+            _ControllerNative.Read("DB1.DBX0.0"); //TODO: Find a better way to check if the controller is connected
+        }
+        catch ( Exception e )
+        {
+        }
+
+        return _ControllerNative.IsConnected;
+    }
 
     protected override bool InternalIsTagExist< T >(TagParameters parameters = null)
     {
-        if (parameters == null) throw new NullReferenceException();
+         var tag = InternalCreateTag<T>(parameters);
 
-        if (parameters is not S7TagParameters tagParameters) throw new Exception("TagParameters must be of type S7TagParameters");
-
-        var tag = new S7Tag<T>(this, tagParameters);
-
-        var res =tag.UpdateStatus();
+        var res = tag.UpdateStatus();
 
         return res.Ok && tag.Exists;
     }

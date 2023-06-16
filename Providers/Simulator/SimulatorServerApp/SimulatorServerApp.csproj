@@ -12,24 +12,24 @@
     <ItemGroup>
         <PackageReference Include="JKang.IpcServiceFramework.Hosting" Version="3.1.0" />
         <PackageReference Include="JKang.IpcServiceFramework.Hosting.Tcp" Version="3.1.0" />
-        <PackageReference Include="MaterialDesignColors" Version="2.1.2" />
-        <PackageReference Include="MaterialDesignThemes" Version="4.8.0" />
+        <PackageReference Include="MaterialDesignColors" Version="2.1.4" />
+        <PackageReference Include="MaterialDesignThemes" Version="4.9.0" />
         <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.4.0" />
         <PackageReference Include="MgSoftDev.Controls.WPF.MaterialTheme" Version="1.4.0" />
         <PackageReference Include="MgSoftDev.PrismPlus" Version="1.0.0" />
-        <PackageReference Include="MgSoftDev.Returning" Version="1.0.0" />
-        <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.0" />
+        <PackageReference Include="MgSoftDev.Returning" Version="1.0.2" />
+        <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.1" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="7.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Hosting" Version="7.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="7.0.1" />
         <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
-        <PackageReference Include="Syncfusion.Edit.WPF" Version="21.2.5" />
-    <PackageReference Include="Syncfusion.SfGrid.WPF" Version="21.2.5" />
-    <PackageReference Include="Syncfusion.Themes.MaterialLight.Wpf" Version="21.2.5" />
-    <PackageReference Include="Syncfusion.SfSkinManager.Wpf" Version="21.2.5" />
-    <PackageReference Include="Syncfusion.Themes.MaterialDark.Wpf" Version="21.2.5" />
-    <PackageReference Include="Syncfusion.Themes.MaterialLightBlue.Wpf" Version="21.2.5" />
-    <PackageReference Include="Syncfusion.Themes.MaterialDarkBlue.Wpf" Version="21.2.5" />
-    <PackageReference Include="syncfusion.ui.wpf.net" Version="21.1.35" />
+        <PackageReference Include="Syncfusion.Edit.WPF" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.SfGrid.WPF" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.Themes.MaterialLight.Wpf" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.SfSkinManager.Wpf" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.Themes.MaterialDark.Wpf" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.Themes.MaterialLightBlue.Wpf" Version="21.2.10" />
+    <PackageReference Include="Syncfusion.Themes.MaterialDarkBlue.Wpf" Version="21.2.10" />
+    <PackageReference Include="syncfusion.ui.wpf.net" Version="21.2.10" />
 </ItemGroup>
     
     <ItemGroup>

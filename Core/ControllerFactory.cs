@@ -2,7 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using MgSoftDev.Returning;
+using MgSoftDev.ReturningCore;
 
 namespace MgSoftDev.IndustrialController.Core;
 
@@ -49,7 +49,7 @@ public abstract class ControllerFactory
         {
             return Returning<Controller>.Try(()=>
             {
-                if (connectionParameters == null) return Returning.Returning.Error("connectionParameters is null");
+                if (connectionParameters == null) return Returning.Error("connectionParameters is null");
 
                 if (!ControllerConfig.CacheEnable)
                 {

@@ -23,10 +23,10 @@ public class LogixControllerFactory : ControllerFactory
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(LogixControllerConnection.Path)}");
 
 
-        var cpuType = ( CpuType ) controllerConnection.Parameters[ nameof(LogixControllerConnection.Cpu) ];
+        var cpuType = ( CpuType ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(LogixControllerConnection.Cpu) ], typeof(CpuType));
         var ip      = controllerConnection.IpAddress;
-        var timeout = ( int ) controllerConnection.Parameters[ nameof(LogixControllerConnection.Timeout) ];
-        var path    = ( string ) controllerConnection.Parameters[ nameof(LogixControllerConnection.Path) ];
+        var timeout = ( int ) Convert.ChangeType( controllerConnection.Parameters[ nameof(LogixControllerConnection.Timeout) ], typeof(int));
+        var path    = ( string ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(LogixControllerConnection.Path) ], typeof(string));
         var port    = controllerConnection.Port;
 
         return new LogixController(new LogixControllerConnection(cpuType, ip, timeout, path), ControllerConfig);

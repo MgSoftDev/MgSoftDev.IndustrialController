@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using MgSoftDev.IndustrialController.Core.Dtos;
-using MgSoftDev.Returning;
 using MgSoftDev.IndustrialController.Core.Helpers;
+using MgSoftDev.ReturningCore;
 
 namespace MgSoftDev.IndustrialController.Core;
 
@@ -19,7 +20,6 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         Controller.ConnectEvent    += ControllerOnConnectEvent;
         controller.DisconnectEvent += ControllerOnDisconnectEvent;
     }
-
 
 
     #region Fields
@@ -106,7 +106,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
     public ConcurrentQueue<EventLogDto> EventLogs
     {
         get=>_EventLogs;
-     protected   set=>SetProperty(ref _EventLogs, value);
+        protected set=>SetProperty(ref _EventLogs, value);
     }
 
     #endregion
@@ -119,15 +119,10 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     #region Methods
 
-    void ControllerOnConnectEvent(object sender, Controller e)
-    {
-        UpdateStatus();
-    }
+    void ControllerOnConnectEvent(object sender, Controller e) { UpdateStatus(); }
 
-    void ControllerOnDisconnectEvent(object sender, Controller e)
-    {
-        Exists = false;
-    }
+    void ControllerOnDisconnectEvent(object sender, Controller e) { Exists = false; }
+
     #region Virtual Methods
 
     protected virtual void AddTagHistoryChange(object value, ITag.ValueChangeType valueChangeType)
@@ -166,16 +161,16 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
     #region Read
 
-    public virtual Returning.Returning Read()
+    public virtual Returning Read()
     {
         lock ( _Lock )
         {
-            var res = Returning.Returning.Try(()=>
+            var res = Returning.Try(()=>
             {
                 ErrorCode        = string.Empty;
                 ErrorDescription = string.Empty;
 
-                if (!Controller.IsConnected) return Returning.Returning.Error("Controller is not connected");
+                if (!Controller.IsConnected) return Returning.Error("Controller is not connected");
 
                 var oldValue = Value;
                 Value       = InternalRead();
@@ -187,7 +182,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                     OnValueChangeEvent(ITag.ValueChangeType.Read);
                 }
 
-                return Returning.Returning.Success();
+                return Returning.Success();
             });
 
             if (!res.Ok)
@@ -195,6 +190,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                 AddEventLog("Read", true, "Error occured to try read tag value");
                 ErrorCode        = "API_Read";
                 ErrorDescription = "Error occured to try read tag value";
+                
             }
             else
             {
@@ -205,7 +201,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         }
     }
 
-    public virtual ReturningAsync ReadAsync(CancellationToken token = default( CancellationToken )) { return Returning.Returning.TryTask(Read); }
+    public virtual ReturningAsync ReadAsync(CancellationToken token = default( CancellationToken )) { return Returning.TryTask(Read); }
 
     public virtual Returning<bool> ReadTo(Func<T, bool> expectedCondition, TimeSpan timeout)
     {
@@ -228,10 +224,8 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
             return false;
         });
 
-        if(res.Ok)
-            AddEventLog("ReadTo", false, "Tag value read to expected condition which is " + res.Value);
-        else
-            AddEventLog("ReadTo", true, "Error occured to try read tag value to expected condition");
+        if (res.Ok) AddEventLog("ReadTo", false, "Tag value read to expected condition which is " + res.Value);
+        else AddEventLog("ReadTo", true, "Error occured to try read tag value to expected condition");
 
         return res;
     }
@@ -240,33 +234,32 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
     {
         return Returning<bool>.TryTask(()=>ReadTo(expectedCondition, timeout));
     }
-    
 
     #endregion
-    
+
     #region Write
 
-    public virtual Returning.Returning Write(T value)
+    public virtual Returning Write(T value)
     {
         lock ( _Lock )
         {
-            var res = Returning.Returning.Try(()=>
+            var res = Returning.Try(()=>
             {
                 ErrorCode        = string.Empty;
                 ErrorDescription = string.Empty;
 
-                if (!Controller.IsConnected) return Returning.Returning.Error("Controller is not connected");
+                if (!Controller.IsConnected) return Returning.Error("Controller is not connected");
 
                 InternalWrite(value);
 
-                if (Value.Equals(value)) return Returning.Returning.Success();
+                if (Value.Equals(value)) return Returning.Success();
 
                 Value       = value;
                 ValueObject = Value;
                 AddTagHistoryChange(Value, ITag.ValueChangeType.Write);
                 OnValueChangeEvent(ITag.ValueChangeType.Write);
 
-                return Returning.Returning.Success();
+                return Returning.Success();
             });
 
             if (!res.Ok)
@@ -284,22 +277,22 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         }
     }
 
-    public virtual ReturningAsync WriteAsync(T value, CancellationToken token = default( CancellationToken )) { return Returning.Returning.TryTask(()=>Write(value)); }
+    public virtual ReturningAsync WriteAsync(T value, CancellationToken token = default( CancellationToken )) { return Returning.TryTask(()=>Write(value)); }
 
 
-    public virtual Returning.Returning Write(object value) { return Returning.Returning.Try(()=>Write(( T ) Convert.ChangeType(value, typeof( T )))); }
+    public virtual Returning Write(object value) { return Returning.Try(()=>Write(( T ) Convert.ChangeType(value, typeof( T )))); }
 
-    public virtual ReturningAsync WriteAsync(object value, CancellationToken token = default( CancellationToken )) { return Returning.Returning.TryTask(()=>Write(value)); }
+    public virtual ReturningAsync WriteAsync(object value, CancellationToken token = default( CancellationToken )) { return Returning.TryTask(()=>Write(value)); }
 
     #endregion
 
-    public virtual Returning.Returning UpdateStatus()
+    public virtual Returning UpdateStatus()
     {
         lock ( _Lock )
         {
-            var res = Returning.Returning.Try(()=>
+            var res = Returning.Try(()=>
             {
-                if (!Controller.IsConnected) return Returning.Returning.Error("Controller is not connected");
+                if (!Controller.IsConnected) return Returning.Error("Controller is not connected");
 
                 var (errorCode, errorDescription, exist) = InternalUpdateStatus();
 
@@ -307,7 +300,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                 ErrorDescription = errorDescription;
                 Exists           = exist;
 
-                return Returning.Returning.Success();
+                return Returning.Success();
             });
 
             if (!res.Ok)
@@ -317,8 +310,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                 ErrorDescription = "Error occured to try update tag status";
                 Exists           = false;
             }
-            else
-                AddEventLog("UpdateStatus", false, "Tag status updated");
+            else AddEventLog("UpdateStatus", false, "Tag status updated");
 
             return res;
         }
@@ -388,9 +380,9 @@ public interface ITag
 
     #endregion
 
-    Returning.Returning Read();
+    Returning Read();
     ReturningAsync      ReadAsync(CancellationToken token = default( CancellationToken ));
-    Returning.Returning Write(object                value);
+    Returning Write(object                value);
     ReturningAsync      WriteAsync(object           value, CancellationToken token = default( CancellationToken ));
 
     public enum ValueChangeType

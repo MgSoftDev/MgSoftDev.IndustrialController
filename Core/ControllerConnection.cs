@@ -16,7 +16,7 @@ public  class ControllerConnection
 
     public Dictionary<string, object> Parameters { get; protected set; }
 
-    public string ConnectionString=>$"IpAddress:{IpAddress}|Port:{Port}|{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value))}";
+    public string ConnectionString=>$"IpAddress:{IpAddress}|Port:{Port}|{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value).OrderBy(o=>o) )}";
     
     
   

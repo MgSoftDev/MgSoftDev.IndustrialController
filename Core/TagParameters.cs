@@ -18,5 +18,5 @@ public class TagParameters
 
     public Dictionary<string, object> Parameters { get; protected set; }
 
-    public virtual string ParameterString=>$"{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value))}";
+    public virtual string ParameterString=>$"{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value).OrderBy(o=>o))}";
 }

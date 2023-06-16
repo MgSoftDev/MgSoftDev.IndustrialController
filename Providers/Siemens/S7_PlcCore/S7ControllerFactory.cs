@@ -21,11 +21,11 @@ public class S7ControllerFactory : ControllerFactory
         if(!controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Slot))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Slot)}");
         
         
-        var cpuType = ( CpuType ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Cpu) ];
+        var cpuType = ( CpuType ) Convert.ChangeType( controllerConnection.Parameters[ nameof(S7ControllerConnection.Cpu) ], typeof(CpuType)) ;
         var ip      = controllerConnection.IpAddress;
-        var rack    = ( short ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Rack) ];
-        var slot    = ( short ) controllerConnection.Parameters[ nameof(S7ControllerConnection.Slot) ];
-        var port    = controllerConnection.Port;
+        var rack    = ( short )  Convert.ChangeType(controllerConnection.Parameters[ nameof(S7ControllerConnection.Rack) ], typeof(short)) ;
+        var slot    = ( short )  Convert.ChangeType(controllerConnection.Parameters[ nameof(S7ControllerConnection.Slot) ], typeof(short)) ;
+        var port    = controllerConnection.Port; 
 
         return new S7Controller(new S7ControllerConnection(cpuType, ip, rack, slot, port), ControllerConfig);
     }

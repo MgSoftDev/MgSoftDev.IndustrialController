@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Windows;
-using MgSoftDev.Returning;
+using MgSoftDev.ReturningCore;
 using Prism.Mvvm;
 using SimulatorServerApp.Services;
 

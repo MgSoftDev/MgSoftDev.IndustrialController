@@ -56,18 +56,26 @@ public class LogixController :Controller
     {
         if (parameters == null) throw new NullReferenceException();
 
-        if (parameters is not LogixTagParameters tagParameters) throw new Exception("TagParameters must be of type LogixTagParameters");
+        if (parameters is  LogixTagParameters tagParameters) new LogixTag<T>(this, tagParameters);
+        
+        if (!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.TagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.TagName)}");
+        if(!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.TagType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.TagType)}");
+        if(!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.Length))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.Length)}");
+        if(!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.AlignArray))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.AlignArray)}");
+        
+        
+        var tagName    = (string)  Convert.ChangeType( parameters.Parameters[ nameof(LogixTagParameters.TagName) ], typeof(string));
+        var tagType    = (TagType) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.TagType) ], typeof(TagType));
+        var length     = (int) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.Length) ], typeof(int));
+        var alignArray = (bool) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.AlignArray) ], typeof(bool));
 
-        return new LogixTag<T>(this, tagParameters);
+
+        return new LogixTag<T>(this, new LogixTagParameters(tagName, tagType, length, alignArray));
     }
 
     protected override bool InternalIsTagExist< T >(TagParameters parameters = null)
     {
-        if (parameters == null) throw new NullReferenceException();
-
-        if (parameters is not LogixTagParameters tagParameters) throw new Exception("TagParameters must be of type LogixTagParameters");
-
-        var tag = new LogixTag<T >(this, tagParameters);
+        var tag = InternalCreateTag<T>(parameters);
         var res =tag.UpdateStatus();
 
         return res.Ok && tag.Exists;
