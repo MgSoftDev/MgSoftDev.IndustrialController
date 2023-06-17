@@ -20,16 +20,18 @@ public class Tests
         var p = new TagParameters("cxv", "xcv", new Dictionary<string, object>()
         {
             {"DataType",DataType.DataBlock},
-            {"Db",80},
-            {"VarType",VarType.Real},
-            {"StartByteAdr",6},
-            {"VarCount",1},
-            {"BitAdr",(byte)1},
+            {"Db",8},
+            {"VarType",VarType.String},
+            {"StartByteAdr",32},
+            {"VarCount",10},
+            {"BitAdr",(byte)0},
         });
         plc.Connect();
-        plc.IsTagExist<float>(p);
         
-        var Tag = plc.CreateTag<float>(p);
+        
+        
+        var Tag = plc.CreateTag<string>(p);
+        Tag.Value.Write("123456789");
         
         // DI
         ControllerFactory factory = new SimulatorControllerFactory();

@@ -176,7 +176,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
                 Value       = InternalRead();
                 ValueObject = Value;
 
-                if (!oldValue.Equals(Value))
+                if (!oldValue?.Equals(Value) == true)
                 {
                     AddTagHistoryChange(Value, ITag.ValueChangeType.Read);
                     OnValueChangeEvent(ITag.ValueChangeType.Read);
@@ -252,7 +252,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
 
                 InternalWrite(value);
 
-                if (Value.Equals(value)) return Returning.Success();
+                if (Value?.Equals(value)== true) return Returning.Success();
 
                 Value       = value;
                 ValueObject = Value;

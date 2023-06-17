@@ -71,7 +71,7 @@ public class S7Tag< T > : Tag<T> where T : IEquatable<T>
             var len = str.Length >_Parameters.VarCount - 2?_Parameters.VarCount - 2:str.Length;
             // Take maximum _Parameters.VarCount-2 characters
             str = str + _EmptyString;
-            str = len > _Parameters.VarCount - 2 ? str.Substring(0, _Parameters.VarCount - 2) : str;
+            str = len >= _Parameters.VarCount - 2 ? str.Substring(0, _Parameters.VarCount - 2) : str;
             str = $"?{( char ) (len)}{str}";
             
             _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, str,-1);
