@@ -18,12 +18,12 @@
    
 
     <ItemGroup>
-        <ProjectReference Include="..\..\Core\Core.csproj" />
-        <ProjectReference Include="..\Logix\Logix.csproj" />
+      <PackageReference Include="MGSoftLogixV7" Version="7.0.0" />
     </ItemGroup>
    
 
     <ItemGroup>
-      <PackageReference Include="MGSoftLogixV7" Version="7.0.0" />
+      <ProjectReference Include="..\..\..\..\Core\Core.csproj" />
+      <ProjectReference Include="..\Logix\Logix.csproj" />
     </ItemGroup>
 </Project>

@@ -17,23 +17,24 @@ public class LogixController :Controller
 
     public LogixController(string ipAddress, ControllerConfig config = null): this(new LogixControllerConnection(ipAddress), config) { }
 
-    public LogixController(CpuType cpu, string ipAddress, ControllerConfig config = null) : this(new LogixControllerConnection(cpu,ipAddress), config)
+    public LogixController( string ipAddress, CpuType cpu, ControllerConfig config = null) : this(new LogixControllerConnection(ipAddress, cpu), config)
     {
         
     }
 
-    public LogixController(CpuType cpu, string ipAddress, int timeout, ControllerConfig config = null) : this(new LogixControllerConnection(cpu, ipAddress, timeout), config)
+    public LogixController( string ipAddress, CpuType cpu, int timeout, ControllerConfig config = null) : this(new LogixControllerConnection( ipAddress, cpu, timeout), config)
     {
         
     }
 
-    public LogixController(CpuType cpu, string ipAddress, int timeout, string path, ControllerConfig config = null) : this(new LogixControllerConnection(cpu, ipAddress, timeout, path), config)
+    public LogixController( string ipAddress, CpuType cpu, int timeout, string path, ControllerConfig config = null) : this(new LogixControllerConnection( ipAddress, cpu, timeout, path), config)
     {
         
     }
     #region Fields
 
     internal readonly InGear.Controller _ControllerNative;
+    readonly          InGear.Tag        AliveTag = new InGear.Tag("A_L_I_V_E");
 
     #endregion
     
@@ -50,7 +51,17 @@ public class LogixController :Controller
 
     protected override void InternalDisconnect() { _ControllerNative.Disconnect(); }
 
-    protected override bool InternalIsConnected() {return _ControllerNative.IsConnected; }
+    protected override bool InternalIsConnected()
+    {
+        try
+        {
+            _ControllerNative.ReadTag(AliveTag);
+        }
+        catch ( Exception _ )
+        {
+        }
+        return _ControllerNative.IsConnected;
+    }
 
     protected override Tag<T> InternalCreateTag< T >(TagParameters parameters = null)
     {
