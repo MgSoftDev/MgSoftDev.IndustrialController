@@ -1,0 +1,28 @@
+﻿using System.Collections.Generic;
+using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink.Helpers;
+using MgSoftDev.IndustrialController.Core;
+
+namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink;
+
+public class ABLinkTagParameters: TagParameters
+{
+   public ABLinkTagParameters(string tagName, int length = 1)
+        :base(tagName,TagType.UNKNOWN.ToString(),
+              new Dictionary<string, object>(){{nameof(TagName), tagName},{nameof(TagType),TagType.UNKNOWN},{nameof(Length),length}} )
+    {
+        TagName = tagName;
+        TagType = TagType.UNKNOWN;
+        Length  = length;
+    }
+    #region Properties
+
+    public string TagName { get; set; }
+
+    public TagType TagType { get; set; }
+
+    public int  Length     { get; set; } =1;
+    
+    
+
+    #endregion
+}

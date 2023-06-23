@@ -14,7 +14,7 @@ public class LogixTag< T > : Tag<T> where T : IEquatable<T>
         _TagNative  = new InGear.Tag(_Parameters.TagName, ( InGear.Tag.ATOMIC ) _Parameters.TagType, _Parameters.Length, _Parameters.AlignArray);
     }
 
-    #region Field{
+    #region Field
 
     readonly InGear.Tag         _TagNative;
     readonly LogixController    _Controller;
