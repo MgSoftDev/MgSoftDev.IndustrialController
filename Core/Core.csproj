@@ -16,7 +16,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.Returning" Version="1.0.2" />
+      <PackageReference Include="MgSoftDev.Returning" Version="1.0.9" />
     </ItemGroup>
 
 </Project>

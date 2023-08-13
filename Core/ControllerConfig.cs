@@ -4,7 +4,7 @@ public class ControllerConfig
 {
     #region Controller Properties
 
-    public bool CacheEnable                { get; set; }
+    public bool CacheEnable                { get; set; } = true;
     public int  ControllerMaxEventLogQueue { get; set; } = 100;
 
     #endregion

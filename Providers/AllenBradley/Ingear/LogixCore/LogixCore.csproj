@@ -18,12 +18,7 @@
    
 
     <ItemGroup>
+      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix" Version="1.0.0" />
       <PackageReference Include="MGSoftLogixV7" Version="7.0.0" />
-    </ItemGroup>
-   
-
-    <ItemGroup>
-      <ProjectReference Include="..\..\..\..\Core\Core.csproj" />
-      <ProjectReference Include="..\Logix\Logix.csproj" />
     </ItemGroup>
 </Project>

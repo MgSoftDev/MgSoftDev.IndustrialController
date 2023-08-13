@@ -201,7 +201,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         }
     }
 
-    public virtual ReturningAsync ReadAsync(CancellationToken token = default( CancellationToken )) { return Returning.TryTask(Read); }
+    public virtual Task<Returning> ReadAsync(CancellationToken token = default( CancellationToken )) { return Returning.TryTask(Read); }
 
     public virtual Returning<bool> ReadTo(Func<T, bool> expectedCondition, TimeSpan timeout)
     {
@@ -230,7 +230,7 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         return res;
     }
 
-    public virtual ReturningAsync<bool> ReadToAsync(Func<T, bool> expectedCondition, TimeSpan timeout, CancellationToken token = default( CancellationToken ))
+    public virtual Task<Returning<bool>> ReadToAsync(Func<T, bool> expectedCondition, TimeSpan timeout, CancellationToken token = default( CancellationToken ))
     {
         return Returning<bool>.TryTask(()=>ReadTo(expectedCondition, timeout));
     }
@@ -277,12 +277,12 @@ public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
         }
     }
 
-    public virtual ReturningAsync WriteAsync(T value, CancellationToken token = default( CancellationToken )) { return Returning.TryTask(()=>Write(value)); }
+    public virtual Task<Returning> WriteAsync(T value, CancellationToken token = default( CancellationToken )) { return Returning.TryTask(()=>Write(value)); }
 
 
     public virtual Returning Write(object value) { return Returning.Try(()=>Write(( T ) Convert.ChangeType(value, typeof( T )))); }
 
-    public virtual ReturningAsync WriteAsync(object value, CancellationToken token = default( CancellationToken )) { return Returning.TryTask(()=>Write(value)); }
+    public virtual Task<Returning> WriteAsync(object value, CancellationToken token = default( CancellationToken )) { return Returning.TryTask(()=>Write(value)); }
 
     #endregion
 
@@ -380,10 +380,10 @@ public interface ITag
 
     #endregion
 
-    Returning Read();
-    ReturningAsync      ReadAsync(CancellationToken token = default( CancellationToken ));
-    Returning Write(object                value);
-    ReturningAsync      WriteAsync(object           value, CancellationToken token = default( CancellationToken ));
+    Returning       Read();
+    Task<Returning> ReadAsync(CancellationToken token = default( CancellationToken ));
+    Returning       Write(object                value);
+    Task<Returning> WriteAsync(object           value, CancellationToken token = default( CancellationToken ));
 
     public enum ValueChangeType
     {

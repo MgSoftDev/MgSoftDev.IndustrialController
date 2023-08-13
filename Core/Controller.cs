@@ -118,7 +118,7 @@ public abstract class Controller : BindableBase
 
     #region Virtual Methods
 
-    public virtual ReturningAsync ConnectAsync(bool persist = true) { return Returning.TryTask(()=>Connect(persist)); }
+    public virtual Task<Returning> ConnectAsync(bool persist = true) { return Returning.TryTask(()=>Connect(persist)); }
 
     public virtual Returning Connect(bool persist = true, int connectionPersistScanTimeInSeconds = 5)
     {
@@ -154,7 +154,7 @@ public abstract class Controller : BindableBase
         }
     }
 
-    public virtual ReturningAsync DisconnectAsync() { return Returning.TryTask(Disconnect); }
+    public virtual Task<Returning> DisconnectAsync() { return Returning.TryTask(Disconnect); }
 
     public virtual Returning Disconnect()
     {

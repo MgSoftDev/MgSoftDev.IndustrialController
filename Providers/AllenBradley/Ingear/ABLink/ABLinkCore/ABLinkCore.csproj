@@ -18,11 +18,8 @@
 
     <ItemGroup>
       <PackageReference Include="MGSoftABLinkV4" Version="1.0.0" />
+      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink" Version="1.0.0" />
     </ItemGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\..\..\..\..\Core\Core.csproj" />
-      <ProjectReference Include="..\ABLink\ABLink.csproj" />
-    </ItemGroup>
 
 </Project>

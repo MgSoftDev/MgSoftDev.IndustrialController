@@ -16,8 +16,9 @@
         <FileVersion>1.0.0</FileVersion>
     </PropertyGroup>
 
+
     <ItemGroup>
-      <ProjectReference Include="..\..\..\..\..\Core\Core.csproj" />
+      <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.0.0" />
     </ItemGroup>
 
 </Project>
