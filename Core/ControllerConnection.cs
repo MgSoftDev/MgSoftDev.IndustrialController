@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 
 namespace MgSoftDev.IndustrialController.Core;
 
@@ -15,7 +16,7 @@ public  class ControllerConnection
     public int    Port      { get; protected set; }
 
     public Dictionary<string, object> Parameters { get; protected set; }
-
+    [ JsonIgnore ]
     public string ConnectionString=>$"IpAddress:{IpAddress}|Port:{Port}|{string.Join("|", Parameters.Select(x=>x.Key + ":" + x.Value).OrderBy(o=>o) )}";
     
     

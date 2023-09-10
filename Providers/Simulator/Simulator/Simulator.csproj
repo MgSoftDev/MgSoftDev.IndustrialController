@@ -21,6 +21,7 @@
       <PackageReference Include="JKang.IpcServiceFramework.Client.Tcp" Version="3.1.0" />
       <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.0.0" />
       <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" />
+      <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     </ItemGroup>
 
 

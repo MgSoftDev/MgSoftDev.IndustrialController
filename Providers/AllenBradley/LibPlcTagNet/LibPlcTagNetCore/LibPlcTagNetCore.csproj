@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
+        <LangVersion>11</LangVersion>
+        <Nullable>disable</Nullable>
+        <AssemblyName>IndustrialController.AllenBradley.LibPlcTagNetCore</AssemblyName>
+        <RootNamespace>IndustrialController.AllenBradley.LibPlcTagNetCore</RootNamespace>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <PackageId>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</PackageId>
+        <Title>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</Title>
+        <Authors>MgSoftDev</Authors>
+        <Company>MgSoftDev</Company>
+        <Product>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</Product>
+        <AssemblyVersion>1.0.0</AssemblyVersion>
+        <FileVersion>1.0.0</FileVersion>
+    </PropertyGroup>
+
+
+    <ItemGroup>
+      <PackageReference Include="libplctag" Version="1.1.1" />
+      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet" Version="1.0.0" />
+    </ItemGroup>
+
+
+</Project>
