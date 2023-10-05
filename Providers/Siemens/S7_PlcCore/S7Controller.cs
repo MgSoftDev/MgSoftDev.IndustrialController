@@ -48,9 +48,9 @@ public class S7Controller : Controller
         if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.VarCount))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.VarCount)}");
 
 
-        var dataType     = (DataType)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.DataType) ],typeof(DataType));
+        var dataType     = ( DataType ) Enum.Parse( typeof(DataType ),parameters.Parameters[ nameof(S7TagParameters.DataType) ].ToString());
         var db           = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.Db) ],typeof(int));
-        var varType      = (VarType)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.VarType) ],typeof(VarType));
+        var varType      =  ( VarType ) Enum.Parse( typeof(VarType ),parameters.Parameters[ nameof(S7TagParameters.VarType) ].ToString());
         var startByteAdr = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.StartByteAdr) ],typeof(int));
         var bitAdr       = (byte)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.BitAdr) ], typeof(byte));
         var varCount     = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.VarCount) ],typeof(int));

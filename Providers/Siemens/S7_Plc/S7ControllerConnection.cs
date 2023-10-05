@@ -1,4 +1,5 @@
 ﻿using MgSoftDev.IndustrialController.Core;
+using Newtonsoft.Json;
 
 namespace MgSoftDev.IndustrialController.Siemens.S7_Plc;
 
@@ -10,8 +11,10 @@ public class S7ControllerConnection : ControllerConnection
         Rack      = rack;
         Slot      = slot;
     }
-    
+    [JsonIgnore]
     public CpuType Cpu  { get; }
+    [JsonIgnore]
     public short   Rack { get; }
+    [JsonIgnore]
     public short   Slot { get; }
 }

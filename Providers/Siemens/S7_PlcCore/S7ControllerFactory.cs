@@ -21,7 +21,8 @@ public class S7ControllerFactory : ControllerFactory
         if(!controllerConnection.Parameters.ContainsKey(nameof(S7ControllerConnection.Slot))) throw new Exception($"ControllerConnection must contain a parameter with key {nameof(S7ControllerConnection.Slot)}");
         
         
-        var cpuType = ( CpuType ) Convert.ChangeType( controllerConnection.Parameters[ nameof(S7ControllerConnection.Cpu) ], typeof(CpuType)) ;
+        
+        var cpuType = ( CpuType ) Enum.Parse( typeof(CpuType ),controllerConnection.Parameters[ nameof(S7ControllerConnection.Cpu) ].ToString()); 
         var ip      = controllerConnection.IpAddress;
         var rack    = ( short )  Convert.ChangeType(controllerConnection.Parameters[ nameof(S7ControllerConnection.Rack) ], typeof(short)) ;
         var slot    = ( short )  Convert.ChangeType(controllerConnection.Parameters[ nameof(S7ControllerConnection.Slot) ], typeof(short)) ;
