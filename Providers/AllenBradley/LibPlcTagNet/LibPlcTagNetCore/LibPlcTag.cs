@@ -12,7 +12,7 @@ using Status = libplctag.Status;
 
 namespace IndustrialController.AllenBradley.LibPlcTagNetCore;
 
-public class LibPlcTag< T > : Tag<T> where T : IEquatable<T>
+public class LibPlcTag< T > : Tag<T> 
 {
     public LibPlcTag(LibPlcController controller, LibPlcTagParameters parameters) : base(controller, parameters)
     {
@@ -34,12 +34,27 @@ public class LibPlcTag< T > : Tag<T> where T : IEquatable<T>
     protected override T InternalRead()
     {
         _TagNative.Read();
+        try
+        {
+           var d =( T ) Convert.ChangeType(_TagNative.Value, typeof( T ));
+        }
+        catch ( InvalidCastException e)
+        {
+            throw new Exception($"Invalid Cast Exception the correct cast is {_TagNative.Value.GetType().FullName}",e);
+        }
+        catch ( Exception e )
+        {
+           
+            throw e;
+        }
+        
+        
         var status = _TagNative.GetStatus();
+        if (_TagNative.Value == null) throw new Exception("Tag value is null");
         ErrorCode        = status.ToString();
         ErrorDescription = status.ToString();
         Exists           = status == Status.Ok;
 
-        if (_TagNative.Value == null) throw new Exception("Tag value is null");
 
         return ( T ) Convert.ChangeType(_TagNative.Value, typeof( T ));
     }

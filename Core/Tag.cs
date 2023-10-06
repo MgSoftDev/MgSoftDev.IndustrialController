@@ -10,7 +10,7 @@ using MgSoftDev.ReturningCore;
 
 namespace MgSoftDev.IndustrialController.Core;
 
-public abstract class Tag< T > : BindableBase, ITag where T : IEquatable<T>
+public abstract class Tag< T > : BindableBase, ITag 
 {
     public Tag(Controller controller, TagParameters parameters)
     {

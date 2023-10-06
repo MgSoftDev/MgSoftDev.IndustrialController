@@ -15,6 +15,8 @@ public class ABLinkControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
+        if (controllerConnection is ABLinkControllerConnection conn) return new ABLinkController(conn);
+        
         if (!controllerConnection.Parameters.ContainsKey(nameof(ABLinkControllerConnection.Cpu)))
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(ABLinkControllerConnection.Cpu)}");
         if (!controllerConnection.Parameters.ContainsKey(nameof(ABLinkControllerConnection.Driver)))
@@ -25,12 +27,13 @@ public class ABLinkControllerFactory : ControllerFactory
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(ABLinkControllerConnection.Path)}");
 
 
-        var cpuType = ( CpuType ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Cpu) ], typeof(CpuType));
-        var driverType = ( DriverType ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Driver) ], typeof(DriverType));
-        var ip      = controllerConnection.IpAddress;
-        var timeout = ( int ) Convert.ChangeType( controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Timeout) ], typeof(int));
-        var path    = ( string ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Path) ], typeof(string));
-        var port    = controllerConnection.Port;
+        
+        var cpuType    = (CpuType ) Enum.Parse( typeof(CpuType ),controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Cpu) ].ToString());
+        var driverType = (DriverType ) Enum.Parse( typeof(DriverType ),controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Driver) ].ToString());
+        var ip         = controllerConnection.IpAddress;
+        var timeout    = ( int ) Convert.ChangeType( controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Timeout) ], typeof(int));
+        var path       = ( string ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Path) ], typeof(string));
+        var port       = controllerConnection.Port;
 
         return new ABLinkController(new ABLinkControllerConnection( ip,cpuType, driverType, timeout, path), ControllerConfig);
     }

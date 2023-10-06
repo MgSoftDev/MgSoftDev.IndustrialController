@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink.Helpers;
 using MgSoftDev.IndustrialController.Core;
+using Newtonsoft.Json;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink;
 
@@ -28,9 +29,12 @@ public class ABLinkControllerConnection : ControllerConnection
         Timeout = timeout;
         Path    = path;
     }
-
+    [JsonIgnore]
     public CpuType Cpu     { get; }
+    [JsonIgnore]
     public DriverType Driver     { get; }
+    [JsonIgnore]
     public int     Timeout { get;} = 3000;
+    [JsonIgnore]
     public string  Path    { get;  } = "0";
 }

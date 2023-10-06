@@ -15,6 +15,8 @@ public class LogixControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
+        if (controllerConnection is LogixControllerConnection conn) return new LogixController(conn);
+
         if (!controllerConnection.Parameters.ContainsKey(nameof(LogixControllerConnection.Cpu)))
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(LogixControllerConnection.Cpu)}");
         if (!controllerConnection.Parameters.ContainsKey(nameof(LogixControllerConnection.Timeout)))
@@ -23,13 +25,13 @@ public class LogixControllerFactory : ControllerFactory
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(LogixControllerConnection.Path)}");
 
 
-        var cpuType = ( CpuType ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(LogixControllerConnection.Cpu) ], typeof(CpuType));
+        var cpuType = ( CpuType ) Enum.Parse(typeof( CpuType ), controllerConnection.Parameters[ nameof(LogixControllerConnection.Cpu) ].ToString());
         var ip      = controllerConnection.IpAddress;
-        var timeout = ( int ) Convert.ChangeType( controllerConnection.Parameters[ nameof(LogixControllerConnection.Timeout) ], typeof(int));
-        var path    = ( string ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(LogixControllerConnection.Path) ], typeof(string));
+        var timeout = ( int ) Convert.ChangeType(controllerConnection.Parameters[ nameof(LogixControllerConnection.Timeout) ], typeof( int ));
+        var path    = ( string ) Convert.ChangeType(controllerConnection.Parameters[ nameof(LogixControllerConnection.Path) ], typeof( string ));
         var port    = controllerConnection.Port;
 
-        return new LogixController(new LogixControllerConnection( ip,cpuType, timeout, path), ControllerConfig);
+        return new LogixController(new LogixControllerConnection(ip, cpuType, timeout, path), ControllerConfig);
     }
 
     #endregion

@@ -5,7 +5,7 @@ using InGear = Logix;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore;
 
-public class LogixTag< T > : Tag<T> where T : IEquatable<T>
+public class LogixTag< T > : Tag<T>
 {
     public LogixTag(LogixController controller, LogixTagParameters parameters) : base(controller, parameters)
     {
@@ -27,11 +27,26 @@ public class LogixTag< T > : Tag<T> where T : IEquatable<T>
     protected override T InternalRead()
     {
         _Controller._ControllerNative.ReadTag(_TagNative);
+        try
+        {
+            var d =( T ) Convert.ChangeType(_TagNative.Value, typeof( T ));
+        }
+        catch ( InvalidCastException e)
+        {
+            throw new Exception($"Invalid Cast Exception the correct cast is {_TagNative.Value.GetType().FullName}",e);
+        }
+        catch ( Exception e )
+        {
+           
+            throw e;
+        }
+        
+        if (_TagNative.Value == null) throw new Exception("Tag value is null");
+        
         ErrorCode        = _TagNative.ErrorCode.ToString();
         ErrorDescription = _TagNative.ErrorString;
         Exists           = _TagNative.QualityCode == InGear.ResultCode.QUAL_GOOD;
 
-        if (_TagNative.Value == null) throw new Exception("Tag value is null");
         return ( T ) Convert.ChangeType(_TagNative.Value, typeof( T ));
     }
 

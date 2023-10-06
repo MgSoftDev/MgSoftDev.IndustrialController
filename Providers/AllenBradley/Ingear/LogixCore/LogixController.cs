@@ -76,7 +76,7 @@ public class LogixController :Controller
         
         
         var tagName    = (string)  Convert.ChangeType( parameters.Parameters[ nameof(LogixTagParameters.TagName) ], typeof(string));
-        var tagType    = (TagType) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.TagType) ], typeof(TagType));
+        var tagType    = (TagType ) Enum.Parse( typeof(TagType ),parameters.Parameters[ nameof(LogixTagParameters.TagType) ].ToString());
         var length     = (int) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.Length) ], typeof(int));
         var alignArray = (bool) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.AlignArray) ], typeof(bool));
 

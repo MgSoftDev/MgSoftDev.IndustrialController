@@ -4,7 +4,7 @@ using MgSoftDev.IndustrialController.Simulator.Dtos;
 
 namespace MgSoftDev.IndustrialController.Simulator;
 
-public class SimulatorTag< T > : Tag<T> where T : IEquatable<T>
+public class SimulatorTag< T > : Tag<T> 
 {
     public SimulatorTag(SimulatorController controller, TagParameters parameters) : base(controller,parameters) {
         _Controller = controller;
@@ -38,7 +38,7 @@ public class SimulatorTag< T > : Tag<T> where T : IEquatable<T>
     protected override void InternalWrite(T value)
     {
         _Tag.Value       = value;
-        _Controller._ControllerNative.InvokeAsync(_ => _.WriteTag(_Tag)).Wait();
+        _Controller._ControllerNative.InvokeAsync(e => e.WriteTag(_Tag)).Wait();
         ErrorCode        = _Tag.ErrorCode;
         ErrorDescription = _Tag.ErrorCodeText;
         Exists           = _Tag.Exist;

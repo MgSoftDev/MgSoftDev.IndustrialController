@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink.Helpers;
 using MgSoftDev.IndustrialController.Core;
+using Newtonsoft.Json;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink;
 
@@ -15,11 +16,11 @@ public class ABLinkTagParameters: TagParameters
         Length  = length;
     }
     #region Properties
-
+    [JsonIgnore]
     public string TagName { get; set; }
-
+    [JsonIgnore]
     public TagType TagType { get; set; }
-
+    [JsonIgnore]
     public int  Length     { get; set; } =1;
     
     

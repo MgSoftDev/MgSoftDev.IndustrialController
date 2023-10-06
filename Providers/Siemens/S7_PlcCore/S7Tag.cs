@@ -8,7 +8,7 @@ using VarType = S7.Net.VarType;
 
 namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
-public class S7Tag< T > : Tag<T> where T : IEquatable<T>
+public class S7Tag< T > : Tag<T> 
 {
     public S7Tag(S7Controller controller, S7TagParameters parameters) : base(controller, parameters)
     {
@@ -37,9 +37,23 @@ public class S7Tag< T > : Tag<T> where T : IEquatable<T>
 
     protected override T InternalRead()
     {
-        var res = ( T ) Convert.ChangeType(
-            _Controller._ControllerNative.Read(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, ( VarType ) _Parameters.VarType, _Parameters.VarCount, _Parameters.BitAdr),
-            typeof( T ));
+        var readValue = _Controller._ControllerNative.Read(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, ( VarType ) _Parameters.VarType, _Parameters.VarCount,
+                                                           _Parameters.BitAdr);
+        var res = default(T);
+
+        try
+        {
+           res = ( T ) Convert.ChangeType(readValue, typeof( T ));
+        }
+        catch ( InvalidCastException e)
+        {
+            throw new Exception($"Invalid Cast Exception the correct cast is {readValue.GetType().FullName}",e);
+        }
+        catch ( Exception e )
+        {
+           
+            throw e;
+        }
         
         if(res!= null &&( _Parameters.VarType == S7_Plc.VarType.String || _Parameters.VarType == S7_Plc.VarType.S7String || _Parameters.VarType == S7_Plc.VarType.S7WString ))
         {

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix.Helpers;
 using MgSoftDev.IndustrialController.Core;
+using Newtonsoft.Json;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix;
 
@@ -29,8 +30,10 @@ public class LogixControllerConnection : ControllerConnection
         Timeout = timeout;
         Path    = path;
     }
-
+    [JsonIgnore]
     public CpuType Cpu     { get; }
+    [JsonIgnore]
     public int     Timeout { get;} = 3000;
+    [JsonIgnore]
     public string  Path    { get;  } = "0";
 }

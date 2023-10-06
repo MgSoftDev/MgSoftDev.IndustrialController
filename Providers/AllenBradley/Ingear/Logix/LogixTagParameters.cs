@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix.Helpers;
 using MgSoftDev.IndustrialController.Core;
+using Newtonsoft.Json;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix;
 
@@ -21,12 +22,13 @@ public class LogixTagParameters: TagParameters
         AlignArray = alignArray;
     }
     #region Properties
-
+    [JsonIgnore]
     public string TagName { get; set; }
-
+    [JsonIgnore]
     public TagType TagType { get; set; }
-
+    [JsonIgnore]
     public int  Length     { get; set; } =1;
+    [JsonIgnore]
     public bool AlignArray { get; set; }
     
     

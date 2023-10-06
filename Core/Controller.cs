@@ -248,7 +248,7 @@ public abstract class Controller : BindableBase
     }
 
 
-    public virtual Returning<Tag<T>> CreateTag< T >(TagParameters parameters = null) where T : IEquatable<T>
+    public virtual Returning<Tag<T>> CreateTag< T >(TagParameters parameters = null) 
     {
         lock ( _CreateTagLock )
         {
@@ -291,7 +291,7 @@ public abstract class Controller : BindableBase
         }
     }
 
-    public virtual Returning<bool> IsTagExist< T >(TagParameters parameters = null) where T : IEquatable<T>
+    public virtual Returning<bool> IsTagExist< T >(TagParameters parameters = null) 
     {
         lock ( _CreateTagLock )
         {
@@ -369,7 +369,7 @@ public abstract class Controller : BindableBase
     /// <param name="parameters"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    protected abstract Tag<T> InternalCreateTag< T >(TagParameters parameters = null) where T : IEquatable<T>;
+    protected abstract Tag<T> InternalCreateTag< T >(TagParameters parameters = null) ;
 
     /// <summary>
     /// Check if tag exist in PLC <br/>
@@ -379,7 +379,7 @@ public abstract class Controller : BindableBase
     /// <param name="parameters"></param>
     /// <typeparam name="T"></typeparam>
     /// <returns></returns>
-    protected abstract bool InternalIsTagExist< T >(TagParameters parameters = null) where T : IEquatable<T>;
+    protected abstract bool InternalIsTagExist< T >(TagParameters parameters = null);
 
     #endregion
 
