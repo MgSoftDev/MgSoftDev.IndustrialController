@@ -7,9 +7,13 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:Syncfusion="http://schemas.syncfusion.com/wpf"
         xmlns:viewModels="clr-namespace:SimulatorServerApp.ViewModels"
+        xmlns:converters="clr-namespace:SimulatorServerApp.Helpers.Converters"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=viewModels:MainViewModel, IsDesignTimeCreatable=True}"
         Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <converters:JsonConverter x:Key="JsonConverter"/>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"></RowDefinition>
@@ -32,19 +36,15 @@
             </StackPanel>
         </materialDesign:ColorZone>
         <Grid Grid.Row="1" Margin="10">
-            <Syncfusion:SfDataGrid ColumnSizer="Star" AllowSorting="True" ShowGroupDropArea="True"
+            <Syncfusion:SfDataGrid ColumnSizer="Star" AllowSorting="True" ShowGroupDropArea="True" AllowResizingColumns="True"
                                    AllowFiltering="True" ItemsSource="{Binding PlcService.PlcServer.TagsList}"
                                    AutoGenerateColumns="False">
                 <Syncfusion:SfDataGrid.Columns>
                     <Syncfusion:GridTextColumn HeaderText="Ip Address" MappingName="ControllerConnection.IpAddress" />
                     <Syncfusion:GridTextColumn HeaderText="Tag Name" MappingName="TagParameters.DisplayTagName" />
-                    <Syncfusion:GridTextColumn HeaderText="Tag Type" MappingName="TagParameters.DisplayTagType" />
-                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="Value" MappingName="Value" >
-                        <!-- <Syncfusion:GridTextColumn.CellStyle> -->
-                        <!--     <Style TargetType="Syncfusion:GridCell"> -->
-                        <!--         <Setter Property="Background" Value="LightBlue" /> -->
-                        <!--     </Style> -->
-                        <!-- </Syncfusion:GridTextColumn.CellStyle> -->
+                    <Syncfusion:GridTextColumn HeaderText="Tag Type" MappingName="TagParameters.DisplayTagType"   />
+                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="Value" MappingName="JsonValue" >
+                       
                     </Syncfusion:GridTextColumn>
                     <Syncfusion:GridTextColumn  HeaderText="Value Type" MappingName="ValueType" />
                     <Syncfusion:GridCheckBoxColumn AllowEditing="True" HeaderText="Exist" MappingName="Exist" />

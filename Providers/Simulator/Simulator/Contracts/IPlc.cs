@@ -6,8 +6,8 @@ namespace MgSoftDev.IndustrialController.Simulator.Contracts;
 public interface IPlc
 {
     ObservableCollection<PlcTagDto> TagsList { get; set; }
-    object                          ReadTag(PlcTagDto  tag);
+    PlcTagDto                       ReadTag(PlcTagDto  tag);
     void                            WriteTag(PlcTagDto tag);
-    bool Alive();
+    bool                            Alive();
     
 }

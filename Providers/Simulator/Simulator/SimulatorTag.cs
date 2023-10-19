@@ -28,11 +28,13 @@ public class SimulatorTag< T > : Tag<T>
 
     protected override T InternalRead()
     {
-        var res=(T)Convert.ChangeType(_Controller._ControllerNative.InvokeAsync(_ => _.ReadTag(_Tag)).Result, typeof(T));
-        ErrorCode = _Tag.ErrorCode.ToString();
-        ErrorDescription = _Tag.ErrorCodeText;
-        Exists = _Tag.Exist;
-        return res;
+        var res= _Controller._ControllerNative.InvokeAsync(_ => _.ReadTag(_Tag)).Result;
+        
+        ErrorCode        = res.ErrorCode.ToString();
+        ErrorDescription = res.ErrorCodeText;
+        Exists           = res.Exist;
+
+        return ( T ) Convert.ChangeType(res.Value, res.ValueType);
     }
 
     protected override void InternalWrite(T value)

@@ -14,9 +14,9 @@
         <PackageReference Include="JKang.IpcServiceFramework.Hosting.Tcp" Version="3.1.0" />
         <PackageReference Include="MaterialDesignColors" Version="2.1.4" />
         <PackageReference Include="MaterialDesignThemes" Version="4.9.0" />
-        <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.4.0" />
+        <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.5.0" />
         <PackageReference Include="MgSoftDev.Controls.WPF.MaterialTheme" Version="1.4.0" />
-        <PackageReference Include="MgSoftDev.PrismPlus" Version="1.0.1" />
+        <PackageReference Include="MgSoftDev.PrismPlus" Version="1.0.4" />
         <PackageReference Include="MgSoftDev.Returning" Version="1.0.9" />
         <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.2" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="7.0.0" />

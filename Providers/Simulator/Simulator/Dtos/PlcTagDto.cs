@@ -1,6 +1,8 @@
 ﻿using System;
 using MgSoftDev.IndustrialController.Core;
 using MgSoftDev.IndustrialController.Core.Helpers;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace MgSoftDev.IndustrialController.Simulator.Dtos;
 
@@ -10,11 +12,10 @@ public class PlcTagDto : BindableBase
     {
         ControllerConnection = controllerConnection;
         TagParameters        = tagParameters;
-        ValueType              = valueType;
+        ValueType            = valueType;
         Value                = value;
     }
 
-  
 
     #region Observable Property
 
@@ -26,7 +27,6 @@ public class PlcTagDto : BindableBase
         set=>SetProperty(ref _ValueType, value);
     }
 
-    
 
     private object _Value;
 
@@ -35,18 +35,52 @@ public class PlcTagDto : BindableBase
         get=>_Value;
         set
         {
+            // Asegúrese de que esto sea un array del tipo correcto
             try
             {
-                var v = Convert.ChangeType(value, ValueType);
+                if (value == null)
+                {
+                    SetProperty(ref _Value, value);  
+                    _JsonValue = string.Empty;
+                    RaisePropertyChanged(nameof(JsonValue));
+                }
+
+                var json = JsonConvert.SerializeObject(value);
+                value = JsonConvert.DeserializeObject(json, ValueType);
                 SetProperty(ref _Value, value);
+                _JsonValue = json;
+                RaisePropertyChanged(nameof(JsonValue));
             }
-            catch ( Exception e )
+            catch ( JsonException )
+            {
+                // Value no era de la forma que esperábamos, ignóralo y sigue adelante
+            }
+        }
+    }
+
+
+    private string _JsonValue;
+
+    [ JsonIgnore ]
+    public string JsonValue
+    {
+        get=>_JsonValue;
+        set
+        {
+            try
+            {
+                var obj =JsonConvert.DeserializeObject(value, ValueType);
+                _Value = obj;
+                RaisePropertyChanged(nameof(Value));
+                SetProperty(ref _JsonValue, value);
+            }
+            catch ( Exception e)
             {
                
             }
-           
         }
     }
+
 
     private ControllerConnection _ControllerConnection;
 
@@ -64,7 +98,7 @@ public class PlcTagDto : BindableBase
         set=>SetProperty(ref _TagParameters, value);
     }
 
-    private bool _Exist=true;
+    private bool _Exist = true;
 
     public bool Exist
     {
@@ -72,7 +106,7 @@ public class PlcTagDto : BindableBase
         set=>SetProperty(ref _Exist, value);
     }
 
-    private string _ErrorCode= string.Empty;
+    private string _ErrorCode = string.Empty;
 
     public string ErrorCode
     {
@@ -80,7 +114,7 @@ public class PlcTagDto : BindableBase
         set=>SetProperty(ref _ErrorCode, value);
     }
 
-    private string _ErrorCodeText="Success";
+    private string _ErrorCodeText = "Success";
 
     public string ErrorCodeText
     {
@@ -89,6 +123,4 @@ public class PlcTagDto : BindableBase
     }
 
     #endregion
-
-   
 }

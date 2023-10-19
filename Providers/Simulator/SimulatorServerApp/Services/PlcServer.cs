@@ -23,11 +23,11 @@ public class PlcServer :BindableBase, IPlc
 
     
 
-    public object ReadTag(PlcTagDto tag)
+    public PlcTagDto ReadTag(PlcTagDto tag)
     {
         var t = GetTag(tag);
 
-        if (t == null) return tag.Value;
+        if (t == null) return tag;
         
         if (t.ValueType != tag.ValueType)
         {
@@ -37,7 +37,7 @@ public class PlcServer :BindableBase, IPlc
             throw new Exception("Wrong type the expected type is " + t.ValueType + " but the given type is " + tag.ValueType + " for tag " + tag.TagParameters.ParameterString);
         }
         else
-            return t.Value ;
+            return t ;
         
     }
 
