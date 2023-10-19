@@ -43,7 +43,7 @@
                     <Syncfusion:GridTextColumn HeaderText="Ip Address" MappingName="ControllerConnection.IpAddress" />
                     <Syncfusion:GridTextColumn HeaderText="Tag Name" MappingName="TagParameters.DisplayTagName" />
                     <Syncfusion:GridTextColumn HeaderText="Tag Type" MappingName="TagParameters.DisplayTagType"   />
-                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="Value" MappingName="JsonValue" >
+                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Value" MappingName="JsonValue" >
                        
                     </Syncfusion:GridTextColumn>
                     <Syncfusion:GridTextColumn  HeaderText="Value Type" MappingName="ValueType" />

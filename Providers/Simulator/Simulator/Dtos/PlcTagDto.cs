@@ -81,6 +81,21 @@ public class PlcTagDto : BindableBase
         }
     }
 
+    private string _Group;
+
+    public string Group
+    {
+        get=>_Group;
+        set=>SetProperty(ref _Group, value);
+    }
+
+    private int _IndexOrder=100;
+
+    public int IndexOrder
+    {
+        get=>_IndexOrder;
+        set=>SetProperty(ref _IndexOrder, value);
+    }
 
     private ControllerConnection _ControllerConnection;
 
