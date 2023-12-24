@@ -37,16 +37,17 @@
         </materialDesign:ColorZone>
         <Grid Grid.Row="1" Margin="10">
             <Syncfusion:SfDataGrid ColumnSizer="Star" AllowSorting="True" ShowGroupDropArea="True" AllowResizingColumns="True"
+                                   EditTrigger="OnTap" AllowDraggingColumns="True" AllowGrouping="True"
                                    AllowFiltering="True" ItemsSource="{Binding PlcService.PlcServer.TagsList}"
                                    AutoGenerateColumns="False">
                 <Syncfusion:SfDataGrid.Columns>
+                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Group" MappingName="Group" />
                     <Syncfusion:GridTextColumn HeaderText="Ip Address" MappingName="ControllerConnection.IpAddress" />
                     <Syncfusion:GridTextColumn HeaderText="Tag Name" MappingName="TagParameters.DisplayTagName" />
                     <Syncfusion:GridTextColumn HeaderText="Tag Type" MappingName="TagParameters.DisplayTagType"   />
-                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Value" MappingName="JsonValue" >
-                       
-                    </Syncfusion:GridTextColumn>
+                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Value" MappingName="JsonValue" />
                     <Syncfusion:GridTextColumn  HeaderText="Value Type" MappingName="ValueType" />
+                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Index Order" MappingName="IndexOrder"  />
                     <Syncfusion:GridCheckBoxColumn AllowEditing="True" HeaderText="Exist" MappingName="Exist" />
                     <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="ErrorCode" MappingName="ErrorCode" />
                     <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="ErrorCodeText"

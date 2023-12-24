@@ -22,7 +22,7 @@ public abstract class Controller : BindableBase
     }
 
     #region Fields
-
+    object                                                _LockEventLogs = 1;
     protected          CancellationTokenSource            _PersistConnectCancellationTokenSource;
     private            object                             _ConnectLock   = 1;
     private            object                             _CreateTagLock = 1;
@@ -97,9 +97,9 @@ public abstract class Controller : BindableBase
         set=>SetProperty(ref _MaxEventLogQueue, value);
     }
 
-    private ConcurrentQueue<EventLogDto> _EventLogs = new();
+    private List<EventLogDto> _EventLogs = new();
 
-    public ConcurrentQueue<EventLogDto> EventLogs
+    public List<EventLogDto> EventLogs
     {
         get=>_EventLogs;
         protected set=>SetProperty(ref _EventLogs, value);
@@ -322,18 +322,22 @@ public abstract class Controller : BindableBase
 
     protected virtual void AddEventLog(string eventName, bool hasError, string description)
     {
-        try
+        lock ( _LockEventLogs )
         {
-            if (EventLogs.Count >= MaxEventLogQueue)
+            try
             {
-                EventLogs.TryDequeue(out _);
-            }
+                var tem =  new List<EventLogDto>(EventLogs);
+                if (tem.Count >= MaxEventLogQueue)
+                {
+                    tem.RemoveAt(tem.Count - 1);
+                }
 
-            EventLogs.Enqueue(new EventLogDto(DateTime.Now, eventName, hasError, description));
-            RaisePropertyChanged(nameof(EventLogs));
-        }
-        catch ( Exception ex )
-        {
+                tem.Insert(0, new EventLogDto(DateTime.Now, eventName, hasError, description));
+                EventLogs = tem;
+            }
+            catch ( Exception ex )
+            {
+            }
         }
     }
 

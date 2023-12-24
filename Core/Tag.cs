@@ -19,13 +19,17 @@ public abstract class Tag< T > : BindableBase, ITag
         ValueObject                =  Value;
         Controller.ConnectEvent    += ControllerOnConnectEvent;
         controller.DisconnectEvent += ControllerOnDisconnectEvent;
+        //BindingOperations.EnableCollectionSynchronization(Logs, new object());
+
     }
 
 
     #region Fields
 
-    object _Lock = 1;
-
+    object _Lock                  = 1;
+    object _LockEventLogs         = 1;
+    object _LockTagHistoryChanges = 1;
+    bool   _ReadOkOneShot         =true, _ReadToOkOneShot =true, _WrtiteOkOneShot =true;
     #endregion
 
     #region Properties
@@ -85,9 +89,9 @@ public abstract class Tag< T > : BindableBase, ITag
         set=>SetProperty(ref _MaxHistoryChanges, value);
     }
 
-    private ConcurrentQueue<TagHistoryChangeDto> _TagHistoryChanges = new();
+    private List<TagHistoryChangeDto> _TagHistoryChanges = new();
 
-    public ConcurrentQueue<TagHistoryChangeDto> TagHistoryChanges
+    public List<TagHistoryChangeDto> TagHistoryChanges
     {
         get=>_TagHistoryChanges;
         protected set=>SetProperty(ref _TagHistoryChanges, value);
@@ -101,9 +105,9 @@ public abstract class Tag< T > : BindableBase, ITag
         set=>SetProperty(ref _MaxEventLogQueue, value);
     }
 
-    private ConcurrentQueue<EventLogDto> _EventLogs = new();
+    private List<EventLogDto> _EventLogs = new();
 
-    public ConcurrentQueue<EventLogDto> EventLogs
+    public List<EventLogDto> EventLogs
     {
         get=>_EventLogs;
         protected set=>SetProperty(ref _EventLogs, value);
@@ -127,35 +131,43 @@ public abstract class Tag< T > : BindableBase, ITag
 
     protected virtual void AddTagHistoryChange(object value, ITag.ValueChangeType valueChangeType)
     {
-        try
+        lock ( TagHistoryChanges )
         {
-            if (TagHistoryChanges.Count >= MaxHistoryChangesQueue)
+            try
             {
-                TagHistoryChanges.TryDequeue(out _);
-            }
+                var tem =  new List<TagHistoryChangeDto>(TagHistoryChanges);
+                if (tem.Count >= MaxHistoryChangesQueue)
+                {
+                    tem.RemoveAt(tem.Count - 1);
+                }
 
-            TagHistoryChanges.Enqueue(new TagHistoryChangeDto(DateTime.Now, value, valueChangeType));
-            RaisePropertyChanged(nameof(TagHistoryChanges));
-        }
-        catch ( Exception ex )
-        {
+                tem.Insert(0, new TagHistoryChangeDto(DateTime.Now, value, valueChangeType));
+                TagHistoryChanges = tem;
+            }
+            catch ( Exception ex )
+            {
+            }
         }
     }
 
     protected virtual void AddEventLog(string eventName, bool hasError, string description)
     {
-        try
+        lock ( _LockEventLogs )
         {
-            if (EventLogs.Count >= MaxEventLogQueue)
+            try
             {
-                EventLogs.TryDequeue(out _);
-            }
+                var tem =  new List<EventLogDto>(EventLogs);
+                if (tem.Count >= MaxEventLogQueue)
+                {
+                    tem.RemoveAt(tem.Count - 1);
+                }
 
-            EventLogs.Enqueue(new EventLogDto(DateTime.Now, eventName, hasError, description));
-            RaisePropertyChanged(nameof(EventLogs));
-        }
-        catch ( Exception ex )
-        {
+                tem.Insert(0, new EventLogDto(DateTime.Now, eventName, hasError, description));
+                EventLogs = tem;
+            }
+            catch ( Exception ex )
+            {
+            }
         }
     }
 
@@ -185,15 +197,17 @@ public abstract class Tag< T > : BindableBase, ITag
                 return Returning.Success();
             });
 
-            if (!res.Ok)
+            if (!res.Ok && _ReadOkOneShot)
             {
+                _ReadOkOneShot = false;
                 AddEventLog("Read", true, "Error occured to try read tag value");
                 ErrorCode        = "API_Read";
                 ErrorDescription = "Error occured to try read tag value";
                 
             }
-            else
+            else if(res.Ok && !_ReadOkOneShot)
             {
+                _ReadOkOneShot = true;
                 AddEventLog("Read", false, "Tag value read");
             }
 
@@ -224,8 +238,16 @@ public abstract class Tag< T > : BindableBase, ITag
             return false;
         });
 
-        if (res.Ok) AddEventLog("ReadTo", false, "Tag value read to expected condition which is " + res.Value);
-        else AddEventLog("ReadTo", true, "Error occured to try read tag value to expected condition");
+        if (res.Ok)
+        {
+            _ReadToOkOneShot = true;
+            AddEventLog("ReadTo", false, "Tag value read to expected condition which is " + res.Value);
+        }
+        else if (!res.Ok && _ReadToOkOneShot)
+        {
+            _ReadToOkOneShot = false;
+            AddEventLog("ReadTo", true, "Error occured to try read tag value to expected condition");
+        }
 
         return res;
     }
@@ -262,14 +284,16 @@ public abstract class Tag< T > : BindableBase, ITag
                 return Returning.Success();
             });
 
-            if (!res.Ok)
+            if (!res.Ok && _WrtiteOkOneShot)
             {
+                _WrtiteOkOneShot = false;
                 AddEventLog("Write", true, "Error occured to try write tag value");
                 ErrorCode        = "API_Write";
                 ErrorDescription = "Error occured to try write tag value";
             }
-            else
+            else if(res.Ok && !_WrtiteOkOneShot)
             {
+                _WrtiteOkOneShot = true;
                 AddEventLog("Write", false, "Tag value write");
             }
 
@@ -366,11 +390,11 @@ public interface ITag
     bool Exists                 { get; }
     int  MaxHistoryChangesQueue { get; }
 
-    ConcurrentQueue<TagHistoryChangeDto> TagHistoryChanges { get; }
+    List<TagHistoryChangeDto> TagHistoryChanges { get; }
 
     int MaxEventLogQueue { get; }
 
-    ConcurrentQueue<EventLogDto> EventLogs { get; }
+    List<EventLogDto> EventLogs { get; }
 
     #endregion
 
