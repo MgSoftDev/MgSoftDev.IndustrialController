@@ -19,7 +19,7 @@
 
 
     <ItemGroup>
-      <PackageReference Include="libplctag" Version="1.2.0" />
+      <PackageReference Include="libplctag" Version="1.5.2" />
       <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet" Version="1.0.4" />
     </ItemGroup>
 

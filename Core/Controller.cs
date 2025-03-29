@@ -120,14 +120,14 @@ public abstract class Controller : BindableBase
 
     public virtual Task<Returning> ConnectAsync(bool persist = true) { return Returning.TryTask(()=>Connect(persist)); }
 
-    public virtual Returning Connect(bool persist = true, int connectionPersistScanTimeInSeconds = 5)
+    public virtual Returning Connect(bool persist = true, int connectionPersistScanTimeInSeconds = 5, bool forceConnect=false)
     {
         lock ( _ConnectLock )
         {
             var res = Returning.Try(()=>
             {
                 if (IsConnected) return Returning.Unfinished("Already connected", UnfinishedInfo.NotifyType.Success, "001");
-
+                if(IsConnectionPersisted && persist && forceConnect == false) return Returning.Unfinished("There is no connection with PLC, but the persistence is activated.", UnfinishedInfo.NotifyType.Success, "002");
                 InternalConnect();
                 IsConnected = CheckIsConnected();
 

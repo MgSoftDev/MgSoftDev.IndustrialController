@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
-        <TargetFramework>net7.0-windows</TargetFramework>
+        <TargetFramework>net9.0-windows</TargetFramework>
         <Nullable>disable</Nullable>
         <UseWPF>true</UseWPF>
         <AssemblyName>MgSoftDev.IndustrialController.SimulatorServerApp</AssemblyName>
@@ -12,25 +12,25 @@
     <ItemGroup>
         <PackageReference Include="JKang.IpcServiceFramework.Hosting" Version="3.1.0" />
         <PackageReference Include="JKang.IpcServiceFramework.Hosting.Tcp" Version="3.1.0" />
-        <PackageReference Include="MaterialDesignColors" Version="2.1.4" />
-        <PackageReference Include="MaterialDesignThemes" Version="4.9.0" />
-        <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.6.0" />
-        <PackageReference Include="MgSoftDev.Controls.WPF.MaterialTheme" Version="1.6.0" />
-        <PackageReference Include="MgSoftDev.PrismPlus" Version="1.0.7" />
-        <PackageReference Include="MgSoftDev.Returning" Version="1.1.0" />
-        <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.3" />
-        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+        <PackageReference Include="MaterialDesignColors" Version="5.2.1" />
+        <PackageReference Include="MaterialDesignThemes" Version="5.2.1" />
+        <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.7.1" />
+        <PackageReference Include="MgSoftDev.Controls.WPF.MaterialTheme" Version="2.0.1" />
+        <PackageReference Include="MgSoftDev.PrismPlus" Version="1.0.8" />
+        <PackageReference Include="MgSoftDev.Returning" Version="1.2.0" />
+        <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.4" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.3" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.3" />
         <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-        <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
-        <PackageReference Include="Syncfusion.Edit.WPF" Version="22.2.8" />
-    <PackageReference Include="Syncfusion.SfGrid.WPF" Version="22.2.8" />
-    <PackageReference Include="Syncfusion.Themes.MaterialLight.Wpf" Version="22.2.8" />
-    <PackageReference Include="Syncfusion.SfSkinManager.Wpf" Version="22.2.8" />
-    <PackageReference Include="Syncfusion.Themes.MaterialDark.Wpf" Version="22.2.8" />
-    <PackageReference Include="Syncfusion.Themes.MaterialLightBlue.Wpf" Version="22.2.8" />
-    <PackageReference Include="Syncfusion.Themes.MaterialDarkBlue.Wpf" Version="22.2.8" />
-    <PackageReference Include="syncfusion.ui.wpf.net" Version="22.2.8" />
+        <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+        <PackageReference Include="Syncfusion.Edit.WPF" Version="28.2.12" />
+    <PackageReference Include="Syncfusion.SfGrid.WPF" Version="28.2.12" />
+    <PackageReference Include="Syncfusion.Themes.MaterialLight.Wpf" Version="28.2.12" />
+    <PackageReference Include="Syncfusion.SfSkinManager.Wpf" Version="28.2.12" />
+    <PackageReference Include="Syncfusion.Themes.MaterialDark.Wpf" Version="28.2.12" />
+    <PackageReference Include="Syncfusion.Themes.MaterialLightBlue.Wpf" Version="28.2.12" />
+    <PackageReference Include="Syncfusion.Themes.MaterialDarkBlue.Wpf" Version="28.2.12" />
+    <PackageReference Include="syncfusion.ui.wpf.net" Version="28.2.12" />
 </ItemGroup>
     
     <ItemGroup>

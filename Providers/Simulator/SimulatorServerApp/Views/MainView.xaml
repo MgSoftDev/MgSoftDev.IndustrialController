@@ -23,7 +23,7 @@
             Mode="PrimaryDark"
             Padding="16"
             CornerRadius="0,0,10,10"
-            materialDesign:ShadowAssist.ShadowDepth="Depth3"
+           
             ClipToBounds="False">
             <StackPanel
                 Orientation="Horizontal">

@@ -11,13 +11,13 @@
         <Authors>MgSoftDev</Authors>
         <Company>MgSoftDev</Company>
         <Product>MgSoftDev.IndustrialController</Product>
-        <AssemblyVersion>1.0.10</AssemblyVersion>
-        <FileVersion>1.0.10</FileVersion>
-        <Version>1.0.10</Version>
+        <AssemblyVersion>1.0.11</AssemblyVersion>
+        <FileVersion>1.0.11</FileVersion>
+        <Version>1.0.11</Version>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.Returning" Version="1.1.0" />
+      <PackageReference Include="MgSoftDev.Returning" Version="1.2.0" />
       <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     </ItemGroup>
 

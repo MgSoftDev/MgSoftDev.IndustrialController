@@ -21,7 +21,7 @@ namespace SimulatorServerApp
     {
         public App()
         {
-            Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NGaF1cWGhIfEx1RHxQdld5ZFRHallYTnNWUj0eQnxTdEZjUX5acHxVQmBYUUZ/XQ==");
+            Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1NMaF1cXmhKYVFwWmFZfVtgfV9EZ1ZRQGY/P1ZhSXxWdkZiUH1fcnNVQmdfVUA=");
 
             // check if the app is already running and if so, exit
             var pross = Process.GetProcessesByName(Process.GetCurrentProcess()
