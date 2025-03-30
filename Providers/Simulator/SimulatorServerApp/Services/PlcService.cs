@@ -5,10 +5,11 @@ using JKang.IpcServiceFramework.Hosting;
 using MgSoftDev.IndustrialController.Simulator.Contracts;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Prism.Mvvm;
 
 namespace SimulatorServerApp.Services;
 
-public class PlcService
+public class PlcService : BindableBase
 {
     private IHost _Host;
     
@@ -19,9 +20,15 @@ public class PlcService
         Port      = port;
     }
 
-    public string     IpAddress { get; private set; }
-    public int        Port      { get; private set; }
-    public IPlc PlcServer { get; private set; }
+    public  string IpAddress { get; private set; }
+    public  int    Port      { get; private set; }
+    private IPlc      _PlcServer;
+
+    public IPlc PlcServer
+    {
+        get=>_PlcServer;
+        set=>SetProperty(ref _PlcServer, value);
+    }
     
     public void Connect() { CreateHost(); }
 

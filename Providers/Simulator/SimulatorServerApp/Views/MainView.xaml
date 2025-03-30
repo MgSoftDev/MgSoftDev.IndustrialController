@@ -8,6 +8,7 @@
         xmlns:Syncfusion="http://schemas.syncfusion.com/wpf"
         xmlns:viewModels="clr-namespace:SimulatorServerApp.ViewModels"
         xmlns:converters="clr-namespace:SimulatorServerApp.Helpers.Converters"
+        xmlns:dgx="urn:tom-englert.de/DataGridExtensions"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=viewModels:MainViewModel, IsDesignTimeCreatable=True}"
         Title="MainWindow" Height="450" Width="800">
@@ -36,26 +37,21 @@
             </StackPanel>
         </materialDesign:ColorZone>
         <Grid Grid.Row="1" Margin="10">
-            <Syncfusion:SfDataGrid ColumnSizer="Star" AllowSorting="True" ShowGroupDropArea="True" AllowResizingColumns="True"
-                                   EditTrigger="OnTap" AllowDraggingColumns="True" AllowGrouping="True"
-                                   AllowFiltering="True" ItemsSource="{Binding PlcService.PlcServer.TagsList}"
-                                   AutoGenerateColumns="False">
-                <Syncfusion:SfDataGrid.Columns>
-                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Group" MappingName="Group" />
-                    <Syncfusion:GridTextColumn HeaderText="Ip Address" MappingName="ControllerConnection.IpAddress" />
-                    <Syncfusion:GridTextColumn HeaderText="Tag Name" MappingName="TagParameters.DisplayTagName" />
-                    <Syncfusion:GridTextColumn HeaderText="Tag Type" MappingName="TagParameters.DisplayTagType"   />
-                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Value" MappingName="JsonValue" />
-                    <Syncfusion:GridTextColumn  HeaderText="Value Type" MappingName="ValueType" />
-                    <Syncfusion:GridTextColumn AllowEditing="True"  HeaderText="Index Order" MappingName="IndexOrder"  />
-                    <Syncfusion:GridCheckBoxColumn AllowEditing="True" HeaderText="Exist" MappingName="Exist" />
-                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="ErrorCode" MappingName="ErrorCode" />
-                    <Syncfusion:GridTextColumn AllowEditing="True" HeaderText="ErrorCodeText"
-                                               MappingName="ErrorCodeText" />
-                    
-                    <Syncfusion:GridTextColumn HeaderText="ParameterString" MappingName="TagParameters.ParameterString" />
-                </Syncfusion:SfDataGrid.Columns>
-            </Syncfusion:SfDataGrid>
+            <DataGrid AutoGenerateColumns="False"  dgx:DataGridFilter.IsAutoFilterEnabled="True" ItemsSource="{Binding PlcService.PlcServer.TagsList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn  Header="Group" Binding="{Binding Group}" ></DataGridTextColumn>
+                    <DataGridTextColumn IsReadOnly="True" Header="Ip Address" Binding="{Binding ControllerConnection.IpAddress}" ></DataGridTextColumn>
+                    <DataGridTextColumn IsReadOnly="True"   Header="Tag Name" Binding="{Binding TagParameters.DisplayTagName}" ></DataGridTextColumn>
+                    <DataGridTextColumn IsReadOnly="True"   Header="Tag Type" Binding="{Binding TagParameters.DisplayTagType}" ></DataGridTextColumn>
+                    <DataGridTextColumn  Header="Value" Binding="{Binding JsonValue}" ></DataGridTextColumn>
+                    <DataGridTextColumn IsReadOnly="True"   Header="Value Type" Binding="{Binding ValueType}" ></DataGridTextColumn>
+                    <DataGridTextColumn  Header="Index Order" Binding="{Binding IndexOrder}" ></DataGridTextColumn>
+                    <DataGridTextColumn  Header="Exist" Binding="{Binding Exist}" ></DataGridTextColumn>
+                    <DataGridTextColumn  Header="ErrorCode" Binding="{Binding ErrorCode}" ></DataGridTextColumn>
+                    <DataGridTextColumn  Header="ErrorCodeText" Binding="{Binding ErrorCodeText}" ></DataGridTextColumn>
+                    <DataGridTextColumn IsReadOnly="True"   Header="ParameterString" Binding="{Binding TagParameters.ParameterString}" ></DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
         </Grid>
     </Grid>
 </Window>

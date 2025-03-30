@@ -28,7 +28,13 @@ public class MainViewModel : BindableBase
 
     #region Property
 
-    public PlcService PlcService { get; set; }
+    private PlcService _PlcService;
+
+    public PlcService PlcService
+    {
+        get=>_PlcService;
+        set=>SetProperty(ref _PlcService, value);
+    }
     
 
     #endregion

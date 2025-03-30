@@ -22,15 +22,8 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.3" />
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.3" />
         <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+        <PackageReference Include="DataGridExtensions" Version="2.6.0" />
         <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
-        <PackageReference Include="Syncfusion.Edit.WPF" Version="28.2.12" />
-    <PackageReference Include="Syncfusion.SfGrid.WPF" Version="28.2.12" />
-    <PackageReference Include="Syncfusion.Themes.MaterialLight.Wpf" Version="28.2.12" />
-    <PackageReference Include="Syncfusion.SfSkinManager.Wpf" Version="28.2.12" />
-    <PackageReference Include="Syncfusion.Themes.MaterialDark.Wpf" Version="28.2.12" />
-    <PackageReference Include="Syncfusion.Themes.MaterialLightBlue.Wpf" Version="28.2.12" />
-    <PackageReference Include="Syncfusion.Themes.MaterialDarkBlue.Wpf" Version="28.2.12" />
-    <PackageReference Include="syncfusion.ui.wpf.net" Version="28.2.12" />
 </ItemGroup>
     
     <ItemGroup>
