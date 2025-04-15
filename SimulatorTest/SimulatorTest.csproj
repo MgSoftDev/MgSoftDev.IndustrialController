@@ -26,6 +26,8 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Core\Core.csproj" />
+        <ProjectReference Include="..\Providers\AllenBradley\LibPlcTagNet\LibPlcTagNetCore\LibPlcTagNetCore.csproj" />
+        <ProjectReference Include="..\Providers\AllenBradley\LibPlcTagNet\LibPlcTagNet\LibPlcTagNet.csproj" />
         <ProjectReference Include="..\Providers\Simulator\Simulator\Simulator.csproj" />
     </ItemGroup>
 

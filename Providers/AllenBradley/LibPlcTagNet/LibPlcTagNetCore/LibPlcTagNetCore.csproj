@@ -12,9 +12,9 @@
         <Authors>MgSoftDev</Authors>
         <Company>MgSoftDev</Company>
         <Product>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</Product>
-        <AssemblyVersion>1.0.4</AssemblyVersion>
-        <FileVersion>1.0.4</FileVersion>
-        <Version>1.0.4</Version>
+        <AssemblyVersion>1.0.5</AssemblyVersion>
+        <FileVersion>1.0.5</FileVersion>
+        <Version>1.0.5</Version>
     </PropertyGroup>
 
 

@@ -1,3 +1,6 @@
+using IndustrialController.AllenBradley.LibPlcTagNetCore;
+using MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet;
+using MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet.Helpers.Enums;
 using MgSoftDev.IndustrialController.Core;
 using MgSoftDev.IndustrialController.Simulator;
 
@@ -28,6 +31,18 @@ public class Tests
         
         tag.Read();
         Assert.Pass(tag.Value[0].ToString());
+    }
+
+    [ Test ]
+    public void WriteInt16FromInt32()
+    {
+        var controller = new LibPlcController("192.168.1.60");
+        controller.Connect();
+        var tag  = controller.CreateTag<int>(new LibPlcTagParameters("Sta10_PlcRequest", TagType.INT)).Value;
+        tag.Read();
+        var res =tag.Write(52);
+        tag.Read();
+        Assert.Pass(tag.Value.ToString());
     }
 }
 

@@ -95,7 +95,7 @@ public class LibPlcTag< T > : Tag<T>
                       TagType.REAL  =>new Tag<RealPlcMapper, float>(),
                       TagType.LREAL =>new Tag<RealPlcMapper, float>(),
                       TagType.STRING=>_Controller.LibPlcControllerConnection.PlcType == MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet.Helpers.Enums.PlcType.Omron ? new Tag<OmronStringPlcMapper, string>()
-                : new Tag<StringPlcMapper, string>(),
+                : new Tag<CommonStringPlcMapper, string>(),
             TagType.Timer =>new Tag<TimerPlcMapper, AbTimer>(),
             TagType.Udt =>new Tag<UdtInfoPlcMapper, UdtInfo>(),
             _=>throw new ArgumentOutOfRangeException(nameof(_Parameters.TagType), _Parameters.TagType, null)
@@ -112,7 +112,7 @@ public class LibPlcTag< T > : Tag<T>
                       TagType.LINT  =>new Tag<LintPlcMapper, long[]>(),
                       TagType.REAL  =>new Tag<RealPlcMapper, float[]>(),
                       TagType.LREAL =>new Tag<RealPlcMapper, float[]>(),
-                      TagType.STRING=>new Tag<StringPlcMapper, string[]>(),
+                      TagType.STRING=>new Tag<CommonStringPlcMapper, string[]>(),
                       TagType.Timer =>new Tag<TimerPlcMapper, AbTimer[]>(),
                       TagType.Udt   =>new Tag<UdtInfoPlcMapper, UdtInfo>(),
                       _             =>throw new ArgumentOutOfRangeException(nameof(_Parameters.TagType), _Parameters.TagType, null)
@@ -129,7 +129,7 @@ public class LibPlcTag< T > : Tag<T>
                       TagType.LINT  =>new Tag<LintPlcMapper, long[ , ]>(),
                       TagType.REAL  =>new Tag<RealPlcMapper, float[ , ]>(),
                       TagType.LREAL =>new Tag<RealPlcMapper, float[ , ]>(),
-                      TagType.STRING=>new Tag<StringPlcMapper, string[ , ]>(),
+                      TagType.STRING=>new Tag<CommonStringPlcMapper, string[ , ]>(),
                       TagType.Timer =>new Tag<TimerPlcMapper, AbTimer[ , ]>(),
                       TagType.Udt   =>new Tag<UdtInfoPlcMapper, UdtInfo>(),
                       _             =>throw new ArgumentOutOfRangeException(nameof(_Parameters.TagType), _Parameters.TagType, null)
