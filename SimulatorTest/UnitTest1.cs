@@ -40,7 +40,8 @@ public class Tests
         controller.Connect();
         var tag  = controller.CreateTag<int>(new LibPlcTagParameters("Sta10_PlcRequest", TagType.INT)).Value;
         tag.Read();
-        var res =tag.Write(52);
+        string number = "20";
+        var res    =tag.Write(number);
         tag.Read();
         Assert.Pass(tag.Value.ToString());
     }

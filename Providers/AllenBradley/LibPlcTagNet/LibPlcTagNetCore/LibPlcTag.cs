@@ -1,4 +1,5 @@
 ﻿using System;
+using IndustrialController.AllenBradley.LibPlcTagNetCore.Helpers.Extensions;
 using IndustrialController.AllenBradley.LibPlcTagNetCore.Mappers;
 using libplctag;
 using libplctag.DataTypes;
@@ -61,7 +62,8 @@ public class LibPlcTag< T > : Tag<T>
 
     protected override void InternalWrite(T value)
     {
-        _TagNative.Value = value;
+        if (_Parameters.ArrayDimensions == null) _TagNative.Value = value.ConvertTo(_Parameters.TagType);
+        else _TagNative.Value                                     = value;
         _TagNative.Write();
         var status = _TagNative.GetStatus();
         ErrorCode        = status.ToString();
