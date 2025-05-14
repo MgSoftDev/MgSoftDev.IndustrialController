@@ -18,9 +18,9 @@ public static class CommonExtension
                    TagType.DINT  =>obj.ConvertTo<int>(),
                    TagType.LINT  =>obj.ConvertTo<long>(),
                    TagType.REAL  =>obj.ConvertTo<float>(),
-                   TagType.LREAL =>obj.ConvertTo<float>(),
+                   TagType.LREAL =>obj.ConvertTo<double>(),
                    TagType.STRING=>obj.ConvertTo<string>(),
-                   _             =>Returning.Error("ValueTypes is not defined")
+                   _             =>obj
                };
     }
 }

@@ -2,6 +2,7 @@
 using System.Linq;
 using MgSoftDev.IndustrialController.Core;
 using MgSoftDev.IndustrialController.Siemens.S7_Plc;
+using MgSoftDev.IndustrialController.Siemens.S7_PlcCore.Helpers.Extensions;
 using S7.Net;
 using DataType = S7.Net.DataType;
 using VarType = S7.Net.VarType;
@@ -79,9 +80,10 @@ public class S7Tag< T > : Tag<T>
 
     protected override void InternalWrite(T value)
     {
+        var nativeValue                 = value.ConvertTo(_Parameters.VarType);
         if( _Parameters.VarType == S7_Plc.VarType.String || _Parameters.VarType == S7_Plc.VarType.S7String || _Parameters.VarType == S7_Plc.VarType.S7WString )
         {
-            var str = value?.ToString() ??"";
+            var str = nativeValue?.ToString() ??"";
             var len = str.Length >_Parameters.VarCount - 2?_Parameters.VarCount - 2:str.Length;
             // Take maximum _Parameters.VarCount-2 characters
             str = str + _EmptyString;
@@ -92,11 +94,11 @@ public class S7Tag< T > : Tag<T>
         }
         else if (_Parameters.VarType == S7_Plc.VarType.Bit)
         {
-            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, value,_Parameters.BitAdr);
+            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, nativeValue,_Parameters.BitAdr);
         }
         else
         {
-            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, value,-1);
+            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, nativeValue,-1);
         }
         ErrorCode        = "";
         ErrorDescription = "";

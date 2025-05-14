@@ -1,5 +1,6 @@
 ﻿using System;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix;
+using MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore.Helpers.Extensions;
 using MgSoftDev.IndustrialController.Core;
 using InGear = Logix;
 
@@ -52,7 +53,7 @@ public class LogixTag< T > : Tag<T>
 
     protected override void InternalWrite(T value)
     {
-        _TagNative.Value = value;
+        _TagNative.Value = value.ConvertTo(_Parameters.TagType);
         _Controller._ControllerNative.WriteTag(_TagNative);
         ErrorCode        = _TagNative.ErrorCode.ToString();
         ErrorDescription = _TagNative.ErrorString;

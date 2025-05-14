@@ -2,6 +2,7 @@
 using ABLink;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink.Helpers;
+using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLinkCore.Helpers.Extensions;
 using MgSoftDev.IndustrialController.Core;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLinkCore;
@@ -53,7 +54,7 @@ public class ABLinkTag< T > : Tag<T>
 
     protected override void InternalWrite(T value)
     {
-        _TagNative.Value = value;
+        _TagNative.Value = value.ConvertTo(_Parameters.TagType);
         _Controller._ControllerNative.WriteTag(_TagNative);
         ErrorCode        = _TagNative.ErrorCode.ToString();
         ErrorDescription = _TagNative.ErrorString;

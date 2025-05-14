@@ -259,6 +259,7 @@ public abstract class Tag< T > : BindableBase, ITag
 
     #endregion
 
+
     #region Write
 
     public virtual Returning Write(T value)
@@ -343,7 +344,10 @@ public abstract class Tag< T > : BindableBase, ITag
     #endregion
 
 
-    protected virtual void OnValueChangeEvent(ITag.ValueChangeType e) { ValueChangeEvent?.Invoke(this, e); }
+    protected virtual void OnValueChangeEvent(ITag.ValueChangeType e)
+    {
+        Task.Run(() => ValueChangeEvent?.Invoke(this, e));
+    }
 
     #region Abstract Methods
 
