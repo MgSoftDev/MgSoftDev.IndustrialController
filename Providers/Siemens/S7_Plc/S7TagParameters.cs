@@ -7,18 +7,20 @@ namespace MgSoftDev.IndustrialController.Siemens.S7_Plc;
 
 public class S7TagParameters : TagParameters
 {
-    public S7TagParameters(DataType dataType, int db, VarType varType, int startByteAdr, byte bitAdr = 0, int varCount = 1) : base(null, null, null)
+    public S7TagParameters(string displayTagName, string displayTagType, DataType dataType, int db, VarType varType, int startByteAdr, byte bitAdr = 0, int varCount = 1) : base(null, null, null)
     {
-        DataType     = dataType;
-        Db           = db;
-        StartByteAdr = startByteAdr;
-        VarType      = varType;
-        VarCount     = varCount;
-        BitAdr       = bitAdr;
+        DataType       = dataType;
+        Db             = db;
+        StartByteAdr   = startByteAdr;
+        VarType        = varType;
+        VarCount       = varCount;
+        BitAdr         = bitAdr;
+        DisplayTagName = $"{displayTagName}  [{DataType.ToString()} {Db}.{StartByteAdr}.{BitAdr}]";
+        DisplayTagType = $"{displayTagType}";
         Ini();
     }
 
-    public S7TagParameters(string address) : base(null, null, null)
+    public S7TagParameters(string displayTagName, string displayTagType, string address) : base(null, null, null)
     {
         Parse(address, out var dataType, out var dbNumber, out var varType, out var startByte, out var bitNumber);
         DataType     = dataType;
@@ -26,6 +28,9 @@ public class S7TagParameters : TagParameters
         StartByteAdr = startByte;
         VarType      = varType;
         BitAdr       = ( byte ) bitNumber;
+        
+        DisplayTagName = $"{displayTagName}  [{DataType.ToString()} {Db}.{StartByteAdr}.{BitAdr}]";
+        DisplayTagType = $"{displayTagType}";
         Ini();
     }
 
@@ -50,8 +55,6 @@ public class S7TagParameters : TagParameters
 
     void Ini()
     {
-        DisplayTagName = $"{DataType.ToString()} DB{Db}.{StartByteAdr}.{BitAdr}";
-        DisplayTagType = $"{VarType.ToString()}";
         Parameters.Add(nameof(DataType), DataType);
         Parameters.Add(nameof(Db), Db);
         Parameters.Add(nameof(StartByteAdr), StartByteAdr);

@@ -346,7 +346,7 @@ public abstract class Tag< T > : BindableBase, ITag
 
     protected virtual void OnValueChangeEvent(ITag.ValueChangeType e)
     {
-        Task.Run(() => ValueChangeEvent?.Invoke(this, e));
+        ValueChangeEvent?.Invoke(this, e);
     }
 
     #region Abstract Methods

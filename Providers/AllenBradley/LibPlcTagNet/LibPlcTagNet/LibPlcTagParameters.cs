@@ -8,8 +8,8 @@ namespace MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet;
 
 public class LibPlcTagParameters : TagParameters
 {
-    public LibPlcTagParameters(string tagName, TagType tagType, int[] arrayDimensions, TimeSpan timeout, bool? allowPacking= null, bool? useConnectedMessaging = null) : base(
-        tagName, tagType.ToString(), new Dictionary<string, object>()
+    public LibPlcTagParameters(string displayTagName, string displayTagType,string tagName, TagType tagType, int[] arrayDimensions, TimeSpan timeout, bool? allowPacking= null, bool? useConnectedMessaging = null) : base(
+        displayTagName, displayTagType, new Dictionary<string, object>()
         {
             {nameof(TagName), tagName},
             {nameof(TagType), tagType},
@@ -26,12 +26,12 @@ public class LibPlcTagParameters : TagParameters
         AllowPacking          = allowPacking;
         UseConnectedMessaging = useConnectedMessaging;
     }
-    public LibPlcTagParameters(string tagName, TagType tagType) 
-    :this(tagName,tagType, null, TimeSpan.FromSeconds(10), null, null)
+    public LibPlcTagParameters(string displayTagName, string displayTagType,string tagName, TagType tagType) 
+    :this(displayTagName, displayTagType,tagName,tagType, null, TimeSpan.FromSeconds(10), null, null)
     {
     }
-    public LibPlcTagParameters(string tagName, TagType tagType, int[] arrayDimensions) 
-        :this(tagName,tagType, arrayDimensions, TimeSpan.FromSeconds(10), null, null)
+    public LibPlcTagParameters(string displayTagName, string displayTagType,string tagName, TagType tagType, int[] arrayDimensions) 
+        :this(displayTagName, displayTagType,tagName,tagType, arrayDimensions, TimeSpan.FromSeconds(10), null, null)
     {
     }
     

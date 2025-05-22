@@ -40,6 +40,8 @@ public class S7Controller : Controller
 
         if (parameters is S7TagParameters tagParameters) return new S7Tag<T>(this, tagParameters);
 
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.DisplayTagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.DisplayTagName)}");
+        if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.DisplayTagType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.DisplayTagType)}");
         if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.DataType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.DataType)}");
         if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.Db))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.Db)}");
         if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.VarType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.VarType)}");
@@ -47,7 +49,8 @@ public class S7Controller : Controller
         if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.BitAdr))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.BitAdr)}");
         if (!parameters.Parameters.ContainsKey(nameof(S7TagParameters.VarCount))) throw new Exception($"TagParameters must contain a parameter with key {nameof(S7TagParameters.VarCount)}");
 
-
+        var displayTagName = parameters.Parameters[nameof(S7TagParameters.DisplayTagName)].ToString();
+        var displayTagType = parameters.Parameters[nameof(S7TagParameters.DisplayTagType)].ToString();
         var dataType     = ( DataType ) Enum.Parse( typeof(DataType ),parameters.Parameters[ nameof(S7TagParameters.DataType) ].ToString());
         var db           = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.Db) ],typeof(int));
         var varType      =  ( VarType ) Enum.Parse( typeof(VarType ),parameters.Parameters[ nameof(S7TagParameters.VarType) ].ToString());
@@ -56,7 +59,7 @@ public class S7Controller : Controller
         var varCount     = (int)Convert.ChangeType( parameters.Parameters[ nameof(S7TagParameters.VarCount) ],typeof(int));
 
         
-        return new S7Tag<T>(this, new S7TagParameters(dataType, db, varType, startByteAdr, bitAdr, varCount));
+        return new S7Tag<T>(this, new S7TagParameters(displayTagName,displayTagType, dataType, db, varType, startByteAdr, bitAdr, varCount));
     }
 
 

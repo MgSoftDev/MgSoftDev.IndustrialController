@@ -19,7 +19,7 @@ public class S7Tag< T > : Tag<T>
     }
 
 
-    #region Field{
+    #region Field
 
     readonly string _EmptyString;
     readonly S7Controller    _Controller;

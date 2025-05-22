@@ -38,7 +38,7 @@ public class Tests
     {
         var controller = new LibPlcController("192.168.1.60");
         controller.Connect();
-        var tag  = controller.CreateTag<int>(new LibPlcTagParameters("Sta10_PlcRequest", TagType.INT)).Value;
+        var tag  = controller.CreateTag<int>(new LibPlcTagParameters("Sta10_PlcRequest","INT","Sta10_PlcRequest", TagType.INT)).Value;
         tag.Read();
         string number = "20";
         var res    =tag.Write(number);
