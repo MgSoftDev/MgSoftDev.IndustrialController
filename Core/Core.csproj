@@ -11,9 +11,9 @@
         <Authors>MgSoftDev</Authors>
         <Company>MgSoftDev</Company>
         <Product>MgSoftDev.IndustrialController</Product>
-        <AssemblyVersion>1.0.13</AssemblyVersion>
-        <FileVersion>1.0.13</FileVersion>
-        <Version>1.0.13</Version>
+        <AssemblyVersion>1.1.0</AssemblyVersion>
+        <FileVersion>1.1.0</FileVersion>
+        <Version>1.1.0</Version>
     </PropertyGroup>
 
     <ItemGroup>

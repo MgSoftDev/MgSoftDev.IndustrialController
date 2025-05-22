@@ -12,14 +12,14 @@
         <Authors>MgSoftDev</Authors>
         <Company>MgSoftDev</Company>
         <Product>MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLinkCore</Product>
-        <AssemblyVersion>1.0.5</AssemblyVersion>
-        <FileVersion>1.0.5</FileVersion>
-        <Version>1.0.5</Version>
+        <AssemblyVersion>1.1.0</AssemblyVersion>
+        <FileVersion>1.1.0</FileVersion>
+        <Version>1.1.0</Version>
     </PropertyGroup>
 
     <ItemGroup>
       <PackageReference Include="MGSoftABLinkV4" Version="1.0.0" />
-      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink" Version="1.0.5" />
+      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink" Version="1.1.0" />
     </ItemGroup>
 
 
