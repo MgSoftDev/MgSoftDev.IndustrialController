@@ -71,17 +71,13 @@ public class ABLinkController : Controller
 
         if (parameters is ABLinkTagParameters tagParameters) new ABLinkTag<T>(this, tagParameters);
 
-        if (!parameters.Parameters.ContainsKey(nameof(ABLinkTagParameters.DisplayTagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(ABLinkTagParameters.DisplayTagName)}");
-        if (!parameters.Parameters.ContainsKey(nameof(ABLinkTagParameters.DisplayTagType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(ABLinkTagParameters.DisplayTagType)}");
         if (!parameters.Parameters.ContainsKey(nameof(ABLinkTagParameters.TagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(ABLinkTagParameters.TagName)}");
         if (!parameters.Parameters.ContainsKey(nameof(ABLinkTagParameters.Length))) throw new Exception($"TagParameters must contain a parameter with key {nameof(ABLinkTagParameters.Length)}");
 
-        var displayTagName = parameters.Parameters[nameof(ABLinkTagParameters.DisplayTagName)].ToString();
-        var displayTagType = parameters.Parameters[nameof(ABLinkTagParameters.DisplayTagType)].ToString();
         var tagName        = ( string ) Convert.ChangeType(parameters.Parameters[ nameof(ABLinkTagParameters.TagName) ], typeof( string ));
         var length         = ( int ) Convert.ChangeType(parameters.Parameters[ nameof(ABLinkTagParameters.Length) ], typeof( int ));
 
-        return new ABLinkTag<T>(this, new ABLinkTagParameters(displayTagName,displayTagType,tagName, length));
+        return new ABLinkTag<T>(this, new ABLinkTagParameters(parameters.DisplayTagName,parameters.DisplayTagType,tagName, length));
     }
 
     protected override bool InternalIsTagExist< T >(TagParameters parameters = null)

@@ -69,22 +69,19 @@ public class LogixController :Controller
 
         if (parameters is  LogixTagParameters tagParameters) new LogixTag<T>(this, tagParameters);
         
-        if (!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.DisplayTagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.DisplayTagName)}");
-        if (!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.DisplayTagType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.DisplayTagType)}");
         if (!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.TagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.TagName)}");
         if(!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.TagType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.TagType)}");
         if(!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.Length))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.Length)}");
         if(!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.AlignArray))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.AlignArray)}");
         
-        var displayTagName = parameters.Parameters[nameof(LogixTagParameters.DisplayTagName)].ToString();
-        var displayTagType = parameters.Parameters[nameof(LogixTagParameters.DisplayTagType)].ToString();
+        
         var tagName        = (string)  Convert.ChangeType( parameters.Parameters[ nameof(LogixTagParameters.TagName) ], typeof(string));
         var tagType        = (TagType ) Enum.Parse( typeof(TagType ),parameters.Parameters[ nameof(LogixTagParameters.TagType) ].ToString());
         var length         = (int) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.Length) ], typeof(int));
         var alignArray     = (bool) Convert.ChangeType(  parameters.Parameters[ nameof(LogixTagParameters.AlignArray) ], typeof(bool));
 
 
-        return new LogixTag<T>(this, new LogixTagParameters(displayTagName,displayTagType,tagName, tagType, length, alignArray));
+        return new LogixTag<T>(this, new LogixTagParameters(parameters.DisplayTagName,parameters.DisplayTagType,tagName, tagType, length, alignArray));
     }
 
     protected override bool InternalIsTagExist< T >(TagParameters parameters = null)
