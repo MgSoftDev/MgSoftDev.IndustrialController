@@ -4,7 +4,7 @@ namespace MgSoftDev.IndustrialController.Simulator;
 
 public class SimulatorControllerConnection : ControllerConnection
 {
-    public SimulatorControllerConnection(string ipAddress, int port):base(ipAddress,port)
+    public SimulatorControllerConnection(string displayName,string ipAddress, int port):base(  displayName,ipAddress,port)
     {
         IpAddress = ipAddress;
         Port = port;

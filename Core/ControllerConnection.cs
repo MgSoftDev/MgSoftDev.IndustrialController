@@ -6,14 +6,16 @@ namespace MgSoftDev.IndustrialController.Core;
 
 public  class ControllerConnection
 {
-    public ControllerConnection(string ipAddress, int port, Dictionary<string, object> parameters = null)
+    public ControllerConnection(string displayName, string ipAddress, int port, Dictionary<string, object> parameters = null)
     {
+        DisplayName = displayName;
         IpAddress  = ipAddress;
         Port       = port;
         Parameters = parameters ?? new Dictionary<string, object>();
     }
-    public string IpAddress { get; protected set; }
-    public int    Port      { get; protected set; }
+    public string DisplayName { get; protected set; }
+    public string IpAddress      { get; protected set; }
+    public int    Port           { get; protected set; }
 
     public Dictionary<string, object> Parameters { get; protected set; }
     [ JsonIgnore ]

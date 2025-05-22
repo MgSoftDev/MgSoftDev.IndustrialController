@@ -11,15 +11,15 @@ public class LogixControllerConnection : ControllerConnection
   
 
 
-    public LogixControllerConnection( string ipAddress, CpuType cpu = CpuType.LOGIX) : this(ipAddress, cpu,3000,"0")
+    public LogixControllerConnection(string displayName, string ipAddress, CpuType cpu = CpuType.LOGIX) : this(displayName,ipAddress, cpu,3000,"0")
     {
     }
     
     
-    public LogixControllerConnection( string ipAddress, CpuType cpu,int timeout) : this(ipAddress, cpu,timeout ,"0")
+    public LogixControllerConnection(string displayName, string ipAddress, CpuType cpu,int timeout) : this(displayName,ipAddress, cpu,timeout ,"0")
     {
     }
-    public LogixControllerConnection( string ipAddress, CpuType cpu,int timeout, string path) : base(ipAddress, 0, new Dictionary<string, object>()
+    public LogixControllerConnection(string displayName, string ipAddress, CpuType cpu,int timeout, string path) : base(displayName, ipAddress, 0, new Dictionary<string, object>()
     {
         {nameof(Cpu), cpu},
         {nameof(Timeout),timeout },

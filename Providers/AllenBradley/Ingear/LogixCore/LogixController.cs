@@ -15,19 +15,19 @@ public class LogixController :Controller
         _ControllerNative.Path = controllerConnection.Path;
     }
 
-    public LogixController(string ipAddress, ControllerConfig config = null): this(new LogixControllerConnection(ipAddress), config) { }
+    public LogixController(string displayName, string ipAddress, ControllerConfig config = null): this(new LogixControllerConnection(displayName,ipAddress), config) { }
 
-    public LogixController( string ipAddress, CpuType cpu, ControllerConfig config = null) : this(new LogixControllerConnection(ipAddress, cpu), config)
+    public LogixController(string displayName,  string ipAddress, CpuType cpu, ControllerConfig config = null) : this(new LogixControllerConnection(displayName,ipAddress, cpu), config)
     {
         
     }
 
-    public LogixController( string ipAddress, CpuType cpu, int timeout, ControllerConfig config = null) : this(new LogixControllerConnection( ipAddress, cpu, timeout), config)
+    public LogixController(string displayName,  string ipAddress, CpuType cpu, int timeout, ControllerConfig config = null) : this(new LogixControllerConnection(displayName, ipAddress, cpu, timeout), config)
     {
         
     }
 
-    public LogixController( string ipAddress, CpuType cpu, int timeout, string path, ControllerConfig config = null) : this(new LogixControllerConnection( ipAddress, cpu, timeout, path), config)
+    public LogixController(string displayName,  string ipAddress, CpuType cpu, int timeout, string path, ControllerConfig config = null) : this(new LogixControllerConnection(displayName, ipAddress, cpu, timeout, path), config)
     {
         
     }

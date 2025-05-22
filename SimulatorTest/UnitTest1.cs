@@ -14,7 +14,7 @@ public class Tests
     [ Test ]
     public void WriteArrayTag()
     {
-        var controller = new SimulatorController("192.168.0.1",123);
+        var controller = new SimulatorController("PLC1","192.168.0.1",123);
         controller.Connect();
         var tag  = controller.CreateTag<int[]>(new TagParameters("Test Array", "Array[Int]",null)).Value;
         var vals =new int[] {1,2,3};
@@ -25,7 +25,7 @@ public class Tests
     [ Test ]
     public void ReadArrayTag()
     {
-        var controller = new SimulatorController("192.168.0.1",123);
+        var controller = new SimulatorController("PLC1","192.168.0.1",123);
         controller.Connect();
         var tag  = controller.CreateTag<int[]>(new TagParameters("Test Array", "Array[Int]",null)).Value;
         
@@ -36,7 +36,7 @@ public class Tests
     [ Test ]
     public void WriteInt16FromInt32()
     {
-        var controller = new LibPlcController("192.168.1.60");
+        var controller = new LibPlcController("Plc 1" ,"192.168.1.60");
         controller.Connect();
         var tag  = controller.CreateTag<int>(new LibPlcTagParameters("Sta10_PlcRequest","INT","Sta10_PlcRequest", TagType.INT)).Value;
         tag.Read();

@@ -31,7 +31,7 @@ public class LogixControllerFactory : ControllerFactory
         var path    = ( string ) Convert.ChangeType(controllerConnection.Parameters[ nameof(LogixControllerConnection.Path) ], typeof( string ));
         var port    = controllerConnection.Port;
 
-        return new LogixController(new LogixControllerConnection(ip, cpuType, timeout, path), ControllerConfig);
+        return new LogixController(new LogixControllerConnection(controllerConnection.DisplayName,ip, cpuType, timeout, path), ControllerConfig);
     }
 
     #endregion

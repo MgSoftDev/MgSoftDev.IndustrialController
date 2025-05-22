@@ -19,7 +19,7 @@
 
     <ItemGroup>
       <PackageReference Include="MGSoftABLinkV4" Version="1.0.0" />
-      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink" Version="1.1.0" />
+      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink" Version="1.1.1" />
     </ItemGroup>
 
 

@@ -18,7 +18,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="MgSoftDev.IndustrialController.Siemens.S7_Plc" Version="1.1.0" />
+        <PackageReference Include="MgSoftDev.IndustrialController.Siemens.S7_Plc" Version="1.1.1" />
         <PackageReference Include="S7netplus" Version="0.20.0" />
     </ItemGroup>
 

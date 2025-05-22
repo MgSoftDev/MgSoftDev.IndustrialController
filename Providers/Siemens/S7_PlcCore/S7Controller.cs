@@ -11,7 +11,7 @@ namespace MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 public class S7Controller : Controller
 {
-    public S7Controller(CpuType cpu, string ip, short rack, short slot, int port = 102, ControllerConfig config = null) : this(new S7ControllerConnection(cpu, ip, rack, slot, port), config) { }
+    public S7Controller(string displayName, CpuType cpu, string ip, short rack, short slot, int port = 102, ControllerConfig config = null) : this(new S7ControllerConnection( displayName,cpu, ip, rack, slot, port), config) { }
 
     public S7Controller(S7ControllerConnection s7ControllerConnection, ControllerConfig config = null) : base(s7ControllerConnection, config)
     {

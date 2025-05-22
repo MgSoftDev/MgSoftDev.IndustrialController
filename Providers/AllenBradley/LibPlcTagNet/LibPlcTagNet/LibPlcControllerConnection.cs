@@ -7,14 +7,14 @@ namespace MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet;
 
 public class LibPlcControllerConnection : ControllerConnection
 {
-    public LibPlcControllerConnection(string ip, PlcType plcType, Protocol protocol, string path = "1,0", int port = 44818):base(ip,port,new (){{nameof(PlcType),plcType},{nameof(Protocol),protocol},{nameof(Path),path}})
+    public LibPlcControllerConnection(string displayName,string ip, PlcType plcType, Protocol protocol, string path = "1,0", int port = 44818):base(displayName, ip,port,new (){{nameof(PlcType),plcType},{nameof(Protocol),protocol},{nameof(Path),path}})
     {
         PlcType  = plcType;
         Protocol = protocol;
         Path     = path;
     }
-    public LibPlcControllerConnection(string ip, PlcType plcType = PlcType.ControlLogix)
-        :this(ip,plcType, Protocol.ab_eip,"1,0")
+    public LibPlcControllerConnection(string displayName,string ip, PlcType plcType = PlcType.ControlLogix)
+        :this( displayName, ip,plcType, Protocol.ab_eip,"1,0")
     {
       
     }

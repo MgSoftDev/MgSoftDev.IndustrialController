@@ -19,7 +19,7 @@
    
 
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix" Version="1.1.0" />
+      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix" Version="1.1.1" />
       <PackageReference Include="MGSoftLogixV7" Version="7.0.0" />
     </ItemGroup>
 </Project>

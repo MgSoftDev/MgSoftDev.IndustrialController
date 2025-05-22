@@ -10,8 +10,8 @@ namespace MgSoftDev.IndustrialController.Simulator;
 
 public class SimulatorController : Controller
 {
-    public SimulatorController(string iPAddress, int port, Dictionary<string, object> parameters = null, ControllerConfig config =null) : base(
-        new ControllerConnection(iPAddress, port, parameters), config)
+    public SimulatorController(string displayName,string iPAddress, int port, Dictionary<string, object> parameters = null, ControllerConfig config =null) : base(
+        new ControllerConnection(displayName,iPAddress, port, parameters), config)
     {
         Ini();
     }

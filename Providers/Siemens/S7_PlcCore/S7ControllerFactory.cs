@@ -30,7 +30,7 @@ public class S7ControllerFactory : ControllerFactory
         var slot    = ( short ) Convert.ChangeType(controllerConnection.Parameters[ nameof(S7ControllerConnection.Slot) ], typeof( short ));
         var port    = controllerConnection.Port;
 
-        return new S7Controller(new S7ControllerConnection(cpuType, ip, rack, slot, port), ControllerConfig);
+        return new S7Controller(new S7ControllerConnection(controllerConnection.DisplayName,cpuType, ip, rack, slot, port), ControllerConfig);
     }
 
     #endregion

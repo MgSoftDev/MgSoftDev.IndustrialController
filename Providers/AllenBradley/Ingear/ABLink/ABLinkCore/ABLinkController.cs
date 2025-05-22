@@ -16,18 +16,18 @@ public class ABLinkController : Controller
         _ControllerNative.Path    = controllerConnection.Path;
     }
 
-    public ABLinkController(string ipAddress, CpuType cpu, DriverType driverType, int timeout = 3000, ControllerConfig config = null) : this(
-        new ABLinkControllerConnection(ipAddress, cpu, driverType, timeout), config)
+    public ABLinkController(string displayName,string ipAddress, CpuType cpu, DriverType driverType, int timeout = 3000, ControllerConfig config = null) : this(
+        new ABLinkControllerConnection(displayName,ipAddress, cpu, driverType, timeout), config)
     {
     }
 
-    public ABLinkController(string ipAddress, CpuType cpu, DriverType driverType, string path, ControllerConfig config = null) : this(
-        new ABLinkControllerConnection(ipAddress, cpu, driverType, path), config)
+    public ABLinkController(string displayName,string ipAddress, CpuType cpu, DriverType driverType, string path, ControllerConfig config = null) : this(
+        new ABLinkControllerConnection(displayName,ipAddress, cpu, driverType, path), config)
     {
     }
 
-    public ABLinkController(string ipAddress, CpuType cpu, DriverType driverType, int timeout, string path, ControllerConfig config = null) : this(
-        new ABLinkControllerConnection(ipAddress, cpu, driverType, timeout, path), config)
+    public ABLinkController(string displayName,string ipAddress, CpuType cpu, DriverType driverType, int timeout, string path, ControllerConfig config = null) : this(
+        new ABLinkControllerConnection(displayName,ipAddress, cpu, driverType, timeout, path), config)
     {
     }
 

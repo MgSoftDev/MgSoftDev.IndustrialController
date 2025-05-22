@@ -32,7 +32,7 @@ public class LibPlcControllerFactory : ControllerFactory
             typeof( MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet.Helpers.Enums.Protocol ), controllerConnection.Parameters[ nameof(LibPlcControllerConnection.Protocol) ].ToString());
 
 
-        return new LibPlcController(new LibPlcControllerConnection(ip, plcType, protocol, path, port), ControllerConfig);
+        return new LibPlcController(new LibPlcControllerConnection(controllerConnection.DisplayName,ip, plcType, protocol, path, port), ControllerConfig);
     }
 
     #endregion

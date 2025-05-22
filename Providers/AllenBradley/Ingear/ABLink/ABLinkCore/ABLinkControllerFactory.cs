@@ -35,7 +35,7 @@ public class ABLinkControllerFactory : ControllerFactory
         var path       = ( string ) Convert.ChangeType(  controllerConnection.Parameters[ nameof(ABLinkControllerConnection.Path) ], typeof(string));
         var port       = controllerConnection.Port;
 
-        return new ABLinkController(new ABLinkControllerConnection( ip,cpuType, driverType, timeout, path), ControllerConfig);
+        return new ABLinkController(new ABLinkControllerConnection(controllerConnection.DisplayName, ip,cpuType, driverType, timeout, path), ControllerConfig);
     }
 
     #endregion
