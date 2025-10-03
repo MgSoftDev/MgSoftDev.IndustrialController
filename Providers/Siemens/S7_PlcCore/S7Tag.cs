@@ -40,7 +40,7 @@ public class S7Tag< T > : Tag<T>
     {
         var readValue = _Controller._ControllerNative.Read(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, ( VarType ) _Parameters.VarType, _Parameters.VarCount,
                                                            _Parameters.BitAdr);
-        var res = default(T);
+        var res    = default(T);
 
         try
         {
@@ -59,16 +59,13 @@ public class S7Tag< T > : Tag<T>
         if(res!= null &&( _Parameters.VarType == S7_Plc.VarType.String || _Parameters.VarType == S7_Plc.VarType.S7String || _Parameters.VarType == S7_Plc.VarType.S7WString ))
         {
             var str = res.ToString();
-            
-            if (str.StartsWith("?") && str.Length>1)
+            if (_Parameters.VarType == S7_Plc.VarType.String)
             {
-                var length = ( byte ) str[ 1 ];
+                var length     = Convert.ToUInt16(_Controller._ControllerNative.Read(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr+1, VarType.Byte,1));
+                
                 str = str.Substring(2, length<=(_Parameters.VarCount-2)?length:(_Parameters.VarCount-2));
+                str =str.Replace(Convert.ToChar(0).ToString(), "");
             }
-            
-            str =str.Replace(Convert.ToChar(0)
-                                        .ToString(), "");
-
             res = ( T ) (object)str;
         }
         ErrorCode        = "";
