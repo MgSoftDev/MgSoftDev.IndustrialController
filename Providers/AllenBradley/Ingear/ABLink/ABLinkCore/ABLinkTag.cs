@@ -4,6 +4,7 @@ using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink.Helpers;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLinkCore.Helpers.Extensions;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLinkCore;
 
@@ -41,7 +42,7 @@ public class ABLinkTag< T > : Tag<T>
         catch ( Exception e )
         {
            
-            throw e;
+            throw;
         }
         
         if (_TagNative.Value == null) throw new Exception("Tag value is null");
@@ -66,8 +67,8 @@ public class ABLinkTag< T > : Tag<T>
         InternalRead();
         
         // for AbLink the TagType is not known until the tag is read
-        _Parameters.TagType = ( TagType ) Enum.Parse(typeof(TagType), _TagNative.DataType.ToString());
-        Parameters.Parameters[nameof(ABLinkTagParameters.TagType)]=_Parameters.TagType;
+        _Parameters.TagType                                        = _TagNative.DataType.ConvertByName<TagType>();
+        Parameters.Parameters[nameof(ABLinkTagParameters.TagType)] = _Parameters.TagType;
         
         return ( _TagNative.ErrorCode.ToString(), ErrorDescription, _TagNative.QualityCode == ResultCode.QUAL_GOOD );
     }

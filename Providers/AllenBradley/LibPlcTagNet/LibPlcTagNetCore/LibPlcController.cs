@@ -4,6 +4,7 @@ using libplctag.DataTypes;
 using MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet;
 using MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet.Helpers.Enums;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 using PlcType = MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet.Helpers.Enums.PlcType;
 using Protocol = MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet.Helpers.Enums.Protocol;
 
@@ -17,8 +18,8 @@ public class LibPlcController : Controller
         {
             Gateway  = controllerConnection.IpAddress,
             Path     = controllerConnection.Path,
-            PlcType  = ( libplctag.PlcType ) Enum.Parse(typeof( libplctag.PlcType ), controllerConnection.PlcType.ToString()),
-            Protocol = ( libplctag.Protocol ) Enum.Parse(typeof( libplctag.Protocol ), controllerConnection.Protocol.ToString()),
+            PlcType  =  controllerConnection.PlcType.ConvertByName<libplctag.PlcType>(),
+            Protocol =  controllerConnection.Protocol.ConvertByName<libplctag.Protocol>(),
             Name     = "T_E_S_T_A_G",
         };
     }
@@ -57,7 +58,7 @@ public class LibPlcController : Controller
         }
         catch ( Exception e )
         {
-            throw e;
+            throw;
         }
     }
 

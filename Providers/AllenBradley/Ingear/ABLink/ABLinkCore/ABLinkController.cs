@@ -2,6 +2,7 @@
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLink.Helpers;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 using InGear = ABLink;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLinkCore;
@@ -10,7 +11,7 @@ public class ABLinkController : Controller
 {
     public ABLinkController(ABLinkControllerConnection controllerConnection, ControllerConfig config = null) : base(controllerConnection, config)
     {
-        _ControllerNative = new InGear.Controller(controllerConnection.IpAddress, ( InGear.Controller.CPU ) controllerConnection.Cpu, ( InGear.Controller.Driver ) controllerConnection.Driver,
+        _ControllerNative = new InGear.Controller(controllerConnection.IpAddress,  controllerConnection.Cpu.ConvertByName<InGear.Controller.CPU>(), controllerConnection.Driver.ConvertByName<InGear.Controller.Driver>(),
                                                   controllerConnection.Path, controllerConnection.Timeout);
         _ControllerNative.Timeout = controllerConnection.Timeout;
         _ControllerNative.Path    = controllerConnection.Path;

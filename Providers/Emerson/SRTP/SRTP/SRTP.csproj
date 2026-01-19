@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
+        <LangVersion>11</LangVersion>
+        <AssemblyName>MgSoftDev.IndustrialController.Emerson.ASComm.SRTP</AssemblyName>
+        <RootNamespace>MgSoftDev.IndustrialController.Emerson.ASComm.SRTP</RootNamespace>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <PackageId>MgSoftDev.IndustrialController.Emerson.ASComm.SRTP</PackageId>
+        <Title>MgSoftDev.IndustrialController.Emerson.ASComm.SRTP</Title>
+        <Authors>MgSoftDev</Authors>
+        <Company>MgSoftDev</Company>
+        <Product>MgSoftDev.IndustrialController.Emerson.ASComm.SRTP</Product>
+        <AssemblyVersion>1.1.2</AssemblyVersion>
+        <FileVersion>1.1.2</FileVersion>
+        <Version>1.1.2</Version>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.1.3" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    </ItemGroup>
+</Project>

@@ -2,6 +2,7 @@
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore.Helpers.Extensions;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 using InGear = Logix;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore;
@@ -12,7 +13,7 @@ public class LogixTag< T > : Tag<T>
     {
         _Controller = controller;
         _Parameters = parameters;
-        _TagNative  = new InGear.Tag(_Parameters.TagName, ( InGear.Tag.ATOMIC ) _Parameters.TagType, _Parameters.Length, _Parameters.AlignArray);
+        _TagNative  = new InGear.Tag(_Parameters.TagName,  _Parameters.TagType.ConvertByName<InGear.Tag.ATOMIC>(), _Parameters.Length, _Parameters.AlignArray);
     }
 
     #region Field
@@ -39,7 +40,7 @@ public class LogixTag< T > : Tag<T>
         catch ( Exception e )
         {
            
-            throw e;
+            throw;
         }
         
         if (_TagNative.Value == null) throw new Exception("Tag value is null");

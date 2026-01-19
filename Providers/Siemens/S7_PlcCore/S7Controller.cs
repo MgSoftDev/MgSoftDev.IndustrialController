@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 using MgSoftDev.IndustrialController.Siemens.S7_Plc;
 using S7.Net;
 using CpuType = MgSoftDev.IndustrialController.Siemens.S7_Plc.CpuType;
@@ -15,7 +16,7 @@ public class S7Controller : Controller
 
     public S7Controller(S7ControllerConnection s7ControllerConnection, ControllerConfig config = null) : base(s7ControllerConnection, config)
     {
-        _ControllerNative = new Plc(( S7.Net.CpuType ) S7ControllerConnection.Cpu, S7ControllerConnection.IpAddress, S7ControllerConnection.Port, S7ControllerConnection.Rack,
+        _ControllerNative = new Plc(S7ControllerConnection.Cpu.ConvertByName<S7.Net.CpuType>(), S7ControllerConnection.IpAddress, S7ControllerConnection.Port, S7ControllerConnection.Rack,
                                     S7ControllerConnection.Slot);
     }
 

@@ -12,15 +12,15 @@
         <Authors>MgSoftDev</Authors>
         <Company>MgSoftDev</Company>
         <Product>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</Product>
-        <AssemblyVersion>1.1.1</AssemblyVersion>
-        <FileVersion>1.1.1</FileVersion>
-        <Version>1.1.1</Version>
+        <AssemblyVersion>1.1.2</AssemblyVersion>
+        <FileVersion>1.1.2</FileVersion>
+        <Version>1.1.2</Version>
     </PropertyGroup>
 
 
     <ItemGroup>
       <PackageReference Include="libplctag" Version="1.5.2" />
-      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet" Version="1.1.1" />
+      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet" Version="1.1.2" />
     </ItemGroup>
 
 

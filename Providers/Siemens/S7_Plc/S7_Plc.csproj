@@ -11,14 +11,14 @@
         <Authors>MgSoftDev</Authors>
         <Company>MgSoftDev</Company>
         <Product>MgSoftDev.IndustrialController.Siemens.S7_Plc</Product>
-        <AssemblyVersion>1.1.1</AssemblyVersion>
-        <FileVersion>1.1.1</FileVersion>
-        <Version>1.1.1</Version>
+        <AssemblyVersion>1.1.2</AssemblyVersion>
+        <FileVersion>1.1.2</FileVersion>
+        <Version>1.1.2</Version>
     </PropertyGroup>
 
 
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.1.1" />
+      <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.1.3" />
       <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     </ItemGroup>
 

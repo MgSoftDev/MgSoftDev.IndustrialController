@@ -6,6 +6,7 @@ using libplctag.DataTypes;
 using MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet;
 using MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet.Helpers.Enums;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 using ITag = libplctag.ITag;
 using PlcType = libplctag.PlcType;
 using Protocol = libplctag.Protocol;
@@ -46,7 +47,7 @@ public class LibPlcTag< T > : Tag<T>
         catch ( Exception e )
         {
            
-            throw e;
+            throw;
         }
         
         
@@ -140,8 +141,8 @@ public class LibPlcTag< T > : Tag<T>
 
         tag.Gateway               = _Controller.LibPlcControllerConnection.IpAddress;
         tag.Path                  = _Controller.LibPlcControllerConnection.Path;
-        tag.PlcType               = ( PlcType ) Enum.Parse(typeof( PlcType ), _Controller.LibPlcControllerConnection.PlcType.ToString());
-        tag.Protocol              = ( Protocol ) Enum.Parse(typeof( Protocol ), _Controller.LibPlcControllerConnection.Protocol.ToString());
+        tag.PlcType               =  _Controller.LibPlcControllerConnection.PlcType.ConvertByName<PlcType>();
+        tag.Protocol              =  _Controller.LibPlcControllerConnection.Protocol.ConvertByName<Protocol>();
         tag.ArrayDimensions       = _Parameters.ArrayDimensions;
         tag.AllowPacking          = _Parameters.AllowPacking;
         tag.UseConnectedMessaging = _Parameters.UseConnectedMessaging;

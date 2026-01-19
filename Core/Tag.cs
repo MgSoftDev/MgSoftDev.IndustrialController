@@ -182,7 +182,11 @@ public abstract class Tag< T > : BindableBase, ITag
                 ErrorCode        = string.Empty;
                 ErrorDescription = string.Empty;
 
-                if (!Controller.IsConnected) return Returning.Error("Controller is not connected");
+                if (!Controller.IsConnected)
+                {
+                    ErrorDescription = "Controller is not connected";
+                    return Returning.Error("Controller is not connected");
+                }
 
                 var oldValue = Value;
                 Value       = InternalRead();
@@ -199,11 +203,10 @@ public abstract class Tag< T > : BindableBase, ITag
 
             if (!res.Ok && _ReadOkOneShot)
             {
-                _ReadOkOneShot = false;
-                AddEventLog("Read", true, "Error occured to try read tag value");
+                _ReadOkOneShot   = false;
                 ErrorCode        = "API_Read";
-                ErrorDescription = "Error occured to try read tag value";
-                
+                ErrorDescription = string.IsNullOrEmpty(ErrorDescription) ? "Error occured to try read tag value" : ErrorDescription;
+                AddEventLog("Read", true, ErrorCode + ": " + ErrorDescription);
             }
             else if(res.Ok && !_ReadOkOneShot)
             {
@@ -271,7 +274,11 @@ public abstract class Tag< T > : BindableBase, ITag
                 ErrorCode        = string.Empty;
                 ErrorDescription = string.Empty;
 
-                if (!Controller.IsConnected) return Returning.Error("Controller is not connected");
+                if (!Controller.IsConnected)
+                {
+                    ErrorDescription = "Controller is not connected";
+                    return Returning.Error("Controller is not connected");
+                }
 
                 InternalWrite(value);
 
@@ -287,10 +294,11 @@ public abstract class Tag< T > : BindableBase, ITag
 
             if (!res.Ok && _WrtiteOkOneShot)
             {
-                _WrtiteOkOneShot = false;
-                AddEventLog("Write", true, "Error occured to try write tag value");
+                _WrtiteOkOneShot = false;  
                 ErrorCode        = "API_Write";
-                ErrorDescription = "Error occured to try write tag value";
+                ErrorDescription = string.IsNullOrEmpty(ErrorDescription) ? "Error occured to try write tag value" : ErrorDescription;
+                AddEventLog("Write", true, ErrorCode + ": " + ErrorDescription);
+              
             }
             else if(res.Ok && !_WrtiteOkOneShot)
             {
@@ -317,7 +325,14 @@ public abstract class Tag< T > : BindableBase, ITag
         {
             var res = Returning.Try(()=>
             {
-                if (!Controller.IsConnected) return Returning.Error("Controller is not connected");
+                ErrorCode        = string.Empty;
+                ErrorDescription = string.Empty;
+
+                if (!Controller.IsConnected)
+                {
+                    ErrorDescription= "Controller is not connected";
+                    return Returning.Error("Controller is not connected");
+                }
 
                 var (errorCode, errorDescription, exist) = InternalUpdateStatus();
 
@@ -330,10 +345,11 @@ public abstract class Tag< T > : BindableBase, ITag
 
             if (!res.Ok)
             {
-                AddEventLog("UpdateStatus", true, "Error occured to try update tag status");
-                ErrorCode        = "API_UpdateStatus";
-                ErrorDescription = "Error occured to try update tag status";
                 Exists           = false;
+                ErrorCode        = "API_UpdateStatus";
+                ErrorDescription = string.IsNullOrEmpty(ErrorDescription) ? "Error occured to try update tag status" : ErrorDescription;
+                AddEventLog("UpdateStatus", true, ErrorCode + ": " + ErrorDescription);
+               
             }
             else AddEventLog("UpdateStatus", false, "Tag status updated");
 

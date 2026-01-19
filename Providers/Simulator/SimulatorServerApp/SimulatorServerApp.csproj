@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
-        <TargetFramework>net9.0-windows</TargetFramework>
+        <TargetFramework>net10.0-windows</TargetFramework>
         <Nullable>disable</Nullable>
         <UseWPF>true</UseWPF>
         <AssemblyName>MgSoftDev.IndustrialController.SimulatorServerApp</AssemblyName>
@@ -10,20 +10,20 @@
     </PropertyGroup>
     
     <ItemGroup>
-        <PackageReference Include="JKang.IpcServiceFramework.Hosting" Version="3.1.0" />
-        <PackageReference Include="JKang.IpcServiceFramework.Hosting.Tcp" Version="3.1.0" />
-        <PackageReference Include="MaterialDesignColors" Version="5.2.1" />
-        <PackageReference Include="MaterialDesignThemes" Version="5.2.1" />
-        <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.7.1" />
-        <PackageReference Include="MgSoftDev.Controls.WPF.MaterialTheme" Version="2.0.1" />
+        <PackageReference Include="JKang.IpcServiceFramework.Hosting" Version="3.2.0" />
+        <PackageReference Include="JKang.IpcServiceFramework.Hosting.Tcp" Version="3.2.0" />
+        <PackageReference Include="MaterialDesignColors" Version="5.3.0" />
+        <PackageReference Include="MaterialDesignThemes" Version="5.3.0" />
+        <PackageReference Include="MgSoftDev.Controls.WPF" Version="1.7.7" />
+        <PackageReference Include="MgSoftDev.Controls.WPF.MaterialTheme" Version="2.0.4" />
         <PackageReference Include="MgSoftDev.PrismPlus" Version="1.0.8" />
         <PackageReference Include="MgSoftDev.Returning" Version="1.2.0" />
-        <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.4" />
-        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.3" />
-        <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.3" />
-        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-        <PackageReference Include="DataGridExtensions" Version="2.6.0" />
-        <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+        <PackageReference Include="MgSoftDev.Returning.Serilog" Version="1.1.5" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.2" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.2" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+        <PackageReference Include="DataGridExtensions" Version="2.8.0" />
+        <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
 </ItemGroup>
     
     <ItemGroup>

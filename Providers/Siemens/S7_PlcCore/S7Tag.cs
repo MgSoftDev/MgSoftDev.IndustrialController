@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 using MgSoftDev.IndustrialController.Siemens.S7_Plc;
 using MgSoftDev.IndustrialController.Siemens.S7_PlcCore.Helpers.Extensions;
 using S7.Net;
@@ -38,7 +39,7 @@ public class S7Tag< T > : Tag<T>
 
     protected override T InternalRead()
     {
-        var readValue = _Controller._ControllerNative.Read(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, ( VarType ) _Parameters.VarType, _Parameters.VarCount,
+        var readValue = _Controller._ControllerNative.Read(_Parameters.DataType.ConvertByName<DataType>(), _Parameters.Db, _Parameters.StartByteAdr, _Parameters.VarType.ConvertByName<VarType>(), _Parameters.VarCount,
                                                            _Parameters.BitAdr);
         var res    = default(T);
 
@@ -53,7 +54,7 @@ public class S7Tag< T > : Tag<T>
         catch ( Exception e )
         {
            
-            throw e;
+            throw;
         }
         
         if(res!= null &&( _Parameters.VarType == S7_Plc.VarType.String || _Parameters.VarType == S7_Plc.VarType.S7String || _Parameters.VarType == S7_Plc.VarType.S7WString ))
@@ -61,7 +62,7 @@ public class S7Tag< T > : Tag<T>
             var str = res.ToString();
             if (_Parameters.VarType == S7_Plc.VarType.String)
             {
-                var length     = Convert.ToUInt16(_Controller._ControllerNative.Read(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr+1, VarType.Byte,1));
+                var length     = Convert.ToUInt16(_Controller._ControllerNative.Read( _Parameters.DataType.ConvertByName<DataType>(), _Parameters.Db, _Parameters.StartByteAdr+1, VarType.Byte,1));
                 
                 str = str.Substring(2, length<=(_Parameters.VarCount-2)?length:(_Parameters.VarCount-2));
                 str =str.Replace(Convert.ToChar(0).ToString(), "");
@@ -87,15 +88,15 @@ public class S7Tag< T > : Tag<T>
             str = len >= _Parameters.VarCount - 2 ? str.Substring(0, _Parameters.VarCount - 2) : str;
             str = $"?{( char ) (len)}{str}";
             
-            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, str,-1);
+            _Controller._ControllerNative.Write(_Parameters.DataType.ConvertByName<DataType>(), _Parameters.Db, _Parameters.StartByteAdr, str,-1);
         }
         else if (_Parameters.VarType == S7_Plc.VarType.Bit)
         {
-            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, nativeValue,_Parameters.BitAdr);
+            _Controller._ControllerNative.Write( _Parameters.DataType.ConvertByName<DataType>(), _Parameters.Db, _Parameters.StartByteAdr, nativeValue,_Parameters.BitAdr);
         }
         else
         {
-            _Controller._ControllerNative.Write(( DataType ) _Parameters.DataType, _Parameters.Db, _Parameters.StartByteAdr, nativeValue,-1);
+            _Controller._ControllerNative.Write(_Parameters.DataType.ConvertByName<DataType>(), _Parameters.Db, _Parameters.StartByteAdr, nativeValue,-1);
         }
         ErrorCode        = "";
         ErrorDescription = "";

@@ -2,6 +2,7 @@
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix;
 using MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix.Helpers;
 using MgSoftDev.IndustrialController.Core;
+using MgSoftDev.IndustrialController.Core.Helpers.Extensions;
 using InGear = Logix;
 
 namespace MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore;
@@ -10,9 +11,9 @@ public class LogixController :Controller
 {
     public LogixController(LogixControllerConnection controllerConnection, ControllerConfig config = null) : base(controllerConnection, config)
     {
-        _ControllerNative = new InGear.Controller((InGear.Controller.CPU) controllerConnection.Cpu, controllerConnection.IpAddress);
+        _ControllerNative         = new InGear.Controller(controllerConnection.Cpu.ConvertByName<InGear.Controller.CPU>(), controllerConnection.IpAddress);
         _ControllerNative.Timeout = controllerConnection.Timeout;
-        _ControllerNative.Path = controllerConnection.Path;
+        _ControllerNative.Path    = controllerConnection.Path;
     }
 
     public LogixController(string displayName, string ipAddress, ControllerConfig config = null): this(new LogixControllerConnection(displayName,ipAddress), config) { }
