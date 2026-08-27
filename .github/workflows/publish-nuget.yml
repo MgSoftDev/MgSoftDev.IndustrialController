@@ -72,13 +72,21 @@ jobs:
         with:
           user: migeru_garcia
 
+      # `dotnet nuget push "packages/*.nupkg"` does NOT expand the glob on Windows - it takes the
+      # pattern literally and fails with "File does not exist". Let bash expand it and push one by
+      # one; each .nupkg carries its matching .snupkg along automatically.
       - name: Push to nuget.org
         shell: bash
-        run: >
-          dotnet nuget push "packages/*.nupkg"
-          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
-          --source https://api.nuget.org/v3/index.json
-          --skip-duplicate
+        run: |
+          set -e
+          for pkg in packages/*.nupkg; do
+            echo "::group::$pkg"
+            dotnet nuget push "$pkg" \
+              --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+              --source https://api.nuget.org/v3/index.json \
+              --skip-duplicate
+            echo "::endgroup::"
+          done
 
       - name: Create GitHub Release
         shell: bash
