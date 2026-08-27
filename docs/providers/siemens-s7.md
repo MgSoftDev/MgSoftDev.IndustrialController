@@ -116,23 +116,23 @@ using MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 var factory = new S7ControllerFactory();
 
-var plc = factory.New(
+Controller plc = factory.New(
     new S7ControllerConnection("Plc1", CpuType.S71500, "192.168.0.10", rack: 0, slot: 1)).Throw();
 
 plc.Connect(persist: true);
 
-var counter = plc.CreateTag<short>(
+Tag<short> counter = plc.CreateTag<short>(
     new S7TagParameters("Counter", "Int", DataType.DataBlock, db: 17, VarType.Int, startByteAdr: 2)).Throw();
 
 counter.Read();
 
 // a bit in the same data block
-var ready = plc.CreateTag<bool>(
+Tag<bool> ready = plc.CreateTag<bool>(
     new S7TagParameters("Ready", "Bit", DataType.DataBlock, db: 17,
                         VarType.Bit, startByteAdr: 0, bitAdr: 3)).Throw();
 
 // or address it the classic way
-var alsoReady = plc.CreateTag<bool>(new S7TagParameters("Ready", "Bit", "DB17.DBX0.3")).Throw();
+Tag<bool> alsoReady = plc.CreateTag<bool>(new S7TagParameters("Ready", "Bit", "DB17.DBX0.3")).Throw();
 ```
 
 ## JSON

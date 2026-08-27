@@ -6,7 +6,7 @@
          AssemblyVersion/FileVersion are intentionally not set - the SDK derives them from Version. -->
 
     <PropertyGroup>
-        <Version>1.2.0</Version>
+        <Version>1.2.1</Version>
         <LangVersion>11</LangVersion>
     </PropertyGroup>
 

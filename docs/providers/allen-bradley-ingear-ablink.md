@@ -102,15 +102,15 @@ using MgSoftDev.IndustrialController.AllenBradley.Ingear.ABLinkCore;
 
 var factory = new ABLinkControllerFactory();
 
-var plc = factory.New(new ABLinkControllerConnection(
+Controller plc = factory.New(new ABLinkControllerConnection(
     "SLC1", "192.168.1.20", CpuType.SLC, DriverType.ENETIP, timeout: 3000)).Throw();
 
 plc.Connect(persist: true);
 
-var counter = plc.CreateTag<short>(new ABLinkTagParameters("Counter", "N7:0", "N7:0")).Throw();
+Tag<short> counter = plc.CreateTag<short>(new ABLinkTagParameters("Counter", "N7:0", "N7:0")).Throw();
 counter.Read();
 
-var running = plc.CreateTag<bool>(new ABLinkTagParameters("Running", "B3:0/1", "B3:0/1")).Throw();
+Tag<bool> running = plc.CreateTag<bool>(new ABLinkTagParameters("Running", "B3:0/1", "B3:0/1")).Throw();
 running.Read();
 ```
 

@@ -116,21 +116,21 @@ using IndustrialController.AllenBradley.LibPlcTagNetCore;   // note: no MgSoftDe
 var factory = new LibPlcControllerFactory();
 
 // Allen Bradley ControlLogix
-var ab = factory.New(new LibPlcControllerConnection(
+Controller ab = factory.New(new LibPlcControllerConnection(
     "AB1", "192.168.1.10", PlcType.ControlLogix, Protocol.ab_eip, path: "1,0")).Throw();
 
 ab.Connect(persist: true);
 
-var rework = ab.CreateTag<bool>(new LibPlcTagParameters(
+Tag<bool> rework = ab.CreateTag<bool>(new LibPlcTagParameters(
     "Rework", "BOOL", "St30_Parttracking.Rework", TagType.BOOL)).Throw();
 
 // Omron NJ/NX
-var omron = factory.New(new LibPlcControllerConnection(
+Controller omron = factory.New(new LibPlcControllerConnection(
     "Omron1", "192.168.250.1", PlcType.Omron, Protocol.ab_eip, path: "1,0")).Throw();
 
 omron.Connect(persist: true);
 
-var rfid = omron.CreateTag<string>(new LibPlcTagParameters(
+Tag<string> rfid = omron.CreateTag<string>(new LibPlcTagParameters(
     "Rfid_Input", "STRING", "Rfid_Input", TagType.STRING)).Throw();
 ```
 

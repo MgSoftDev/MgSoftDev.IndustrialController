@@ -84,15 +84,15 @@ using MgSoftDev.IndustrialController.Simulator;
 
 var factory = new SimulatorControllerFactory(new ControllerConfig { TagCacheEnable = true });
 
-var plc = factory.New(new SimulatorControllerConnection("Sim1", "127.0.0.1", 1588)).Throw();
+Controller plc = factory.New(new SimulatorControllerConnection("Sim1", "127.0.0.1", 1588)).Throw();
 plc.Connect(persist: true);
 
-var counter = plc.CreateTag<int>(new TagParameters("Counter", "Int", null)).Throw();
+Tag<int> counter = plc.CreateTag<int>(new TagParameters("Counter", "Int", null)).Throw();
 counter.Write(42);
 counter.Read();
 
 // arrays work too
-var batch = plc.CreateTag<int[]>(new TagParameters("Batch", "Array[Int]", null)).Throw();
+Tag<int[]> batch = plc.CreateTag<int[]>(new TagParameters("Batch", "Array[Int]", null)).Throw();
 batch.Write(new[] { 1, 2, 3 });
 batch.Read();
 ```

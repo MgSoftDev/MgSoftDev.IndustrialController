@@ -15,7 +15,7 @@ public class SrtpControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
-        if (controllerConnection is SrtpControllerConnection conn) return new SrtpController(conn);
+        if (controllerConnection is SrtpControllerConnection conn) return new SrtpController(conn, ControllerConfig);
 
         if (!controllerConnection.Parameters.ContainsKey(nameof(SrtpControllerConnection.Cpu)))
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(SrtpControllerConnection.Cpu)}");

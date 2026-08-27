@@ -72,10 +72,10 @@ using MgSoftDev.IndustrialController.Simulator;
 
 var factory = new SimulatorControllerFactory();
 
-var plc = factory.New(new SimulatorControllerConnection("Sim1", "127.0.0.1", 1588)).Throw();
+Controller plc = factory.New(new SimulatorControllerConnection("Sim1", "127.0.0.1", 1588)).Throw();
 plc.Connect(persist: true);
 
-var tag = plc.CreateTag<int>(new TagParameters("Counter", "Int", null)).Throw();
+Tag<int> tag = plc.CreateTag<int>(new TagParameters("Counter", "Int", null)).Throw();
 
 tag.Write(42);
 tag.Read();
@@ -91,10 +91,10 @@ Against a real Siemens S7-1500, only the two configuration objects change:
 ```csharp
 var factory = new S7ControllerFactory();
 
-var plc = factory.New(new S7ControllerConnection("Plc1", CpuType.S71500, "192.168.0.10", rack: 0, slot: 1)).Throw();
+Controller plc = factory.New(new S7ControllerConnection("Plc1", CpuType.S71500, "192.168.0.10", rack: 0, slot: 1)).Throw();
 plc.Connect(persist: true);
 
-var tag = plc.CreateTag<int>(
+Tag<int> tag = plc.CreateTag<int>(
     new S7TagParameters("Counter", "Int", DataType.DataBlock, db: 17, VarType.Int, startByteAdr: 2)).Throw();
 ```
 

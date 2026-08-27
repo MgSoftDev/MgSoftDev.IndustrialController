@@ -114,19 +114,19 @@ using MgSoftDev.IndustrialController.Emerson.ASComm.SRTPCore;
 
 var factory = new SrtpControllerFactory();
 
-var plc = factory.New(new SrtpControllerConnection(
+Controller plc = factory.New(new SrtpControllerConnection(
     "Emerson1", "192.168.1.50", CpuType.PAC_SYSTEMS)).Throw();
 
 plc.Connect(persist: true);
 
-var counter = plc.CreateTag<short>(
+Tag<short> counter = plc.CreateTag<short>(
     new SrtpTagParameters("%R100", "Int16", "%R100", DataType.Int16)).Throw();
 counter.Read();
 
-var temperature = plc.CreateTag<float>(
+Tag<float> temperature = plc.CreateTag<float>(
     new SrtpTagParameters("%R200", "Single", "%R200", DataType.Single)).Throw();
 
-var running = plc.CreateTag<bool>(
+Tag<bool> running = plc.CreateTag<bool>(
     new SrtpTagParameters("%M0001", "Bool", "%M0001", DataType.Bool)).Throw();
 ```
 

@@ -15,7 +15,7 @@ public class LogixControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
-        if (controllerConnection is LogixControllerConnection conn) return new LogixController(conn);
+        if (controllerConnection is LogixControllerConnection conn) return new LogixController(conn, ControllerConfig);
 
         if (!controllerConnection.Parameters.ContainsKey(nameof(LogixControllerConnection.Cpu)))
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(LogixControllerConnection.Cpu)}");

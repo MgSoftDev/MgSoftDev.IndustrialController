@@ -75,7 +75,7 @@ using Newtonsoft.Json;
 var plcConfig = JsonConvert.DeserializeObject<ControllerConnection>(row.PlcConfig);
 var tagConfig = JsonConvert.DeserializeObject<TagParameters>(row.TagConfig);
 
-var plc = factory.New(plcConfig).Throw();
+Controller plc = factory.New(plcConfig).Throw();
 plc.Connect(persist: true);
 
 Tag<int> tag = plc.CreateTag<int>(tagConfig).Throw();
@@ -124,7 +124,7 @@ public class PlcService : BindableBase, IPlcService
         var plcConfig = JsonConvert.DeserializeObject<ControllerConnection>(row.PlcConfig);
         var tagConfig = JsonConvert.DeserializeObject<TagParameters>(row.TagConfig);
 
-        var plc = _controllerFactory.New(plcConfig).Throw();
+        Controller plc = _controllerFactory.New(plcConfig).Throw();
         plc.Connect(persist: true);
 
         MainPlc ??= plc;

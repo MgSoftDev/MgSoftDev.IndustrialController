@@ -88,6 +88,10 @@ updating because the objects in them are observable and some other service is al
 > services.AddSingleton<ControllerFactory>(_ =>
 >     new S7ControllerFactory(new ControllerConfig { TagCacheEnable = true }));
 > ```
+>
+> This needs **1.2.1 or later**: before that the factory dropped the `ControllerConfig` whenever the
+> connection was a provider-specific type, so the setting above had no effect and the grid stayed
+> empty no matter what you configured.
 
 ## Connection state as colour
 

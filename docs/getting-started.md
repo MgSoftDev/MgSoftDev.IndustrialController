@@ -37,7 +37,7 @@ using MgSoftDev.IndustrialController.Simulator;
 var factory = new SimulatorControllerFactory();
 
 var connection = new SimulatorControllerConnection("Sim1", "127.0.0.1", 1588);
-var plc        = factory.New(connection).Throw();
+Controller plc        = factory.New(connection).Throw();
 
 plc.Connect(persist: true);
 ```
@@ -59,7 +59,7 @@ means not connected yet but persistence is active and will keep trying. Neither 
 ## 4. Create a tag and use it
 
 ```csharp
-var tag = plc.CreateTag<int>(new TagParameters("Counter", "Int", null)).Throw();
+Tag<int> tag = plc.CreateTag<int>(new TagParameters("Counter", "Int", null)).Throw();
 
 tag.Write(42);
 tag.Read();                       // refreshes tag.Value
@@ -126,12 +126,12 @@ using MgSoftDev.IndustrialController.Siemens.S7_PlcCore;
 
 var factory = new S7ControllerFactory();
 
-var plc = factory.New(
+Controller plc = factory.New(
     new S7ControllerConnection("Plc1", CpuType.S71500, "192.168.0.10", rack: 0, slot: 1)).Throw();
 
 plc.Connect(persist: true);
 
-var tag = plc.CreateTag<int>(
+Tag<int> tag = plc.CreateTag<int>(
     new S7TagParameters("Counter", "Int", DataType.DataBlock, db: 17, VarType.Int, startByteAdr: 2)).Throw();
 ```
 

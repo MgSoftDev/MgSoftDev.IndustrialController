@@ -6,7 +6,7 @@
 
 ## Tech Stack
 
-- **.NET SDK**: 7.0 (rollForward: latestMajor)
+- **.NET SDK**: 10.0 (rollForward: latestMajor)
 - **Language**: C# 11
 - **Target Frameworks**: net7.0, netstandard2.0, net4.8 (AllenBradley)
 - **Key Dependencies**:
@@ -92,7 +92,7 @@ dotnet build MgSoftDev.IndustrialController.sln
 dotnet test SimulatorTest/SimulatorTest.csproj
 
 # Pack a package locally (packing is explicit, not a side effect of build)
-dotnet pack Core/Core.csproj -c Release -p:Version=1.2.0 -o packages
+dotnet pack Core/Core.csproj -c Release -p:Version=1.2.1 -o packages
 ```
 
 `SRTPCore` needs ASComm IoT installed locally; override its location with

@@ -216,6 +216,12 @@ The one worth thinking about is **`TagCacheEnable`**, which is `false` by defaul
 you want `GetTags()` to be useful, or when the same tag is created repeatedly from different parts
 of the application and you would rather share one instance — and one value — between them.
 
+> **Requires 1.2.1 or later.** In earlier versions the factory silently dropped the
+> `ControllerConfig` whenever you passed it a *provider-specific* connection
+> (`S7ControllerConnection`, `LibPlcControllerConnection`, …), so every controller ran with the
+> defaults and `GetTags()` always came back empty. Configuration deserialized from JSON to the base
+> `ControllerConnection` was unaffected.
+
 ## Error handling
 
 The library uses [MgSoftDev.Returning](https://www.nuget.org/packages/MgSoftDev.Returning/):

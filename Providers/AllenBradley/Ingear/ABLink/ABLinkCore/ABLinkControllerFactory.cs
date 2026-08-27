@@ -15,7 +15,7 @@ public class ABLinkControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
-        if (controllerConnection is ABLinkControllerConnection conn) return new ABLinkController(conn);
+        if (controllerConnection is ABLinkControllerConnection conn) return new ABLinkController(conn, ControllerConfig);
         
         if (!controllerConnection.Parameters.ContainsKey(nameof(ABLinkControllerConnection.Cpu)))
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(ABLinkControllerConnection.Cpu)}");

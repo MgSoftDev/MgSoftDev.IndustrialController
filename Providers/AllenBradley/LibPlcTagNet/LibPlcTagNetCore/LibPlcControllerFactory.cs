@@ -14,7 +14,7 @@ public class LibPlcControllerFactory : ControllerFactory
     {
         if (controllerConnection == null) throw new Exception("ControllerConnection must not be null");
 
-        if (controllerConnection is LibPlcControllerConnection conn) return new LibPlcController(conn);
+        if (controllerConnection is LibPlcControllerConnection conn) return new LibPlcController(conn, ControllerConfig);
 
         if (!controllerConnection.Parameters.ContainsKey(nameof(LibPlcControllerConnection.Path)))
             throw new Exception($"ControllerConnection must contain a parameter with key {nameof(LibPlcControllerConnection.Path)}");

@@ -91,12 +91,12 @@ using MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore;
 
 var factory = new LogixControllerFactory();
 
-var plc = factory.New(new LogixControllerConnection(
+Controller plc = factory.New(new LogixControllerConnection(
     "AB1", "192.168.1.10", CpuType.LOGIX, timeout: 3000, path: "0")).Throw();
 
 plc.Connect(persist: true);
 
-var counter = plc.CreateTag<int>(new LogixTagParameters(
+Tag<int> counter = plc.CreateTag<int>(new LogixTagParameters(
     "Counter", "DINT", "Program:MainProgram.Counter", TagType.DINT)).Throw();
 
 counter.Read();
