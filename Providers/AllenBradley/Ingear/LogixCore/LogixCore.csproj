@@ -2,24 +2,16 @@
 
     <PropertyGroup>
         <TargetFrameworks>net4.8</TargetFrameworks>
-        <LangVersion>11</LangVersion>
         <AssemblyName>MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore</AssemblyName>
         <RootNamespace>MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore</RootNamespace>
-
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore</PackageId>
         <Title>MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore</Title>
-        <Authors>MgSoftDev</Authors>
-        <Company>MgSoftDev</Company>
-        <Product>MgSoftDev.IndustrialController.AllenBradley.Ingear.LogixCore</Product>
-        <AssemblyVersion>1.1.2</AssemblyVersion>
-        <FileVersion>1.1.2</FileVersion>
-        <Version>1.1.2</Version>
+        <Description>Allen Bradley provider for MgSoftDev.IndustrialController built on the commercial INGEAR .NET Logix driver (ControlLogix, CompactLogix, Micro800). Targets .NET Framework 4.8 only and needs an INGEAR runtime license to connect to real hardware. For .NET 7+ prefer MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore.</Description>
     </PropertyGroup>
-   
 
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.Ingear.Logix" Version="1.1.2" />
-      <PackageReference Include="MGSoftLogixV7" Version="7.0.0" />
+        <ProjectReference Include="..\Logix\Logix.csproj" />
+        <PackageReference Include="MGSoftLogixV7" Version="7.0.0" />
     </ItemGroup>
+
 </Project>

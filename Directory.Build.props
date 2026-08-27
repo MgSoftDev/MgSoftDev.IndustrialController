@@ -1,0 +1,40 @@
+<Project>
+
+    <!-- Shared metadata for every project in the repository.
+         The version lives here and ONLY here: the release workflow overrides it with
+         `-p:Version=` derived from the git tag, so a tag vX.Y.Z ships all packages as X.Y.Z.
+         AssemblyVersion/FileVersion are intentionally not set - the SDK derives them from Version. -->
+
+    <PropertyGroup>
+        <Version>1.2.0</Version>
+        <LangVersion>11</LangVersion>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Authors>MgSoftDev</Authors>
+        <Company>MgSoftDev</Company>
+        <Product>MgSoftDev.IndustrialController</Product>
+        <Copyright>Copyright (c) MgSoftDev</Copyright>
+        <PackageProjectUrl>https://github.com/MgSoftDev/MgSoftDev.IndustrialController</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/MgSoftDev/MgSoftDev.IndustrialController</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageTags>plc;industrial;automation;scada;siemens;s7;allen-bradley;omron;emerson;ethernet-ip</PackageTags>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <!-- Packing is an explicit `dotnet pack` step, not a side effect of every build. -->
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    </PropertyGroup>
+
+    <!-- One shared README ships inside all packages. Harmless in the non-packable projects. -->
+    <ItemGroup>
+        <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,58 @@
+name: CI
+
+# Builds and tests every push and pull request, so a break is caught here rather than after a tag
+# has already published packages to nuget.org.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+env:
+  CI: 'true'
+
+jobs:
+  build-and-test:
+    # Windows is required, not a preference: LogixCore and ABLinkCore target net4.8, and
+    # SimulatorServerApp is net10.0-windows/WPF. Neither builds on Linux.
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      # The solution is NOT built as a whole: SRTPCore references AutomatedSolutions.ASCommStd.dll
+      # from a local ASComm IoT install, which exists on no runner. Everything else is listed here.
+      - name: Build libraries
+        shell: bash
+        run: |
+          set -e
+          projects=(
+            "Core/Core.csproj"
+            "Providers/Siemens/S7_Plc/S7_Plc.csproj"
+            "Providers/Siemens/S7_PlcCore/S7_PlcCore.csproj"
+            "Providers/AllenBradley/Ingear/Logix/Logix.csproj"
+            "Providers/AllenBradley/Ingear/LogixCore/LogixCore.csproj"
+            "Providers/AllenBradley/Ingear/ABLink/ABLink/ABLink.csproj"
+            "Providers/AllenBradley/Ingear/ABLink/ABLinkCore/ABLinkCore.csproj"
+            "Providers/AllenBradley/LibPlcTagNet/LibPlcTagNet/LibPlcTagNet.csproj"
+            "Providers/AllenBradley/LibPlcTagNet/LibPlcTagNetCore/LibPlcTagNetCore.csproj"
+            "Providers/Emerson/SRTP/SRTP/SRTP.csproj"
+            "Providers/Simulator/Simulator/Simulator.csproj"
+          )
+          for proj in "${projects[@]}"; do
+            echo "::group::$proj"
+            dotnet build "$proj" -c Release
+            echo "::endgroup::"
+          done
+
+      - name: Build simulator server
+        run: dotnet build Providers/Simulator/SimulatorServerApp/SimulatorServerApp.csproj -c Release
+
+      # Hardware-dependent tests are marked [Explicit] and do not run here.
+      - name: Test
+        run: dotnet test SimulatorTest/SimulatorTest.csproj -c Release

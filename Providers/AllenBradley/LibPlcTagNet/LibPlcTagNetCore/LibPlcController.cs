@@ -87,7 +87,7 @@ public class LibPlcController : Controller
     {
         if (parameters == null) throw new NullReferenceException();
 
-        if (parameters is LibPlcTagParameters tagParameters) new LibPlcTag<T>(this, tagParameters);
+        if (parameters is LibPlcTagParameters tagParameters) return new LibPlcTag<T>(this, tagParameters);
 
         if (!parameters.Parameters.ContainsKey(nameof(LibPlcTagParameters.TagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LibPlcTagParameters.TagName)}");
         if (!parameters.Parameters.ContainsKey(nameof(LibPlcTagParameters.TagType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LibPlcTagParameters.TagType)}");

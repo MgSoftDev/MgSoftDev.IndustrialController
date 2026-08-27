@@ -84,7 +84,7 @@ public class SrtpController :Controller
     {
         if (parameters == null) throw new NullReferenceException();
 
-        if (parameters is  SrtpTagParameters tagParameters) new SrtpTag<T>(this, tagParameters);
+        if (parameters is  SrtpTagParameters tagParameters) return new SrtpTag<T>(this, tagParameters);
         
         if (!parameters.Parameters.ContainsKey(nameof(SrtpTagParameters.TagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(SrtpTagParameters.TagName)}");
         if(!parameters.Parameters.ContainsKey(nameof(SrtpTagParameters.DataType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(SrtpTagParameters.DataType)}");

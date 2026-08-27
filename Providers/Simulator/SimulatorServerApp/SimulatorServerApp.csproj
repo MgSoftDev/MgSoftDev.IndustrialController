@@ -3,6 +3,8 @@
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net10.0-windows</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <IsPackable>false</IsPackable>
         <Nullable>disable</Nullable>
         <UseWPF>true</UseWPF>
         <AssemblyName>MgSoftDev.IndustrialController.SimulatorServerApp</AssemblyName>

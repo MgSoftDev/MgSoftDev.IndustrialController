@@ -1,29 +1,26 @@
-
-using System.ComponentModel.DataAnnotations;
 using MgSoftDev.IndustrialController.Core;
-using MgSoftDev.IndustrialController.Emerson.ASComm.SRTP;
-using MgSoftDev.IndustrialController.Emerson.ASComm.SRTP.Helpers;
-using MgSoftDev.IndustrialController.Emerson.ASComm.SRTPCore;
 using MgSoftDev.IndustrialController.Simulator;
-using DataType = MgSoftDev.IndustrialController.Emerson.ASComm.SRTP.Helpers.DataType;
 
 namespace SimulatorTest;
 
-public class Tests
+/// <summary>
+/// Tests that need real hardware (or the Simulator server running). Marked [Explicit] so they never
+/// run on CI: run them from the IDE, or with `dotnet test --filter TestCategory=Hardware`.
+/// </summary>
+[ Explicit ]
+public class HardwareTests
 {
-    [ SetUp ]
-    public void Setup() { }
-
     [ Test ]
-    public void WriteArrayTag()
+    public void SimulatorWriteAndReadArrayTag()
     {
-        var controller = new SrtpController("PLC1","192.168.0.1",CpuType.PAC_SYSTEMS);
+        var controller = new SimulatorController("PLC1", "192.168.0.1", 123);
         controller.Connect();
-        var tag = controller.CreateTag<bool>(new SrtpTagParameters("TagBool1", "TagBool1", "TagBool1", DataType.Bool));
-        tag.Value.Write(true);
-        tag.Value.Read();
-        
-        Assert.Pass();
+
+        var tag = controller.CreateTag<int[]>(new TagParameters("Test Array", "Array[Int]", null)).Value;
+
+        tag.Write(new[] { 1, 2, 3 });
+        tag.Read();
+
+        Assert.That(tag.Value, Is.EqualTo(new[] { 1, 2, 3 }));
     }
 }
-

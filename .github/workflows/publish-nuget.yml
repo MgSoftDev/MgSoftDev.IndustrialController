@@ -1,0 +1,87 @@
+name: Publish NuGet
+
+# Pushing a version tag (v1.2.3 -> 1.2.3) publishes every package to nuget.org using
+# Trusted Publishing (OIDC) via NuGet/login@v1 - no API keys are stored anywhere.
+#
+# IMPORTANT: the trusted publishing policy on nuget.org is bound to this repository name AND to this
+# file name (publish-nuget.yml). Renaming either one breaks authentication with an OIDC mismatch.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  CI: 'true'
+
+jobs:
+  publish:
+    # Windows is required: LogixCore and ABLinkCore target net4.8.
+    runs-on: windows-latest
+
+    permissions:
+      id-token: write   # required to mint the GitHub OIDC token for Trusted Publishing
+      contents: write   # required to create the GitHub Release
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Derive version from tag (v1.2.3 -> 1.2.3)
+        shell: bash
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      # 11 of the 12 packages. SRTPCore is excluded because it references
+      # AutomatedSolutions.ASCommStd.dll from a local ASComm IoT install, which no runner has;
+      # it is published manually - see RELEASING.md.
+      - name: Pack all libraries at the tag version
+        shell: bash
+        run: |
+          set -e
+          projects=(
+            "Core/Core.csproj"
+            "Providers/Siemens/S7_Plc/S7_Plc.csproj"
+            "Providers/Siemens/S7_PlcCore/S7_PlcCore.csproj"
+            "Providers/AllenBradley/Ingear/Logix/Logix.csproj"
+            "Providers/AllenBradley/Ingear/LogixCore/LogixCore.csproj"
+            "Providers/AllenBradley/Ingear/ABLink/ABLink/ABLink.csproj"
+            "Providers/AllenBradley/Ingear/ABLink/ABLinkCore/ABLinkCore.csproj"
+            "Providers/AllenBradley/LibPlcTagNet/LibPlcTagNet/LibPlcTagNet.csproj"
+            "Providers/AllenBradley/LibPlcTagNet/LibPlcTagNetCore/LibPlcTagNetCore.csproj"
+            "Providers/Emerson/SRTP/SRTP/SRTP.csproj"
+            "Providers/Simulator/Simulator/Simulator.csproj"
+          )
+          for proj in "${projects[@]}"; do
+            echo "::group::$proj"
+            dotnet pack "$proj" -c Release -p:Version="$VERSION" -o packages
+            echo "::endgroup::"
+          done
+
+      - name: List packages
+        shell: bash
+        run: ls -la packages
+
+      # The temporary API key is valid for one hour and single use, so log in immediately before
+      # pushing rather than earlier in the job.
+      - name: NuGet login (OIDC -> short-lived API key)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: migeru_garcia
+
+      - name: Push to nuget.org
+        shell: bash
+        run: >
+          dotnet nuget push "packages/*.nupkg"
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --title "$GITHUB_REF_NAME"

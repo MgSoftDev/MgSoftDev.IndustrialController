@@ -1,5 +1,28 @@
+# Build output
 bin/
 obj/
-/packages/
-riderModule.iml
+artifacts/
+packages/
 /_ReSharper.Caches/
+TestResults/
+*.nupkg
+*.snupkg
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userprefs
+
+# Rider / JetBrains
+.idea/
+riderModule.iml
+*.DotSettings.user
+
+# Agent / tooling workspaces
+.claude/
+.junie/
+
+# OS
+Thumbs.db
+.DS_Store

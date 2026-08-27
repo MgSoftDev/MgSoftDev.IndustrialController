@@ -2,26 +2,17 @@
 
     <PropertyGroup>
         <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
-        <LangVersion>11</LangVersion>
         <Nullable>disable</Nullable>
         <AssemblyName>IndustrialController.AllenBradley.LibPlcTagNetCore</AssemblyName>
         <RootNamespace>IndustrialController.AllenBradley.LibPlcTagNetCore</RootNamespace>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</PackageId>
         <Title>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</Title>
-        <Authors>MgSoftDev</Authors>
-        <Company>MgSoftDev</Company>
-        <Product>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore</Product>
-        <AssemblyVersion>1.1.2</AssemblyVersion>
-        <FileVersion>1.1.2</FileVersion>
-        <Version>1.1.2</Version>
+        <Description>Allen Bradley and Omron provider for MgSoftDev.IndustrialController, built on the open source libplctag driver over EtherNet/IP (port 44818). Supports ControlLogix, CompactLogix, PLC-5, SLC 500, Micro800, MicroLogix and Omron NJ/NX. This is the recommended provider for .NET 7+ - it needs no commercial license. Note: its runtime namespace is IndustrialController.AllenBradley.LibPlcTagNetCore, without the MgSoftDev prefix.</Description>
     </PropertyGroup>
 
-
     <ItemGroup>
-      <PackageReference Include="libplctag" Version="1.5.2" />
-      <PackageReference Include="MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet" Version="1.1.2" />
+        <ProjectReference Include="..\LibPlcTagNet\LibPlcTagNet.csproj" />
+        <PackageReference Include="libplctag" Version="1.5.2" />
     </ItemGroup>
-
 
 </Project>

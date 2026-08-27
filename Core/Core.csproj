@@ -2,23 +2,16 @@
 
     <PropertyGroup>
         <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
-        <LangVersion>11</LangVersion>
         <AssemblyName>MgSoftDev.IndustrialController.Core</AssemblyName>
         <RootNamespace>MgSoftDev.IndustrialController.Core</RootNamespace>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>MgSoftDev.IndustrialController.Core</PackageId>
         <Title>MgSoftDev.IndustrialController.Core</Title>
-        <Authors>MgSoftDev</Authors>
-        <Company>MgSoftDev</Company>
-        <Product>MgSoftDev.IndustrialController</Product>
-        <AssemblyVersion>1.1.3</AssemblyVersion>
-        <FileVersion>1.1.3</FileVersion>
-        <Version>1.1.3</Version>
+        <Description>Core abstractions for talking to industrial PLCs through a single API: Controller, ControllerFactory, Tag&lt;T&gt;, ControllerConnection and TagParameters. Install this plus one provider package (Siemens S7, Allen Bradley, Emerson, Omron or the Simulator) and the same application code works against any of them.</Description>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.Returning" Version="1.2.0" />
-      <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+        <PackageReference Include="MgSoftDev.Returning" Version="1.2.0" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     </ItemGroup>
 
 </Project>

@@ -70,7 +70,7 @@ public class ABLinkController : Controller
     {
         if (parameters == null) throw new NullReferenceException();
 
-        if (parameters is ABLinkTagParameters tagParameters) new ABLinkTag<T>(this, tagParameters);
+        if (parameters is ABLinkTagParameters tagParameters) return new ABLinkTag<T>(this, tagParameters);
 
         if (!parameters.Parameters.ContainsKey(nameof(ABLinkTagParameters.TagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(ABLinkTagParameters.TagName)}");
         if (!parameters.Parameters.ContainsKey(nameof(ABLinkTagParameters.Length))) throw new Exception($"TagParameters must contain a parameter with key {nameof(ABLinkTagParameters.Length)}");

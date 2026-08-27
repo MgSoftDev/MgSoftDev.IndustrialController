@@ -1,29 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-
     <PropertyGroup>
         <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
-        <LangVersion>11</LangVersion>
         <AssemblyName>MgSoftDev.IndustrialController.Simulator</AssemblyName>
         <RootNamespace>MgSoftDev.IndustrialController.Simulator</RootNamespace>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>MgSoftDev.IndustrialController.Simulator</PackageId>
         <Title>MgSoftDev.IndustrialController.Simulator</Title>
-        <Authors>MgSoftDev</Authors>
-        <Company>MgSoftDev</Company>
-        <Product>MgSoftDev.IndustrialController.Simulator</Product>
-        <AssemblyVersion>1.1.3</AssemblyVersion>
-        <FileVersion>1.1.3</FileVersion>
-        <Version>1.1.3</Version>
+        <Description>Virtual PLC provider for MgSoftDev.IndustrialController: develop and test tag reads and writes with no hardware. Talks over IPC/TCP to the SimulatorServerApp (127.0.0.1:1588), which creates tags on first use and enforces their declared type.</Description>
     </PropertyGroup>
 
-
     <ItemGroup>
-      <PackageReference Include="JKang.IpcServiceFramework.Client.Tcp" Version="3.2.0" />
-      <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.1.3" />
-      <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
-      <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+        <ProjectReference Include="..\..\..\Core\Core.csproj" />
+        <PackageReference Include="JKang.IpcServiceFramework.Client.Tcp" Version="3.2.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     </ItemGroup>
-
 
 </Project>

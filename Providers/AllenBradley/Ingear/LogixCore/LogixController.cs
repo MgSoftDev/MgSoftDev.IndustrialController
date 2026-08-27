@@ -68,7 +68,7 @@ public class LogixController :Controller
     {
         if (parameters == null) throw new NullReferenceException();
 
-        if (parameters is  LogixTagParameters tagParameters) new LogixTag<T>(this, tagParameters);
+        if (parameters is  LogixTagParameters tagParameters) return new LogixTag<T>(this, tagParameters);
         
         if (!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.TagName))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.TagName)}");
         if(!parameters.Parameters.ContainsKey(nameof(LogixTagParameters.TagType))) throw new Exception($"TagParameters must contain a parameter with key {nameof(LogixTagParameters.TagType)}");

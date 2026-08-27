@@ -85,15 +85,18 @@ ProviderXXX/
 ## Build Commands
 
 ```bash
-# Build solution
+# Build solution (Windows only: net4.8 providers + WPF simulator server)
 dotnet build MgSoftDev.IndustrialController.sln
 
-# Build release (generates NuGet packages)
-dotnet build --configuration Release
-
-# Run tests
+# Run tests (hardware-dependent tests are [Explicit] and skipped)
 dotnet test SimulatorTest/SimulatorTest.csproj
+
+# Pack a package locally (packing is explicit, not a side effect of build)
+dotnet pack Core/Core.csproj -c Release -p:Version=1.2.0 -o packages
 ```
+
+`SRTPCore` needs ASComm IoT installed locally; override its location with
+`-p:ASCommDir="C:\path\to\ASComm IoT"`. It is the one project CI cannot build.
 
 ## Key Classes
 
@@ -123,15 +126,31 @@ dotnet test SimulatorTest/SimulatorTest.csproj
 
 ## Testing
 
-- **Framework**: NUnit 4.2.2
+- **Framework**: NUnit 4.2.2, targeting net10.0
 - **Location**: `SimulatorTest/UnitTest1.cs`
 - **Coverage**: Coverlet collector integrated
+- Tests that need a PLC or the Simulator server are marked `[Explicit]` so CI skips them
 
 ## Versioning
 
-- **Current**: Core v1.1.3, Providers v1.1.2
-- **Format**: Semantic versioning (Major.Minor.Patch)
-- **Package generation**: `GeneratePackageOnBuild=true`
+- **Single version for all packages**, defined once in `Directory.Build.props`
+- The release workflow overrides it with `-p:Version=` derived from the git tag
+- `AssemblyVersion` / `FileVersion` are not set — the SDK derives them from `Version`
+- Projects reference each other with `ProjectReference`, so a `.nupkg`'s internal dependencies
+  carry the same version
+- **Format**: Semantic versioning (Major.Minor.Patch); tags are `vX.Y.Z`
+- Packing is explicit (`dotnet pack`), not `GeneratePackageOnBuild`
+
+## Release
+
+Pushing a tag `vX.Y.Z` publishes 11 of the 12 packages to nuget.org via Trusted Publishing (OIDC,
+no stored API keys). The Emerson `SRTPCore` package is published manually because ASComm IoT is not
+available on CI runners. See [RELEASING.md](RELEASING.md).
+
+## Documentation
+
+Public docs live in `README.md` and `docs/` (English). When changing public API or provider
+parameters, update the matching page under `docs/providers/`.
 
 ## Important Notes
 

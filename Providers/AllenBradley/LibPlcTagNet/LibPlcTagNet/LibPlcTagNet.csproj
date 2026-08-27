@@ -2,25 +2,16 @@
 
     <PropertyGroup>
         <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
-        <LangVersion>11</LangVersion>
         <Nullable>disable</Nullable>
         <AssemblyName>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet</AssemblyName>
         <RootNamespace>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet</RootNamespace>
-
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet</PackageId>
         <Title>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet</Title>
-        <Authors>MgSoftDev</Authors>
-        <Company>MgSoftDev</Company>
-        <Product>MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNet</Product>
-        <AssemblyVersion>1.1.2</AssemblyVersion>
-        <FileVersion>1.1.2</FileVersion>
-        <Version>1.1.2</Version>
+        <Description>Connection and tag parameter types for the libplctag provider (LibPlcControllerConnection, LibPlcTagParameters, PlcType, Protocol, TagType). Reference this package only to build configuration; to actually talk to a PLC install MgSoftDev.IndustrialController.AllenBradley.LibPlcTagNetCore.</Description>
     </PropertyGroup>
 
-
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.1.3" />
+        <ProjectReference Include="..\..\..\..\Core\Core.csproj" />
     </ItemGroup>
 
 </Project>

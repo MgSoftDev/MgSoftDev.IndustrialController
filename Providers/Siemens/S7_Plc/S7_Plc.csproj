@@ -2,24 +2,16 @@
 
     <PropertyGroup>
         <TargetFrameworks>net7.0;netstandard2.0</TargetFrameworks>
-        <LangVersion>11</LangVersion>
         <AssemblyName>MgSoftDev.IndustrialController.Siemens.S7_Plc</AssemblyName>
         <RootNamespace>MgSoftDev.IndustrialController.Siemens.S7_Plc</RootNamespace>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <PackageId>MgSoftDev.IndustrialController.Siemens.S7_Plc</PackageId>
         <Title>MgSoftDev.IndustrialController.Siemens.S7_Plc</Title>
-        <Authors>MgSoftDev</Authors>
-        <Company>MgSoftDev</Company>
-        <Product>MgSoftDev.IndustrialController.Siemens.S7_Plc</Product>
-        <AssemblyVersion>1.1.2</AssemblyVersion>
-        <FileVersion>1.1.2</FileVersion>
-        <Version>1.1.2</Version>
+        <Description>Connection and tag parameter types for the Siemens S7 provider (S7ControllerConnection, S7TagParameters, CpuType, DataType, VarType). Reference this package only to build configuration without pulling in the S7 driver; to actually talk to a PLC install MgSoftDev.IndustrialController.Siemens.S7_PlcCore.</Description>
     </PropertyGroup>
 
-
     <ItemGroup>
-      <PackageReference Include="MgSoftDev.IndustrialController.Core" Version="1.1.3" />
-      <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+        <ProjectReference Include="..\..\..\Core\Core.csproj" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     </ItemGroup>
 
 </Project>
